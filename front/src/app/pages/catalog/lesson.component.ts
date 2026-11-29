@@ -7,10 +7,12 @@ import { TagModule } from 'primeng/tag';
 import { ApiService } from '../../core/api.service';
 import { AnswerResponse, LessonResponse } from '../../core/catalog.types';
 import { MarkdownPipe } from '../../shared/markdown.pipe';
+import { MermaidDirective } from '../../shared/mermaid.directive';
+import { TutorChatComponent } from '../../shared/tutor-chat.component';
 
 @Component({
   selector: 'app-lesson',
-  imports: [FormsModule, ButtonModule, CardModule, TagModule, MarkdownPipe],
+  imports: [FormsModule, ButtonModule, CardModule, TagModule, MarkdownPipe, MermaidDirective, TutorChatComponent],
   template: `
     @if (lesson(); as current) {
       <p class="muted small" style="margin-bottom:6px">
@@ -46,7 +48,7 @@ import { MarkdownPipe } from '../../shared/markdown.pipe';
         </p-card>
       }
 
-      <article class="lesson-body md" [innerHTML]="current.body | markdown"></article>
+      <article class="lesson-body md" [innerHTML]="current.body | markdown" [appMermaid]="current.body"></article>
 
       @if (current.exercise; as exercise) {
         <p-card header="📝 Exercício" styleClass="mt-card">
@@ -97,12 +99,28 @@ import { MarkdownPipe } from '../../shared/markdown.pipe';
         </p-card>
       }
 
+      <p-card header="Tutor IA" styleClass="mt-card">
+        <app-tutor-chat
+          [lessonId]="current.id"
+          [context]="current.summary"
+          [title]="current.title"
+        />
+      </p-card>
+
       <div class="catalog-actions">
         <p-button
           label="Concluir aula"
           icon="pi pi-check-circle"
           [loading]="completing()"
           (onClick)="complete()"
+        />
+        <p-button
+          label="Salvar nota"
+          icon="pi pi-bookmark"
+          severity="secondary"
+          [outlined]="true"
+          [loading]="savingNote()"
+          (onClick)="saveNote()"
         />
         @if (current.prevLesson) {
           <p-button
@@ -121,6 +139,10 @@ import { MarkdownPipe } from '../../shared/markdown.pipe';
           />
         }
       </div>
+
+      @if (noteMessage()) {
+        <div class="alert" [class.ok]="noteOk()" [class.error]="!noteOk()">{{ noteMessage() }}</div>
+      }
 
       @if (current.takeaways.length) {
         <p-card header="📌 Leve daqui" styleClass="mt-card">
@@ -149,6 +171,9 @@ export class LessonComponent {
   readonly feedback = signal<AnswerResponse | null>(null);
   readonly checking = signal(false);
   readonly completing = signal(false);
+  readonly savingNote = signal(false);
+  readonly noteMessage = signal<string | null>(null);
+  readonly noteOk = signal(true);
   answer = '';
 
   constructor() {
@@ -198,6 +223,31 @@ export class LessonComponent {
       },
       error: () => this.completing.set(false),
     });
+  }
+
+  saveNote() {
+    const current = this.lesson();
+    if (!current || this.savingNote()) return;
+    this.savingNote.set(true);
+    this.noteMessage.set(null);
+    this.api
+      .post('/documents', {
+        title: current.title,
+        body: `# ${current.title}\n\n${current.summary}\n\n${current.body}`,
+        tags: `aula:${current.id}`,
+      })
+      .subscribe({
+        next: () => {
+          this.savingNote.set(false);
+          this.noteOk.set(true);
+          this.noteMessage.set('Aula salva em Notas de estudo.');
+        },
+        error: () => {
+          this.savingNote.set(false);
+          this.noteOk.set(false);
+          this.noteMessage.set('Não foi possível salvar a nota.');
+        },
+      });
   }
 
   openLesson(id: string) {

@@ -1010,3 +1010,71 @@ a:hover { text-decoration: underline; }
 }
 .tree-lessons a:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); }
 .tree-lesson-title { flex: 1; min-width: 0; }
+
+/* ————— Tutor IA, notas e diagramas Mermaid ————— */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+
+.mermaid-rendered {
+  margin: 14px 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  overflow-x: auto;
+}
+.mermaid-rendered svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+.tutor-chat { display: flex; flex-direction: column; gap: 10px; }
+.tutor-msg {
+  max-width: 92%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 70%, var(--bg));
+  align-self: flex-start;
+}
+.tutor-msg.user { align-self: flex-end; background: #e8f0fe; }
+.app-dark .tutor-msg.user { background: #1c2f55; }
+.tutor-role {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+.tutor-msg .md { overflow-wrap: anywhere; }
+.tutor-msg .md p { margin: 0 0 8px; }
+.tutor-msg .md p:last-child { margin-bottom: 0; }
+.tutor-msg .md ul, .tutor-msg .md ol { margin: 6px 0; padding-left: 20px; }
+.tutor-msg .md pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 12.5px;
+}
+.tutor-msg .md code { font-size: .9em; }
+.tutor-msg .md h1, .tutor-msg .md h2, .tutor-msg .md h3 { font-size: 15px; margin: 10px 0 6px; }
+.tutor-input { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tutor-input .input { flex: 1; min-width: 220px; }
+
+.notes-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.study-note-preview { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.study-notes-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.note-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.note-row:hover { border-color: var(--primary); }
+.note-row.active { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 8%, transparent); }

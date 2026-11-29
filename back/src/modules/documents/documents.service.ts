@@ -9,6 +9,7 @@ import { basename, extname, join } from 'path';
 import { PDFParse } from 'pdf-parse';
 import { PrismaService } from '../../prisma/prisma.service';
 import { CreateDocumentDto } from './dto/create-document.dto';
+import { UpdateDocumentDto } from './dto/update-document.dto';
 
 const MAX_FILE_BYTES = 8 * 1024 * 1024;
 const MAX_TEXT_CHARS = 30_000;
@@ -55,6 +56,18 @@ export class DocumentsService {
         title: dto.title,
         body: dto.body,
         tags: dto.tags,
+      },
+    });
+  }
+
+  async update(tenantId: string, id: string, dto: UpdateDocumentDto) {
+    await this.get(tenantId, id);
+    return this.prisma.document.update({
+      where: { id },
+      data: {
+        ...(dto.title !== undefined ? { title: dto.title } : {}),
+        ...(dto.body !== undefined ? { body: dto.body } : {}),
+        ...(dto.tags !== undefined ? { tags: dto.tags } : {}),
       },
     });
   }

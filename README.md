@@ -17,6 +17,9 @@ Plataforma de aprendizado **offline-first**: todo o acervo de cursos e aulas é 
 - **Métricas:** painel com gráficos de progresso por categoria e conclusões dos últimos 30 dias.
 - **Objetivos:** metas de aulas/minutos/conclusão de curso/sequência, com prazo e progresso automático.
 - **Conteúdo como arquivo:** adicionar aula = criar um `.md` e rodar `node scripts/build-content.mjs`.
+- **Tutor IA:** chat com contexto da aula, resumos e diagramas Mermaid; provedor OpenAI-compat configurável (`/app/tutor`).
+- **Notas de estudo:** Markdown com vínculo à aula, diagramas Mermaid e ações de IA (`/app/study-notes`).
+- **Obsidian:** exporta as notas para o vault (subpasta configurável, frontmatter e proteção contra sobrescrita).
 - **PWA:** instalável, com manifest, service worker e cache do app shell.
 
 ### Plataforma
@@ -261,6 +264,7 @@ compendium/
 | [Backup do tracking](docs/19-backup.md) | snapshot do SQLite, diretório, cron e restauração |
 | [Desktop Tauri](docs/21-tauri.md) | shell Rust, WebView do sistema e template reutilizável |
 | [Interface: resumo da implementação](docs/22-interface-implementacao.md) | arquitetura, telas, padrões, PWA e desktop |
+| [Tutor IA, notas e Obsidian](docs/23-tutor-notas-obsidian.md) | tutor, notas Markdown, Mermaid e sync com vault |
 | [Migração nativa](docs/23-migracao-nativa.md) | fim do shell legado, sidecar lite, comparativos e build |
 
 ## Scripts

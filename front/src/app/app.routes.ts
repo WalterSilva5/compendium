@@ -58,6 +58,15 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/catalog/tree.component').then((m) => m.TreeComponent),
       },
       {
+        path: 'study-notes',
+        loadComponent: () =>
+          import('./pages/study-notes/study-notes.component').then((m) => m.StudyNotesComponent),
+      },
+      {
+        path: 'tutor',
+        loadComponent: () => import('./pages/tutor/tutor.component').then((m) => m.TutorComponent),
+      },
+      {
         path: 'backup',
         loadComponent: () => import('./pages/backup/backup.component').then((m) => m.BackupComponent),
       },

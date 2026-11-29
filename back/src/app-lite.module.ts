@@ -8,6 +8,10 @@ import { CommonModule } from './common/common.module';
 import { HealthModule } from './modules/health/health.module';
 import { CatalogModule } from './modules/catalog/catalog.module';
 import { BackupModule } from './modules/backup/backup.module';
+import { DocumentsModule } from './modules/documents/documents.module';
+import { AiProviderModule } from './modules/ai-provider/ai-provider.module';
+import { ObsidianModule } from './modules/obsidian/obsidian.module';
+import { TutorModule } from './modules/tutor/tutor.module';
 
 /**
  * Variante enxuta do AppModule para o desktop: serve o Compendium
@@ -36,6 +40,10 @@ import { BackupModule } from './modules/backup/backup.module';
     HealthModule,
     CatalogModule,
     BackupModule,
+    DocumentsModule,
+    AiProviderModule,
+    ObsidianModule,
+    TutorModule,
   ],
   providers: [
     {

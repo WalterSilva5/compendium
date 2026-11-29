@@ -34,6 +34,8 @@ import { PromptsModule } from './modules/prompts/prompts.module';
 import { TeachModule } from './modules/teach/teach.module';
 import { CatalogModule } from './modules/catalog/catalog.module';import { NotificationsModule } from './modules/notifications/notifications.module';
 import { BackupModule } from './modules/backup/backup.module';
+import { ObsidianModule } from './modules/obsidian/obsidian.module';
+import { TutorModule } from './modules/tutor/tutor.module';
 import { BusinessModule } from './modules/business/business.module';
 import { PaperModule } from './modules/paper/paper.module';
 
@@ -75,6 +77,8 @@ import { PaperModule } from './modules/paper/paper.module';
     TeachModule,
     CatalogModule,
     BackupModule,
+    ObsidianModule,
+    TutorModule,
     NotificationsModule,
   ],
   providers: [

@@ -258,6 +258,8 @@ export class ShellComponent {
         { path: '/app/tree', label: 'Árvore de conteúdos', icon: 'pi-sitemap' },
         { path: '/app/progress', label: 'Progresso', icon: 'pi-chart-line' },
         { path: '/app/goals', label: 'Objetivos', icon: 'pi-flag' },
+        { path: '/app/study-notes', label: 'Notas de estudo', icon: 'pi-pencil' },
+        { path: '/app/tutor', label: 'Tutor IA', icon: 'pi-sparkles' },
       ],
     },
     {
@@ -297,6 +299,8 @@ export class ShellComponent {
         { path: '/app/tree', label: 'Árvore de conteúdos', icon: 'pi-sitemap' },
         { path: '/app/progress', label: 'Progresso', icon: 'pi-chart-line' },
         { path: '/app/goals', label: 'Objetivos', icon: 'pi-flag' },
+        { path: '/app/study-notes', label: 'Notas de estudo', icon: 'pi-pencil' },
+        { path: '/app/tutor', label: 'Tutor IA', icon: 'pi-sparkles' },
       ],
     },
     {
