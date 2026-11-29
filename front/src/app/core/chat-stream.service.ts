@@ -48,8 +48,8 @@ export class ChatStreamService {
   }
 
   private async streamSend(content: string, profile: string) {
-    const token = localStorage.getItem('wsi.accessToken');
-    const tenantId = localStorage.getItem('wsi.tenantId');
+    const token = localStorage.getItem('compendium.accessToken');
+    const tenantId = localStorage.getItem('compendium.tenantId');
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
     if (token) headers['Authorization'] = `Bearer ${token}`;
     if (tenantId) headers['x-tenant-id'] = tenantId;
@@ -120,8 +120,8 @@ export class ChatStreamService {
   }
 
   private fallback(content: string, profile: string) {
-    const token = localStorage.getItem('wsi.accessToken');
-    const tenantId = localStorage.getItem('wsi.tenantId');
+    const token = localStorage.getItem('compendium.accessToken');
+    const tenantId = localStorage.getItem('compendium.tenantId');
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
     if (token) headers['Authorization'] = `Bearer ${token}`;
     if (tenantId) headers['x-tenant-id'] = tenantId;

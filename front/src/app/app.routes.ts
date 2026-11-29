@@ -21,6 +21,11 @@ import { NotesComponent } from './pages/notes/notes.component';
 import { OpportunitiesComponent } from './pages/opportunities/opportunities.component';
 import { PaperComponent } from './pages/paper/paper.component';
 import { TeachComponent } from './pages/teach/teach.component';
+import { CatalogComponent } from './pages/catalog/catalog.component';
+import { CourseComponent } from './pages/catalog/course.component';
+import { LessonComponent } from './pages/catalog/lesson.component';
+import { ProgressComponent } from './pages/catalog/progress.component';
+import { GoalsComponent } from './pages/catalog/goals.component';
 import { OverviewComponent } from './pages/overview/overview.component';
 import { PortfolioComponent } from './pages/portfolio/portfolio.component';
 import { PromptsComponent } from './pages/prompts/prompts.component';
@@ -50,6 +55,11 @@ export const routes: Routes = [
       { path: 'learning', component: LearningComponent },
       { path: 'paper', component: PaperComponent },
       { path: 'teach', component: TeachComponent },
+      { path: 'catalog', component: CatalogComponent },
+      { path: 'catalog/:category/:course', component: CourseComponent },
+      { path: 'catalog/:category/:course/:lessonId', component: LessonComponent },
+      { path: 'progress', component: ProgressComponent },
+      { path: 'goals', component: GoalsComponent },
       { path: 'discovery', component: DiscoveryComponent },
       { path: 'banking', component: BankingComponent },
       { path: 'finance', component: FinanceComponent },

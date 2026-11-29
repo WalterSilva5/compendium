@@ -4,7 +4,7 @@
 
 Organizar patrimônio, entender alocação e comparar alternativas de investimento exige planilhas, fontes dispersas e conhecimento técnico. Ao mesmo tempo, ferramentas de IA genéricas alucinam números e não têm os dados da carteira.
 
-O **wsi-invest-ai** resolve isso com um assistente que:
+O **Compendium** resolve isso com um assistente que:
 
 - mantém a carteira organizada;
 - calcula números de forma determinística (não deixa o LLM fazer conta);

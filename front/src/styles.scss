@@ -748,3 +748,156 @@ a:hover { text-decoration: underline; }
   .p-dialog { max-width: calc(100vw - 16px); }
   .auth-card { padding: 22px; }
 }
+
+/* ————— Compêndio: catálogo, aulas, progresso e objetivos ————— */
+.catalog-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.catalog-search i { color: var(--muted); }
+.catalog-search .input { flex: 1; }
+
+.catalog-continue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.catalog-result,
+.catalog-lesson-row,
+.catalog-goal-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.catalog-result:hover,
+.catalog-lesson-row:hover { border-color: var(--primary); }
+.catalog-goal-row { cursor: default; }
+
+.catalog-result-emoji { font-size: 22px; line-height: 1; flex: none; }
+.catalog-lesson-index {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+.catalog-result-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.catalog-result-body strong { font-size: 14.5px; }
+.catalog-result-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex: none;
+}
+
+.catalog-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.catalog-list { margin: 0; padding-left: 20px; line-height: 1.65; }
+.catalog-list li { margin-bottom: 4px; }
+
+.lesson-body {
+  max-width: 900px;
+  margin-top: 20px;
+  line-height: 1.7;
+}
+.lesson-body h2 {
+  font-size: 18px;
+  margin: 26px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.lesson-body h3 { font-size: 16px; margin: 20px 0 6px; }
+.lesson-body p { margin: 0 0 12px; }
+.lesson-body ul,
+.lesson-body ol { margin: 0 0 14px; padding-left: 22px; }
+.lesson-body li { margin-bottom: 4px; }
+.lesson-body code {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  color: var(--text);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+.lesson-body pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.lesson-body pre code { background: transparent; padding: 0; color: inherit; }
+.lesson-body blockquote {
+  margin: 0 0 14px;
+  padding: 8px 14px;
+  border-left: 3px solid var(--primary);
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+  border-radius: 0 8px 8px 0;
+  color: var(--muted);
+}
+.lesson-body table { width: 100%; border-collapse: collapse; margin: 0 0 14px; font-size: 13.5px; }
+.lesson-body th,
+.lesson-body td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
+.lesson-body th { background: color-mix(in srgb, var(--surface) 60%, var(--bg)); }
+.lesson-body img { max-width: 100%; border-radius: 10px; }
+
+.catalog-choices { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.catalog-choice {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.catalog-choice:hover { border-color: var(--primary); }
+.catalog-choice.selected { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); font-weight: 700; }
+
+.catalog-answer-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.catalog-answer-row .input { max-width: 360px; }
+
+.catalog-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+
+.catalog-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.catalog-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+.catalog-field span { color: var(--muted); }
+.catalog-field-wide { grid-column: 1 / -1; }

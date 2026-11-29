@@ -162,7 +162,7 @@ diagnose_and_fix() {
 
   local prompt
   prompt="$(cat <<EOF
-Você está atuando num WORKTREE git isolado para manutenção automática do projeto wsi-invest-ai.
+Você está atuando num WORKTREE git isolado para manutenção automática do projeto Compendium.
 Testes e/ou build falharam. Diagnostique a causa raiz e corrija O MÍNIMO necessário.
 
 Evidências (trechos das saídas):

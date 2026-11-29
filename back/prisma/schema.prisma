@@ -76,6 +76,7 @@ model Tenant {
   trackedSymbols TrackedSymbol[]
   promptEvalRuns PromptEvalRun[]
   lessonProgress LessonProgress[]
+  learningGoals LearningGoal[]
   notifications Notification[]
   businessProfile BusinessProfile?
   businessIdeas BusinessIdea[]
@@ -817,6 +818,24 @@ model LessonProgress {
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   @@unique([tenantId, lessonId])
+}
+
+/// Objetivo de aprendizado do aluno: meta mensurável ligada ao progresso
+/// (aulas concluídas, minutos estudados, conclusão de um curso ou sequência).
+model LearningGoal {
+  id        String    @id @default(cuid())
+  tenantId  String
+  title     String
+  kind      String    @default("lessons") // lessons | minutes | course | streak
+  target    Int
+  courseId  String?
+  deadline  DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, createdAt])
 }
 
 model Notification {

@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "investimentos",
+      "label": "Investimentos",
+      "emoji": "📈",
+      "description": "Formação autoral do iniciante ao avançado: fundamentos, renda fixa, ações, FIIs, técnica, macro, risco, psicologia, cripto, internacional e day trade.",
+      "order": 1,
+      "courses": [
+        {
+          "id": "fundamentos",
+          "label": "Fundamentos do mercado",
+          "emoji": "🧭",
+          "tagline": "A base: gráfico, tendência, risco/retorno",
+          "description": "O ponto de partida obrigatório. Ler um gráfico sem se enganar com a janela, identificar tendência com médias, usar RSI como contexto, calcular ganho/risco e entender ciclos e diversificação.",
+          "goals": ["Ler tendência, RSI e níveis", "Calcular ganho/risco antes de decidir", "Entender ciclos e diversificação real"],
+          "order": 1
+        },
+        {
+          "id": "renda-fixa",
+          "label": "Renda fixa",
+          "emoji": "🏦",
+          "tagline": "O porto seguro: juro real, Tesouro, crédito",
+          "description": "Do juro básico ao crédito privado: Selic/CDI/juro real, os três Tesouros, CDB/LCI/LCA com FGC, debêntures e escada de vencimentos.",
+          "goals": ["Calcular juro real e comparar produtos", "Montar reserva + escada", "Avaliar crédito privado e FGC"],
+          "order": 2
+        },
+        {
+          "id": "acoes",
+          "label": "Ações & fundamentalista",
+          "emoji": "📊",
+          "tagline": "Ser sócio: lucro, múltiplos, balanço",
+          "description": "Da tese de sócio ao balanço: P/L, P/VP e DY, ROE e margens, dividendos sustentáveis, leitura de DRE e valuation por fluxo de caixa.",
+          "goals": ["Comparar múltiplos com contexto", "Ler DRE, dívida e caixa", "Detectar armadilhas contábeis"],
+          "order": 3
+        },
+        {
+          "id": "fundos",
+          "label": "FIIs & fundos",
+          "emoji": "🏢",
+          "tagline": "Renda mensal e gestão terceirizada",
+          "description": "Tijolo vs papel, vacância e inadimplência, ETFs como núcleo, taxa de administração e análise prática de FIIs e multimercados.",
+          "goals": ["Avaliar FII por vacância e risco", "Usar ETF como núcleo", "Ler taxa e lâmina de fundo"],
+          "order": 4
+        },
+        {
+          "id": "tecnica",
+          "label": "Análise técnica avançada",
+          "emoji": "🕯️",
+          "tagline": "Candles, volume e divergências",
+          "description": "Leitura fina do gráfico: candles e pavios, volume como confirmação, divergências de momentum e armadilhas de rompimento.",
+          "goals": ["Ler candles e sombras", "Usar volume para confirmar", "Detectar divergências e falsos rompimentos"],
+          "order": 5
+        },
+        {
+          "id": "macro",
+          "label": "Macro e cenário",
+          "emoji": "🌍",
+          "tagline": "Juros, inflação, câmbio e fiscal",
+          "description": "O pano de fundo que move tudo: Selic e IPCA, ciclo econômico, fiscal e dívida pública, câmbio e fluxo global.",
+          "goals": ["Ler Selic/IPCA e juro real", "Posicionar-se no ciclo", "Avaliar risco fiscal e câmbio"],
+          "order": 6
+        },
+        {
+          "id": "risco",
+          "label": "Risco & portfólio",
+          "emoji": "🛡️",
+          "tagline": "Sobreviver para compor",
+          "description": "Position sizing, correlação real, drawdown e assimetria do prejuízo, perfil, alavancagem e stops.",
+          "goals": ["Dimensionar posição por risco", "Montar carteira descorrelacionada", "Usar stops sem se sabotar"],
+          "order": 7
+        },
+        {
+          "id": "psicologia",
+          "label": "Psicologia do investidor",
+          "emoji": "🧠",
+          "tagline": "Processo vence talento",
+          "description": "Vieses que quebram conta, plano escrito antes, diário depois e journaling para transformar erro em dado.",
+          "goals": ["Reconhecer vieses em tempo real", "Operar com plano e diário", "Transformar erros em padrão mensurável"],
+          "order": 8
+        },
+        {
+          "id": "cripto",
+          "label": "Cripto",
+          "emoji": "₿",
+          "tagline": "Alta volatilidade, regras próprias",
+          "description": "Do zero à custódia: o que é, por que BTC primeiro, seed phrase e segurança, tributação, ciclo do halving e altcoins sem ilusão.",
+          "goals": ["Guardar com segurança", "Entender ciclo e tributação", "Evitar armadilhas de altcoins"],
+          "order": 9
+        },
+        {
+          "id": "internacional",
+          "label": "Internacional",
+          "emoji": "🌎",
+          "tagline": "Dólar, BDRs e mundo lá fora",
+          "description": "Proteção de moeda e acesso ao mundo: dólar, BDRs, ETFs, juros globais e Fed, commodities e o passo a passo para investir fora.",
+          "goals": ["Calcular efeito do câmbio", "Comparar BDR vs ETF vs conta fora", "Ler Fed e commodities"],
+          "order": 10
+        },
+        {
+          "id": "day-trade",
+          "label": "Day trade & viver de trading",
+          "emoji": "⚡",
+          "tagline": "A atividade em que a maioria perde — com números",
+          "description": "A trilha sem fantasia: custos, risco intradiário, tilt e rotina, a matemática de viver disso e o kit de red flags de quem promete retorno.",
+          "goals": ["Calcular custos e breakeven", "Montar rotina com plano escrito", "Avaliar promessas e a matemática de viver de trading"],
+          "order": 11
+        }
+      ]
+    },
+    {
+      "id": "programacao",
+      "label": "Programação",
+      "emoji": "💻",
+      "description": "Linguagens e fundamentos de código, do primeiro programa à automação.",
+      "order": 2,
+      "courses": [
+        {
+          "id": "python",
+          "label": "Python",
+          "emoji": "🐍",
+          "tagline": "Do zero à automação",
+          "description": "Sintaxe, tipos, controle de fluxo e as bases para automação, dados e backend.",
+          "goals": ["Escrever e executar os primeiros programas", "Dominar variáveis e tipos", "Controlar fluxo com condições e laços"],
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "label": "Desenvolvimento Web",
+      "emoji": "🌐",
+      "description": "A base da web: estrutura, estilo e comportamento no navegador.",
+      "order": 3,
+      "courses": [
+        {
+          "id": "html",
+          "label": "HTML",
+          "emoji": "📄",
+          "tagline": "A estrutura de toda página",
+          "description": "Documento, tags essenciais, semântica e acessibilidade para montar páginas sólidas.",
+          "goals": ["Montar a estrutura de uma página", "Usar tags semânticas", "Ligar conteúdo e navegação"],
+          "order": 1
+        },
+        {
+          "id": "javascript",
+          "label": "JavaScript",
+          "emoji": "⚡",
+          "tagline": "O comportamento da web",
+          "description": "Fundamentos da linguagem e interação com o DOM: variáveis, funções, eventos e manipulação de elementos.",
+          "goals": ["Entender variáveis, funções e objetos", "Selecionar e alterar elementos", "Responder a eventos do usuário"],
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": "banco-de-dados",
+      "label": "Banco de Dados",
+      "emoji": "🗄️",
+      "description": "Consultar e combinar dados com SQL, a linguagem universal dos bancos relacionais.",
+      "order": 4,
+      "courses": [
+        {
+          "id": "sql",
+          "label": "SQL",
+          "emoji": "🧮",
+          "tagline": "Consultas que respondem perguntas",
+          "description": "SELECT, filtros, ordenação, agregações e JOINs para transformar tabelas em respostas.",
+          "goals": ["Escrever SELECT com filtros", "Agregar e ordenar resultados", "Combinar tabelas com JOIN"],
+          "order": 1
+        }
+      ]
+    }
+  ]
+}

@@ -285,7 +285,7 @@ export class InsightsService {
 
     return this.mail.send({
       to: emails.join(','),
-      subject: 'wsi-invest-ai — novos insights de IA',
+      subject: 'Compendium — novos insights de IA',
       text: `${text}\n\n(Conteúdo educacional — não é recomendação de investimento.)`,
     });
   }

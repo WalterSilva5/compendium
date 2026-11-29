@@ -149,10 +149,10 @@ export class AiProviderRegistry {
     if (def.id === 'opencode') {
       config.extraHeaders = {
         'x-opencode-session': createHash('sha256')
-          .update(`wsi-invest-ai:${tenantId}`)
+          .update(`Compendium:${tenantId}`)
           .digest('hex')
           .slice(0, 32),
-        'User-Agent': 'wsi-invest-ai/0.1',
+        'User-Agent': 'Compendium/0.1',
       };
     }
 

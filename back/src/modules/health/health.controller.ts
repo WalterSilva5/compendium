@@ -12,7 +12,7 @@ export class HealthController {
     const open = this.localMode.isEnabled();
     return {
       status: 'ok',
-      service: 'wsi-invest-ai',
+      service: 'Compendium',
       timestamp: new Date().toISOString(),
       authEnabled: !open,
       localMode: open,

@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../prisma/prisma.service';
 
-export const LOCAL_USER_EMAIL = 'local@wsi.local';
+export const LOCAL_USER_EMAIL = 'local@compendium.local';
 export const LOCAL_TENANT_SLUG = 'local';
 
 /**

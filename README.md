@@ -1,10 +1,21 @@
-# wsi-invest-ai
+# Compendium
 
-Assistente pessoal de investimentos com **agente de IA**: organiza carteira, compara renda fixa, acompanha macro (Selic, IPCA, CDI), projeta patrimônio, emite alertas e explica decisões — **sem executar ordens**.
+Plataforma de aprendizado **offline-first**: todo o acervo de cursos e aulas é versionado em Markdown no repositório — clonar o projeto entrega o conteúdo inteiro, sem internet, sem banco de conteúdo e sem serviço externo. Tem catálogo por categorias, busca instantânea, leitor de aulas, exercícios, progresso por aula/curso, métricas e objetivos do aluno.
 
-> **Aviso:** ferramenta educacional e analítica. Não é recomendação de investimento, não substitui contador/consultor e não executa operações.
+> O módulo de investimentos (carteira, macro, agente de IA) continua disponível como vertical do produto, e a trilha de investimentos é o primeiro acervo completo (57 aulas autorais).
 
 ## Funcionalidades
+
+### Aprendizado (acervo offline)
+
+- **Acervo versionado:** `content/**/*.md` — 4 categorias, 15 cursos e 67 aulas (semente autoral: investimentos, programação, web e SQL).
+- **Catálogo** por categoria → curso → aula, com progresso e "continuar de onde parou".
+- **Busca offline** no título, resumo, objetivos e corpo das aulas (sem serviço externo).
+- **Leitor de aula** em Markdown, com objetivos, seções, exercício corrigido e navegação anterior/próxima.
+- **Progresso:** conclusão por aula, percentual por curso/categoria, minutos estudados e sequência (streak).
+- **Métricas:** painel com gráficos de progresso por categoria e conclusões dos últimos 30 dias.
+- **Objetivos:** metas de aulas/minutos/conclusão de curso/sequência, com prazo e progresso automático.
+- **Conteúdo como arquivo:** adicionar aula = criar um `.md` e rodar `node scripts/build-content.mjs`.
 
 ### Plataforma
 
@@ -63,11 +74,35 @@ Assistente pessoal de investimentos com **agente de IA**: organiza carteira, com
 - **IA:** OpenAI SDK (adaptador compatible), SSE.
 - **Infra:** local-first, sem Docker (SQLite em arquivo).
 
+## Acervo offline
+
+O conteúdo é a fonte de verdade e vive no repositório:
+
+```
+content/
+├── catalog.json      # taxonomia: categorias → cursos
+├── index.json        # gerado por scripts/build-content.mjs (não editar à mão)
+├── investimentos/    # 57 aulas autorais (11 trilhas)
+├── programacao/      # Python
+├── web/              # HTML e JavaScript
+└── banco-de-dados/   # SQL
+```
+
+Cada aula é um Markdown com frontmatter (`id`, `category`, `course`, `title`, `level`, `minutes`, `objectives`, `takeaways`, `exercise`, `sources`). O índice é gerado por:
+
+```bash
+node scripts/build-content.mjs          # valida e gera content/index.json
+node scripts/build-content.mjs --check  # só valida (CI)
+node scripts/build-content.mjs --stats  # resumo do acervo
+```
+
+O `install.sh` e o `up.sh` já rodam esse passo. A API carrega `content/index.json` em memória no boot (`CatalogModule`), e o site consome `/api/catalog/*`.
+
 ## Início rápido
 
 ```bash
-git clone https://github.com/WalterSilva5/investe-ai.git && cd investe-ai
-./scripts/install.sh    # instala dependências, cria .env, banco e usuários demo
+git clone <url-do-repositorio> && cd compendium
+./scripts/install.sh    # instala dependências, cria .env, indexa o acervo, banco e usuários demo
 ./scripts/up.sh         # sobe API (3000) e front (4200)
 ```
 
@@ -77,8 +112,8 @@ Abra **http://localhost:4200** e entre com um dos usuários do seed:
 
 | E-mail | Senha | Perfil |
 |---|---|---|
-| `admin@wsi.local` | `admin123` | admin (acesso a `/admin`) |
-| `demo@wsi.local` | `demo123` | carteira de exemplo (ações, FIIs, ETF, cripto e renda fixa) |
+| `admin@compendium.local` | `admin123` | admin (acesso a `/admin`) |
+| `demo@compendium.local` | `demo123` | carteira de exemplo (ações, FIIs, ETF, cripto e renda fixa) |
 
 - **API:** http://localhost:3000/api · **Swagger:** http://localhost:3000/api/docs
 - O chat precisa de uma chave de IA: configure `OPENCODE_API_KEY` (ou outro provedor) em `back/.env`. Sem chave, o resto do app funciona normalmente.
@@ -89,7 +124,7 @@ Manualmente, se preferir:
 ```bash
 cd back && cp .env.example .env   # edite segredos e OPENCODE_API_KEY
 cd back && npm install && npx prisma db push && npm run seed && npm run build
-cd back && nohup node dist/main > /tmp/wsi-api.log 2>&1 &
+cd back && nohup node dist/main > /tmp/compendium-api.log 2>&1 &
 cd ../front && npm install && npm start -- --host 0.0.0.0
 ```
 
@@ -98,7 +133,7 @@ cd ../front && npm install && npm start -- --host 0.0.0.0
 Clone o repositório, abra o agente (OpenCode, Claude Code, Cursor, Copilot…) na pasta e cole:
 
 ```text
-Instale e rode o projeto wsi-invest-ai que está nesta pasta:
+Instale e rode o projeto Compendium que está nesta pasta:
 1. Leia o README.md (seção "Início rápido") e docs/10-api.md para entender a estrutura.
 2. Execute ./scripts/install.sh. Se algum passo falhar, diagnostique e corrija antes de seguir.
 3. Configure a chave de IA: preencha OPENCODE_API_KEY em back/.env (me pergunte o valor se não tiver).
@@ -157,11 +192,12 @@ sem push automático).
 ## Estrutura
 
 ```
-wsi-invest-ai/
+compendium/
+├── content/       # acervo em Markdown (catalog.json + index.json + aulas)
 ├── back/          # API NestJS + Prisma (SQLite em prisma/dev.db)
 ├── front/         # SPA Angular
 ├── docs/          # documentação
-└── scripts/       # up.sh, backup.sh, restore.sh
+└── scripts/       # install/up/backup + build-content.mjs
 ```
 
 ## Documentação
@@ -182,6 +218,7 @@ wsi-invest-ai/
 | [Agente de IA](docs/11-agente-de-ia.md) | arquitetura, tools, memória, streaming |
 | [Radar de oportunidades](docs/12-oportunidades.md) | narrativas, ciclo de hype, risco e ética |
 | [Oportunidades de negócio](docs/13-negocios.md) | perfil profissional, tipos de negócio e geração de ideias |
+| [Acervo e aprendizado](docs/16-acervo.md) | conteúdo offline, pipeline, catálogo, métricas e objetivos |
 
 ## Scripts
 

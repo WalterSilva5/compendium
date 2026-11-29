@@ -39,7 +39,7 @@ async function bootstrap() {
   );
 
   const config = new DocumentBuilder()
-    .setTitle('wsi-invest-ai')
+    .setTitle('Compendium')
     .setDescription('Assistente de investimentos — API')
     .setVersion('0.1.0')
     .addBearerAuth()

@@ -912,7 +912,7 @@ export class AiToolsService {
         `https://api.duckduckgo.com/?q=${encodeURIComponent(q)}&format=json&no_html=1&skip_disambig=1`,
         {
           signal: controller.signal,
-          headers: { 'User-Agent': 'wsi-invest-ai/0.1' },
+          headers: { 'User-Agent': 'Compendium/0.1' },
         },
       );
       if (!res.ok) return { result: { error: `Busca indisponível (HTTP ${res.status}).` } };
@@ -969,7 +969,7 @@ export class AiToolsService {
     try {
       const res = await fetch(url.toString(), {
         signal: controller.signal,
-        headers: { 'User-Agent': 'wsi-invest-ai/0.1', Accept: 'text/html,text/plain' },
+        headers: { 'User-Agent': 'Compendium/0.1', Accept: 'text/html,text/plain' },
       });
       if (!res.ok) return { result: { error: `Página retornou HTTP ${res.status}.` } };
       this.assertPublicUrl(res.url);

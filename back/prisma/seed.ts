@@ -3,9 +3,9 @@ import * as argon2 from 'argon2';
 
 const prisma = new PrismaClient();
 
-const ADMIN_EMAIL = 'admin@wsi.local';
+const ADMIN_EMAIL = 'admin@compendium.local';
 const ADMIN_PASSWORD = 'admin123';
-const DEMO_EMAIL = 'demo@wsi.local';
+const DEMO_EMAIL = 'demo@compendium.local';
 const DEMO_PASSWORD = 'demo123';
 
 async function main() {

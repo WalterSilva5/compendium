@@ -117,7 +117,7 @@ export class NewsService {
     try {
       const response = await fetch(feed.url, {
         headers: {
-          'User-Agent': 'Mozilla/5.0 (wsi-invest-ai/0.1)',
+          'User-Agent': 'Mozilla/5.0 (Compendium/0.1)',
           Accept: 'application/rss+xml, application/xml, text/xml, */*',
         },
         signal: AbortSignal.timeout(8000),

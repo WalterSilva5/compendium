@@ -35,7 +35,7 @@ export class MailService {
     }
     try {
       await this.transporter.sendMail({
-        from: process.env.SMTP_FROM || process.env.SMTP_USER || 'no-reply@wsi-invest-ai.local',
+        from: process.env.SMTP_FROM || process.env.SMTP_USER || 'no-reply@Compendium.local',
         to: options.to,
         subject: options.subject,
         text: options.text,

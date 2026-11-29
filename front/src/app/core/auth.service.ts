@@ -26,7 +26,7 @@ export class AuthService {
   private readonly api = inject(ApiService);
 
   readonly user = signal<AuthUser | null>(this.readUser());
-  readonly tenantId = signal<string | null>(localStorage.getItem('wsi.tenantId'));
+  readonly tenantId = signal<string | null>(localStorage.getItem('compendium.tenantId'));
   readonly memberships = signal<Membership[]>([]);
   /**
    * Ambiente aberto (AUTH_ENABLED=false no back, padrão): entra direto,
@@ -46,7 +46,7 @@ export class AuthService {
       this.resolveReady = resolve;
     });
     this.checkOpenMode();
-    if (localStorage.getItem('wsi.accessToken')) {
+    if (localStorage.getItem('compendium.accessToken')) {
       this.refreshSession();
     }
   }
@@ -59,7 +59,7 @@ export class AuthService {
         if (open) {
           this.openMode.set(true);
           if (!this.user()) {
-            const localUser: AuthUser = { id: 'local', email: 'local@wsi.local', name: 'Local' };
+            const localUser: AuthUser = { id: 'local', email: 'local@compendium.local', name: 'Local' };
             this.user.set(localUser);
           }
           this.refreshMemberships();
@@ -83,17 +83,17 @@ export class AuthService {
   }
 
   logout() {
-    localStorage.removeItem('wsi.accessToken');
-    localStorage.removeItem('wsi.refreshToken');
-    localStorage.removeItem('wsi.tenantId');
-    localStorage.removeItem('wsi.user');
+    localStorage.removeItem('compendium.accessToken');
+    localStorage.removeItem('compendium.refreshToken');
+    localStorage.removeItem('compendium.tenantId');
+    localStorage.removeItem('compendium.user');
     this.user.set(null);
     this.tenantId.set(null);
     this.memberships.set([]);
   }
 
   selectTenant(tenantId: string) {
-    localStorage.setItem('wsi.tenantId', tenantId);
+    localStorage.setItem('compendium.tenantId', tenantId);
     this.tenantId.set(tenantId);
   }
 
@@ -101,7 +101,7 @@ export class AuthService {
     this.api.get<Membership[]>('/tenants').subscribe({
       next: (memberships) => {
         this.memberships.set(memberships);
-        const current = localStorage.getItem('wsi.tenantId');
+        const current = localStorage.getItem('compendium.tenantId');
         if (memberships.length && (!current || !memberships.some((m) => m.tenantId === current))) {
           this.selectTenant(memberships[0].tenantId);
         }
@@ -110,9 +110,9 @@ export class AuthService {
   }
 
   private applySession(res: AuthResponse) {
-    localStorage.setItem('wsi.accessToken', res.accessToken);
-    localStorage.setItem('wsi.refreshToken', res.refreshToken);
-    localStorage.setItem('wsi.user', JSON.stringify(res.user));
+    localStorage.setItem('compendium.accessToken', res.accessToken);
+    localStorage.setItem('compendium.refreshToken', res.refreshToken);
+    localStorage.setItem('compendium.user', JSON.stringify(res.user));
     this.user.set(res.user);
     this.loadMemberships();
   }
@@ -122,7 +122,7 @@ export class AuthService {
       next: (me) => {
         this.user.set({ id: me.id, email: me.email, name: me.name });
         this.memberships.set(me.memberships ?? []);
-        const tenant = localStorage.getItem('wsi.tenantId');
+        const tenant = localStorage.getItem('compendium.tenantId');
         if (!tenant && me.memberships?.length) {
           this.selectTenant(me.memberships[0].tenantId);
         }
@@ -138,7 +138,7 @@ export class AuthService {
     this.api.get<Membership[]>('/tenants').subscribe({
       next: (memberships) => {
         this.memberships.set(memberships);
-        if (!localStorage.getItem('wsi.tenantId') && memberships.length) {
+        if (!localStorage.getItem('compendium.tenantId') && memberships.length) {
           this.selectTenant(memberships[0].tenantId);
         }
       },
@@ -147,7 +147,7 @@ export class AuthService {
 
   private readUser(): AuthUser | null {
     try {
-      const raw = localStorage.getItem('wsi.user');
+      const raw = localStorage.getItem('compendium.user');
       return raw ? (JSON.parse(raw) as AuthUser) : null;
     } catch {
       return null;

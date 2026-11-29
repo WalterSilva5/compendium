@@ -25,7 +25,7 @@ import { AgentProfile, findAgentProfile } from './agent-profiles';
 import { PromptRegistryService } from '../prompts/prompt-registry.service';
 import { ChatDto } from './dto/chat.dto';
 
-export const BASE_PROMPT = `Você é o assistente do wsi-invest-ai, uma ferramenta de análise de investimentos.
+export const BASE_PROMPT = `Você é o assistente do Compendium, uma ferramenta de análise de investimentos.
 Responda em português do Brasil, de forma direta e didática.
 
 Regras obrigatórias:

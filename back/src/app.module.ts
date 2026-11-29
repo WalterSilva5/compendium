@@ -32,6 +32,7 @@ import { LearningModule } from './modules/learning/learning.module';
 import { DiscoveryModule } from './modules/discovery/discovery.module';
 import { PromptsModule } from './modules/prompts/prompts.module';
 import { TeachModule } from './modules/teach/teach.module';
+import { CatalogModule } from './modules/catalog/catalog.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { BusinessModule } from './modules/business/business.module';
 import { PaperModule } from './modules/paper/paper.module';
@@ -72,6 +73,7 @@ import { PaperModule } from './modules/paper/paper.module';
     PromptsModule,
     PaperModule,
     TeachModule,
+    CatalogModule,
     NotificationsModule,
   ],
   providers: [

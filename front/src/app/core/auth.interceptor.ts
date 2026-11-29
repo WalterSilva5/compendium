@@ -1,8 +1,8 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  const token = localStorage.getItem('wsi.accessToken');
-  const tenantId = localStorage.getItem('wsi.tenantId');
+  const token = localStorage.getItem('compendium.accessToken');
+  const tenantId = localStorage.getItem('compendium.tenantId');
 
   let headers = req.headers;
   if (token) headers = headers.set('Authorization', `Bearer ${token}`);

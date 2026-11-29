@@ -23,7 +23,7 @@ export class NotificationsService {
   readonly unread = signal(0);
 
   private timer: ReturnType<typeof setInterval> | null = null;
-  private lastNotifiedKey = localStorage.getItem('wsi.notifiedKey') || '';
+  private lastNotifiedKey = localStorage.getItem('compendium.notifiedKey') || '';
 
   constructor() {
     this.load();
@@ -91,7 +91,7 @@ export class NotificationsService {
     }
     if (hot.length) {
       this.lastNotifiedKey = hot[0].createdAt;
-      localStorage.setItem('wsi.notifiedKey', this.lastNotifiedKey);
+      localStorage.setItem('compendium.notifiedKey', this.lastNotifiedKey);
     }
   }
 }

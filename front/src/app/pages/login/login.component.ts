@@ -9,7 +9,7 @@ import { AuthService } from '../../core/auth.service';
   template: `
     <div class="auth-page">
       <div class="auth-card">
-        <div class="brand">wsi-invest-ai</div>
+        <div class="brand">Compendium</div>
         <h1>{{ mode() === 'login' ? 'Entrar' : 'Criar conta' }}</h1>
         <p class="muted small">
           Assistente de investimentos — análise, carteira e renda fixa.

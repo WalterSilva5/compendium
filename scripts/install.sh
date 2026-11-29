@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Instalação fácil do wsi-invest-ai: dependências, banco, seed e build.
+# Instalação fácil do Compendium: dependências, banco, seed e build.
 # Uso: ./scripts/install.sh [--seed]   (idempotente — pode rodar de novo)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-echo "==> wsi-invest-ai: instalação"
+echo "==> Compendium: instalação"
 
 # 1) Pré-requisitos
 if ! command -v node >/dev/null 2>&1; then
@@ -32,18 +32,23 @@ echo "==> Instalando dependências do back..."
 echo "==> Instalando dependências do front..."
 (cd "$ROOT/front" && npm install --no-fund --no-audit --silent) || true
 
-# 4) Banco (SQLite em arquivo — sem Docker)
+# 4) Acervo (Markdown → content/index.json, 100% offline)
+echo "==> Validando e indexando o acervo (content/)..."
+node "$ROOT/scripts/build-content.mjs" --check
+node "$ROOT/scripts/build-content.mjs" >/dev/null
+
+# 5) Banco (SQLite em arquivo — sem Docker)
 echo "==> Sincronizando banco (prisma db push)..."
 (cd "$ROOT/back" && npx prisma db push --skip-generate >/dev/null)
 (cd "$ROOT/back" && npx prisma generate >/dev/null)
 
-# 5) Seed (usuários demo) — opcional, padrão sim
+# 6) Seed (usuários demo) — opcional, padrão sim
 if [ "${1:-}" != "--no-seed" ]; then
-  echo "==> Seed (admin@wsi.local / demo@wsi.local)..."
+  echo "==> Seed (admin@compendium.local / demo@compendium.local)..."
   (cd "$ROOT/back" && npm run seed >/dev/null) || echo "    seed falhou ou já aplicado — seguindo."
 fi
 
-# 6) Build do back
+# 7) Build do back
 echo "==> Compilando o back..."
 (cd "$ROOT/back" && npm run build --silent >/dev/null)
 

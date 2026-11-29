@@ -48,7 +48,7 @@ interface NavGroup {
     <p-toast />
     <header class="topbar">
       <p-button icon="pi pi-bars" [text]="true" (onClick)="drawer.set(true)" ariaLabel="Abrir menu" />
-      <div class="logo">wsi<span>-invest-ai</span></div>
+      <div class="logo">Compendium</div>
       <div class="grow"></div>
       <app-notifications-bell />
       <p-button
@@ -62,7 +62,7 @@ interface NavGroup {
     <div class="layout">
       <aside class="sidebar desktop">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <div class="logo">wsi<span>-invest-ai</span></div>
+          <div class="logo">Compendium</div>
           <app-notifications-bell />
         </div>
         <ng-container *ngTemplateOutlet="workspaceBlock" />
@@ -86,7 +86,7 @@ interface NavGroup {
     >
       <aside class="sidebar" style="height:100%">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <div class="logo">wsi<span>-invest-ai</span></div>
+          <div class="logo">Compendium</div>
           <app-notifications-bell />
         </div>
         <ng-container *ngTemplateOutlet="workspaceBlock" />
@@ -203,7 +203,7 @@ export class ShellComponent {
   readonly dialog = signal(false);
   readonly creating = signal(false);
   readonly companyError = signal<string | null>(null);
-  readonly dark = signal(localStorage.getItem('wsi.theme') === 'dark');
+  readonly dark = signal(localStorage.getItem('compendium.theme') === 'dark');
 
   companyName = '';
   companyKind: 'PERSONAL' | 'COMPANY' = 'PERSONAL';
@@ -236,12 +236,19 @@ export class ShellComponent {
       ],
     },
     {
+      title: 'Aprendizado',
+      items: [
+        { path: '/app/catalog', label: 'Aprender', icon: 'pi-book' },
+        { path: '/app/progress', label: 'Progresso', icon: 'pi-chart-line' },
+        { path: '/app/goals', label: 'Objetivos', icon: 'pi-flag' },
+      ],
+    },
+    {
       title: 'Dia a dia',
       items: [
         { path: '/app/finance', label: 'Finanças', icon: 'pi-wallet' },
         { path: '/app/banking', label: 'Extratos', icon: 'pi-receipt' },
         { path: '/app/notes', label: 'Diário', icon: 'pi-file-edit' },
-        { path: '/app/teach', label: 'Aprender a investir', icon: 'pi-book' },
       ],
     },
     {
@@ -324,7 +331,7 @@ export class ShellComponent {
 
   toggleDark() {
     this.dark.update((v) => !v);
-    localStorage.setItem('wsi.theme', this.dark() ? 'dark' : 'light');
+    localStorage.setItem('compendium.theme', this.dark() ? 'dark' : 'light');
     this.applyTheme();
   }
 

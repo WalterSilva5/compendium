@@ -57,7 +57,7 @@ O ciclo é **manual ou agendado** — por padrão semanal, fora do horário úti
 
 ```cron
 # sábado, 04:00 — manutenção semanal do código
-0 4 * * 6  cd /caminho/do/wsi-invest-ai && bash scripts/self-maintenance.sh >> /tmp/self-maintenance-cron.log 2>&1
+0 4 * * 6  cd /caminho/do/Compendium && bash scripts/self-maintenance.sh >> /tmp/self-maintenance-cron.log 2>&1
 ```
 
 O relatório da última execução fica em

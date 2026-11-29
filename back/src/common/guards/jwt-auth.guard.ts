@@ -4,7 +4,7 @@ import { LocalModeService } from '../local-mode.service';
 
 /**
  * Em modo local (LOCAL_MODE=true, padrão) o acesso é liberado sem JWT,
- * usando o usuário/tenant fixo `local@wsi.local`.
+ * usando o usuário/tenant fixo `local@compendium.local`.
  * Em deploy aberto (LOCAL_MODE=false) exige JWT normalmente.
  */
 @Injectable()

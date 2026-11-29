@@ -9,7 +9,7 @@ import { ApiService } from '../../core/api.service';
   template: `
     <div class="auth-page">
       <div class="auth-card">
-        <div class="brand">wsi-invest-ai</div>
+        <div class="brand">Compendium</div>
         <h1>{{ token ? 'Redefinir senha' : 'Recuperar senha' }}</h1>
 
         @if (token) {

@@ -142,7 +142,7 @@ export class AuthService {
     });
     return {
       secret,
-      otpauthUrl: generateURI({ secret, label: user.email, issuer: 'wsi-invest-ai' }),
+      otpauthUrl: generateURI({ secret, label: user.email, issuer: 'Compendium' }),
     };
   }
 
