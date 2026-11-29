@@ -74,8 +74,9 @@ function walk(dir) {
   const out = [];
   for (const entry of readdirSync(dir)) {
     const full = join(dir, entry);
+    const lower = entry.toLowerCase();
     if (statSync(full).isDirectory()) out.push(...walk(full));
-    else if (entry.endsWith('.md') && entry.toLowerCase() !== 'readme.md') out.push(full);
+    else if (entry.endsWith('.md') && !['readme.md', 'tree.md'].includes(lower)) out.push(full);
   }
   return out;
 }

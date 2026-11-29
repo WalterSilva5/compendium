@@ -14,7 +14,11 @@
           "emoji": "🧭",
           "tagline": "A base: gráfico, tendência, risco/retorno",
           "description": "O ponto de partida obrigatório. Ler um gráfico sem se enganar com a janela, identificar tendência com médias, usar RSI como contexto, calcular ganho/risco e entender ciclos e diversificação.",
-          "goals": ["Ler tendência, RSI e níveis", "Calcular ganho/risco antes de decidir", "Entender ciclos e diversificação real"],
+          "goals": [
+            "Ler tendência, RSI e níveis",
+            "Calcular ganho/risco antes de decidir",
+            "Entender ciclos e diversificação real"
+          ],
           "order": 1
         },
         {
@@ -23,7 +27,11 @@
           "emoji": "🏦",
           "tagline": "O porto seguro: juro real, Tesouro, crédito",
           "description": "Do juro básico ao crédito privado: Selic/CDI/juro real, os três Tesouros, CDB/LCI/LCA com FGC, debêntures e escada de vencimentos.",
-          "goals": ["Calcular juro real e comparar produtos", "Montar reserva + escada", "Avaliar crédito privado e FGC"],
+          "goals": [
+            "Calcular juro real e comparar produtos",
+            "Montar reserva + escada",
+            "Avaliar crédito privado e FGC"
+          ],
           "order": 2
         },
         {
@@ -32,7 +40,11 @@
           "emoji": "📊",
           "tagline": "Ser sócio: lucro, múltiplos, balanço",
           "description": "Da tese de sócio ao balanço: P/L, P/VP e DY, ROE e margens, dividendos sustentáveis, leitura de DRE e valuation por fluxo de caixa.",
-          "goals": ["Comparar múltiplos com contexto", "Ler DRE, dívida e caixa", "Detectar armadilhas contábeis"],
+          "goals": [
+            "Comparar múltiplos com contexto",
+            "Ler DRE, dívida e caixa",
+            "Detectar armadilhas contábeis"
+          ],
           "order": 3
         },
         {
@@ -41,7 +53,11 @@
           "emoji": "🏢",
           "tagline": "Renda mensal e gestão terceirizada",
           "description": "Tijolo vs papel, vacância e inadimplência, ETFs como núcleo, taxa de administração e análise prática de FIIs e multimercados.",
-          "goals": ["Avaliar FII por vacância e risco", "Usar ETF como núcleo", "Ler taxa e lâmina de fundo"],
+          "goals": [
+            "Avaliar FII por vacância e risco",
+            "Usar ETF como núcleo",
+            "Ler taxa e lâmina de fundo"
+          ],
           "order": 4
         },
         {
@@ -50,7 +66,11 @@
           "emoji": "🕯️",
           "tagline": "Candles, volume e divergências",
           "description": "Leitura fina do gráfico: candles e pavios, volume como confirmação, divergências de momentum e armadilhas de rompimento.",
-          "goals": ["Ler candles e sombras", "Usar volume para confirmar", "Detectar divergências e falsos rompimentos"],
+          "goals": [
+            "Ler candles e sombras",
+            "Usar volume para confirmar",
+            "Detectar divergências e falsos rompimentos"
+          ],
           "order": 5
         },
         {
@@ -59,7 +79,11 @@
           "emoji": "🌍",
           "tagline": "Juros, inflação, câmbio e fiscal",
           "description": "O pano de fundo que move tudo: Selic e IPCA, ciclo econômico, fiscal e dívida pública, câmbio e fluxo global.",
-          "goals": ["Ler Selic/IPCA e juro real", "Posicionar-se no ciclo", "Avaliar risco fiscal e câmbio"],
+          "goals": [
+            "Ler Selic/IPCA e juro real",
+            "Posicionar-se no ciclo",
+            "Avaliar risco fiscal e câmbio"
+          ],
           "order": 6
         },
         {
@@ -68,7 +92,11 @@
           "emoji": "🛡️",
           "tagline": "Sobreviver para compor",
           "description": "Position sizing, correlação real, drawdown e assimetria do prejuízo, perfil, alavancagem e stops.",
-          "goals": ["Dimensionar posição por risco", "Montar carteira descorrelacionada", "Usar stops sem se sabotar"],
+          "goals": [
+            "Dimensionar posição por risco",
+            "Montar carteira descorrelacionada",
+            "Usar stops sem se sabotar"
+          ],
           "order": 7
         },
         {
@@ -77,7 +105,11 @@
           "emoji": "🧠",
           "tagline": "Processo vence talento",
           "description": "Vieses que quebram conta, plano escrito antes, diário depois e journaling para transformar erro em dado.",
-          "goals": ["Reconhecer vieses em tempo real", "Operar com plano e diário", "Transformar erros em padrão mensurável"],
+          "goals": [
+            "Reconhecer vieses em tempo real",
+            "Operar com plano e diário",
+            "Transformar erros em padrão mensurável"
+          ],
           "order": 8
         },
         {
@@ -86,7 +118,11 @@
           "emoji": "₿",
           "tagline": "Alta volatilidade, regras próprias",
           "description": "Do zero à custódia: o que é, por que BTC primeiro, seed phrase e segurança, tributação, ciclo do halving e altcoins sem ilusão.",
-          "goals": ["Guardar com segurança", "Entender ciclo e tributação", "Evitar armadilhas de altcoins"],
+          "goals": [
+            "Guardar com segurança",
+            "Entender ciclo e tributação",
+            "Evitar armadilhas de altcoins"
+          ],
           "order": 9
         },
         {
@@ -95,7 +131,11 @@
           "emoji": "🌎",
           "tagline": "Dólar, BDRs e mundo lá fora",
           "description": "Proteção de moeda e acesso ao mundo: dólar, BDRs, ETFs, juros globais e Fed, commodities e o passo a passo para investir fora.",
-          "goals": ["Calcular efeito do câmbio", "Comparar BDR vs ETF vs conta fora", "Ler Fed e commodities"],
+          "goals": [
+            "Calcular efeito do câmbio",
+            "Comparar BDR vs ETF vs conta fora",
+            "Ler Fed e commodities"
+          ],
           "order": 10
         },
         {
@@ -104,7 +144,11 @@
           "emoji": "⚡",
           "tagline": "A atividade em que a maioria perde — com números",
           "description": "A trilha sem fantasia: custos, risco intradiário, tilt e rotina, a matemática de viver disso e o kit de red flags de quem promete retorno.",
-          "goals": ["Calcular custos e breakeven", "Montar rotina com plano escrito", "Avaliar promessas e a matemática de viver de trading"],
+          "goals": [
+            "Calcular custos e breakeven",
+            "Montar rotina com plano escrito",
+            "Avaliar promessas e a matemática de viver de trading"
+          ],
           "order": 11
         }
       ]
@@ -122,8 +166,51 @@
           "emoji": "🐍",
           "tagline": "Do zero à automação",
           "description": "Sintaxe, tipos, controle de fluxo e as bases para automação, dados e backend.",
-          "goals": ["Escrever e executar os primeiros programas", "Dominar variáveis e tipos", "Controlar fluxo com condições e laços"],
+          "goals": [
+            "Escrever e executar os primeiros programas",
+            "Dominar variáveis e tipos",
+            "Controlar fluxo com condições e laços"
+          ],
           "order": 1
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "emoji": "⚙️",
+          "tagline": "A base dos sistemas",
+          "description": "Sintaxe, tipos, memória e ponteiros: a linguagem que ensina como o computador realmente funciona.",
+          "goals": [
+            "Compilar e executar programas em C",
+            "Entender tipos e memória",
+            "Usar ponteiros com segurança"
+          ],
+          "order": 2
+        },
+        {
+          "id": "go",
+          "label": "Go",
+          "emoji": "🐹",
+          "tagline": "Simples, rápido e concorrente",
+          "description": "Sintaxe enxuta, structs, slices, maps e concorrência com goroutines.",
+          "goals": [
+            "Escrever programas idiomáticos",
+            "Modelar dados com structs",
+            "Usar goroutines e channels"
+          ],
+          "order": 3
+        },
+        {
+          "id": "rust",
+          "label": "Rust",
+          "emoji": "🦀",
+          "tagline": "Segurança de memória sem GC",
+          "description": "Ownership, borrow e o modelo que elimina classes de bugs em tempo de compilação.",
+          "goals": [
+            "Entender ownership e borrow",
+            "Escrever código seguro",
+            "Usar Result para erros"
+          ],
+          "order": 4
         }
       ]
     },
@@ -140,7 +227,11 @@
           "emoji": "📄",
           "tagline": "A estrutura de toda página",
           "description": "Documento, tags essenciais, semântica e acessibilidade para montar páginas sólidas.",
-          "goals": ["Montar a estrutura de uma página", "Usar tags semânticas", "Ligar conteúdo e navegação"],
+          "goals": [
+            "Montar a estrutura de uma página",
+            "Usar tags semânticas",
+            "Ligar conteúdo e navegação"
+          ],
           "order": 1
         },
         {
@@ -149,8 +240,38 @@
           "emoji": "⚡",
           "tagline": "O comportamento da web",
           "description": "Fundamentos da linguagem e interação com o DOM: variáveis, funções, eventos e manipulação de elementos.",
-          "goals": ["Entender variáveis, funções e objetos", "Selecionar e alterar elementos", "Responder a eventos do usuário"],
+          "goals": [
+            "Entender variáveis, funções e objetos",
+            "Selecionar e alterar elementos",
+            "Responder a eventos do usuário"
+          ],
+          "order": 3
+        },
+        {
+          "id": "css",
+          "label": "CSS",
+          "emoji": "🎨",
+          "tagline": "Estilo e layout",
+          "description": "Seletores, box model, Flexbox, Grid e responsividade.",
+          "goals": [
+            "Estilizar páginas",
+            "Dominar Flexbox e Grid",
+            "Construir layouts responsivos"
+          ],
           "order": 2
+        },
+        {
+          "id": "typescript",
+          "label": "TypeScript",
+          "emoji": "🔷",
+          "tagline": "JavaScript com tipos",
+          "description": "Tipos, interfaces, generics e integração com Angular.",
+          "goals": [
+            "Tipar código JavaScript",
+            "Usar interfaces e generics",
+            "Aplicar TS no Angular"
+          ],
+          "order": 4
         }
       ]
     },
@@ -167,8 +288,625 @@
           "emoji": "🧮",
           "tagline": "Consultas que respondem perguntas",
           "description": "SELECT, filtros, ordenação, agregações e JOINs para transformar tabelas em respostas.",
-          "goals": ["Escrever SELECT com filtros", "Agregar e ordenar resultados", "Combinar tabelas com JOIN"],
+          "goals": [
+            "Escrever SELECT com filtros",
+            "Agregar e ordenar resultados",
+            "Combinar tabelas com JOIN"
+          ],
           "order": 1
+        },
+        {
+          "id": "postgres",
+          "label": "PostgreSQL",
+          "emoji": "🐘",
+          "tagline": "O banco relacional de verdade",
+          "description": "Instalação, psql, índices, transações e MVCC.",
+          "goals": [
+            "Conectar e consultar",
+            "Criar índices eficientes",
+            "Entender transações"
+          ],
+          "order": 2
+        },
+        {
+          "id": "modelagem",
+          "label": "Modelagem de dados",
+          "emoji": "🧩",
+          "tagline": "Projetar antes de codar",
+          "description": "Entidades, relacionamentos e normalização.",
+          "goals": [
+            "Modelar entidades",
+            "Normalizar tabelas",
+            "Evitar armadilhas comuns"
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "ciencia-da-computacao",
+      "label": "Ciência da Computação",
+      "emoji": "🧠",
+      "description": "Fundamentos que atravessam linguagens: complexidade, estruturas de dados e redes.",
+      "order": 5,
+      "courses": [
+        {
+          "id": "estruturas-de-dados",
+          "label": "Algoritmos e Estruturas de Dados",
+          "emoji": "🧮",
+          "tagline": "Escolher a estrutura certa",
+          "description": "Big-O, listas, pilhas, filas, árvores e busca.",
+          "goals": [
+            "Analisar complexidade",
+            "Escolher a estrutura adequada",
+            "Implementar busca e árvores"
+          ],
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "java-e-jvm",
+      "label": "Java & JVM",
+      "emoji": "☕",
+      "description": "Java moderno e o ecossistema Spring para backend.",
+      "order": 6,
+      "courses": [
+        {
+          "id": "java-fundamentos",
+          "label": "Java fundamentos",
+          "emoji": "☕",
+          "tagline": "Do primeiro programa à OO",
+          "description": "Sintaxe, classes, herança, coleções e streams.",
+          "goals": [
+            "Compilar e executar Java",
+            "Modelar com classes",
+            "Usar coleções e streams"
+          ],
+          "order": 1
+        },
+        {
+          "id": "spring-boot",
+          "label": "Spring Boot",
+          "emoji": "🍃",
+          "tagline": "Backend produtivo",
+          "description": "REST, injeção de dependência e persistência com JPA.",
+          "goals": [
+            "Criar uma API REST",
+            "Injetar dependências",
+            "Persistir com JPA"
+          ],
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": "devops",
+      "label": "DevOps",
+      "emoji": "🛠️",
+      "description": "Versionamento, containers e operação.",
+      "order": 7,
+      "courses": [
+        {
+          "id": "git",
+          "label": "Git",
+          "emoji": "🌳",
+          "tagline": "Versionar sem medo",
+          "description": "Commits, branches, merge e colaboração.",
+          "goals": [
+            "Versionar projetos",
+            "Trabalhar com branches",
+            "Colaborar via remoto"
+          ],
+          "order": 1
+        },
+        {
+          "id": "docker",
+          "label": "Docker",
+          "emoji": "🐳",
+          "tagline": "Empacotar e rodar",
+          "description": "Imagens, containers, Compose e boas práticas.",
+          "goals": [
+            "Criar imagens",
+            "Orquestrar com Compose",
+            "Aplicar boas práticas"
+          ],
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": "qualidade",
+      "label": "Qualidade de Software",
+      "emoji": "✅",
+      "description": "Testes e práticas para entregar com confiança.",
+      "order": 8,
+      "courses": [
+        {
+          "id": "testes",
+          "label": "Testes de software",
+          "emoji": "🧪",
+          "tagline": "Provar que funciona",
+          "description": "Testes unitários, TDD e automação.",
+          "goals": [
+            "Escrever testes unitários",
+            "Aplicar TDD",
+            "Automatizar a suíte"
+          ],
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile",
+      "emoji": "📱",
+      "description": "Aplicativos móveis multiplataforma.",
+      "order": 9,
+      "courses": [
+        {
+          "id": "flutter",
+          "label": "Flutter",
+          "emoji": "🦋",
+          "tagline": "Apps com Dart",
+          "description": "Widgets, layout e o primeiro app multiplataforma.",
+          "goals": [
+            "Criar um app Flutter",
+            "Compor widgets",
+            "Construir layouts"
+          ],
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "machine-learning",
+      "label": "Machine Learning",
+      "emoji": "🤖",
+      "description": "Fundamentos de ML e o caminho com Python.",
+      "order": 10,
+      "courses": [
+        {
+          "id": "fundamentos",
+          "label": "Fundamentos de ML",
+          "emoji": "🧠",
+          "tagline": "O que é e como avaliar",
+          "description": "Tipos de aprendizado, treino/validação e métricas.",
+          "goals": [
+            "Diferenciar tipos de ML",
+            "Separar treino e teste",
+            "Ler métricas"
+          ],
+          "order": 1
+        },
+        {
+          "id": "python-para-dados",
+          "label": "Python para dados",
+          "emoji": "📊",
+          "tagline": "Pandas e scikit-learn",
+          "description": "DataFrames, limpeza e o primeiro modelo.",
+          "goals": [
+            "Manipular DataFrames",
+            "Limpar dados",
+            "Treinar um modelo"
+          ],
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": "big-data",
+      "label": "Big Data & Analytics",
+      "emoji": "📊",
+      "description": "Processamento de dados em escala e análise.",
+      "order": 11,
+      "courses": [
+        {
+          "id": "hadoop",
+          "label": "Hadoop",
+          "emoji": "🛢️",
+          "tagline": "O ecossistema de dados em escala",
+          "description": "HDFS, MapReduce e o papel do Hadoop no data lake.",
+          "goals": [
+            "Entender HDFS e MapReduce",
+            "Reconhecer o ecossistema",
+            "Saber quando usar"
+          ],
+          "order": 1
+        },
+        {
+          "id": "spark",
+          "label": "Apache Spark",
+          "emoji": "⚡",
+          "tagline": "Processamento em memória",
+          "description": "RDDs, DataFrames, Spark SQL e jobs distribuídos.",
+          "goals": [
+            "Entender RDD vs DataFrame",
+            "Escrever um job Spark",
+            "Otimizar partições"
+          ],
+          "order": 2
+        },
+        {
+          "id": "power-bi",
+          "label": "Power BI",
+          "emoji": "📈",
+          "tagline": "Dashboards que respondem",
+          "description": "Modelagem, DAX e visualização de dados.",
+          "goals": [
+            "Conectar fontes",
+            "Modelar dados",
+            "Criar visualizações"
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "microsoft",
+      "label": "Microsoft Technologies",
+      "emoji": "🪟",
+      "description": "C#/.NET e Azure.",
+      "order": 12,
+      "courses": [
+        {
+          "id": "csharp-dotnet",
+          "label": "C# e .NET",
+          "emoji": "🟪",
+          "tagline": "Backend e aplicações",
+          "description": "Sintaxe, orientação a objetos, LINQ e ASP.NET Core.",
+          "goals": [
+            "Escrever C# idiomático",
+            "Modelar com OO",
+            "Criar uma API"
+          ],
+          "order": 1
+        },
+        {
+          "id": "azure",
+          "label": "Microsoft Azure",
+          "emoji": "☁️",
+          "tagline": "Cloud da Microsoft",
+          "description": "Serviços, App Service, funções e armazenamento.",
+          "goals": [
+            "Navegar no portal",
+            "Publicar um App Service",
+            "Entender custos"
+          ],
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": "xml",
+      "label": "XML Technologies",
+      "emoji": "📄",
+      "description": "XML, XSLT e integração de dados.",
+      "order": 13,
+      "courses": [
+        {
+          "id": "xml",
+          "label": "XML",
+          "emoji": "🔖",
+          "tagline": "Dados estruturados",
+          "description": "Sintaxe, namespaces, validação e parsing.",
+          "goals": [
+            "Escrever XML válido",
+            "Usar namespaces",
+            "Validar com XSD"
+          ],
+          "order": 1
+        },
+        {
+          "id": "xslt",
+          "label": "XSLT",
+          "emoji": "🔀",
+          "tagline": "Transformar XML",
+          "description": "Transformações XSLT e XPath.",
+          "goals": [
+            "Entender XPath",
+            "Escrever templates",
+            "Transformar documentos"
+          ],
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": "script",
+      "label": "Script Programming",
+      "emoji": "📜",
+      "description": "Automação com Bash e PowerShell.",
+      "order": 14,
+      "courses": [
+        {
+          "id": "bash",
+          "label": "Bash",
+          "emoji": "🐚",
+          "tagline": "Automação no terminal",
+          "description": "Variáveis, condicionais, laços e pipes.",
+          "goals": [
+            "Escrever scripts",
+            "Tratar erros",
+            "Automatizar tarefas"
+          ],
+          "order": 1
+        },
+        {
+          "id": "powershell",
+          "label": "PowerShell",
+          "emoji": "💙",
+          "tagline": "Automação no Windows",
+          "description": "Cmdlets, pipeline de objetos e módulos.",
+          "goals": [
+            "Usar cmdlets",
+            "Filtrar objetos",
+            "Criar scripts"
+          ],
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": "mainframe",
+      "label": "MainFrame",
+      "emoji": "🖥️",
+      "description": "COBOL, JCL e o mundo mainframe.",
+      "order": 15,
+      "courses": [
+        {
+          "id": "cobol",
+          "label": "COBOL",
+          "emoji": "🏛️",
+          "tagline": "O legado que processa o mundo",
+          "description": "Divisões, dados, arquivos e lógica.",
+          "goals": [
+            "Entender a estrutura",
+            "Declarar dados",
+            "Processar arquivos"
+          ],
+          "order": 1
+        },
+        {
+          "id": "jcl",
+          "label": "JCL",
+          "emoji": "🗂️",
+          "tagline": "Orquestrar jobs",
+          "description": "JOB, EXEC, DD e o fluxo de jobs.",
+          "goals": [
+            "Montar um JOB",
+            "Entender DD",
+            "Ler logs"
+          ],
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": "telecom",
+      "label": "Telecom",
+      "emoji": "📡",
+      "description": "Redes móveis e comunicação.",
+      "order": 16,
+      "courses": [
+        {
+          "id": "5g",
+          "label": "5G",
+          "emoji": "📶",
+          "tagline": "A nova geração móvel",
+          "description": "Bandas, latência, densidade e casos de uso.",
+          "goals": [
+            "Entender o 5G",
+            "Comparar com 4G",
+            "Conhecer casos de uso"
+          ],
+          "order": 1
+        },
+        {
+          "id": "lte",
+          "label": "LTE",
+          "emoji": "📡",
+          "tagline": "A base do 4G",
+          "description": "Arquitetura, OFDMA e mobilidade.",
+          "goals": [
+            "Entender a arquitetura",
+            "Conhecer OFDMA",
+            "Ler métricas"
+          ],
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": "engenharia",
+      "label": "Engenharia",
+      "emoji": "⚙️",
+      "description": "Controle, sinais e eletrônica.",
+      "order": 17,
+      "courses": [
+        {
+          "id": "sistemas-controle",
+          "label": "Sistemas de Controle",
+          "emoji": "🎛️",
+          "tagline": "Malha fechada",
+          "description": "Sinais, realimentação, estabilidade e PID.",
+          "goals": [
+            "Modelar sistemas",
+            "Analisar estabilidade",
+            "Ajustar um PID"
+          ],
+          "order": 1
+        },
+        {
+          "id": "eletronica",
+          "label": "Eletrônica",
+          "emoji": "🔌",
+          "tagline": "Componentes e circuitos",
+          "description": "Tensão, corrente, resistores e semicondutores.",
+          "goals": [
+            "Aplicar lei de Ohm",
+            "Ler circuitos",
+            "Entender diodos/transistores"
+          ],
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": "matematica",
+      "label": "Matemática",
+      "emoji": "➗",
+      "description": "Álgebra, estatística e fundamentos.",
+      "order": 18,
+      "courses": [
+        {
+          "id": "algebra",
+          "label": "Álgebra",
+          "emoji": "🧮",
+          "tagline": "A linguagem das equações",
+          "description": "Expressões, equações, funções e sistemas.",
+          "goals": [
+            "Resolver equações",
+            "Entender funções",
+            "Modelar problemas"
+          ],
+          "order": 1
+        },
+        {
+          "id": "estatistica",
+          "label": "Estatística",
+          "emoji": "📊",
+          "tagline": "Dados com significado",
+          "description": "Média, dispersão, distribuições e inferência.",
+          "goals": [
+            "Resumir dados",
+            "Ler distribuições",
+            "Interpretar testes"
+          ],
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": "soft-skills",
+      "label": "Soft Skills",
+      "emoji": "💬",
+      "description": "Comunicação e habilidades de carreira.",
+      "order": 19,
+      "courses": [
+        {
+          "id": "comunicacao",
+          "label": "Comunicação",
+          "emoji": "🗣️",
+          "tagline": "Clareza que convence",
+          "description": "Escuta ativa, escrita objetiva e apresentações.",
+          "goals": [
+            "Estruturar uma mensagem",
+            "Escrever com clareza",
+            "Apresentar sem ruído"
+          ],
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "gestao",
+      "label": "Gestão",
+      "emoji": "📋",
+      "description": "Projetos, liderança e processos.",
+      "order": 20,
+      "courses": [
+        {
+          "id": "gestao-projetos",
+          "label": "Gestão de Projetos",
+          "emoji": "📌",
+          "tagline": "Entregar com previsibilidade",
+          "description": "Escopo, cronograma, riscos e comunicação.",
+          "goals": [
+            "Definir escopo",
+            "Planejar entregas",
+            "Gerir riscos"
+          ],
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "marketing-digital",
+      "label": "Marketing Digital",
+      "emoji": "📣",
+      "description": "SEO, conteúdo e canais.",
+      "order": 21,
+      "courses": [
+        {
+          "id": "seo",
+          "label": "SEO",
+          "emoji": "🔎",
+          "tagline": "Ser encontrado",
+          "description": "Palavras-chave, conteúdo, técnica e links.",
+          "goals": [
+            "Pesquisar palavras-chave",
+            "Otimizar páginas",
+            "Ler métricas"
+          ],
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "sap",
+      "label": "SAP",
+      "emoji": "🏭",
+      "description": "Fundamentos do ecossistema SAP.",
+      "order": 22,
+      "courses": [
+        {
+          "id": "abap",
+          "label": "ABAP",
+          "emoji": "🧾",
+          "tagline": "A linguagem do SAP",
+          "description": "Sintaxe, dicionário de dados e relatórios.",
+          "goals": [
+            "Entender a sintaxe",
+            "Usar o dicionário",
+            "Criar um relatório"
+          ],
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "latest-tech",
+      "label": "Tecnologias Emergentes",
+      "emoji": "🚀",
+      "description": "Blockchain, IoT e novas frentes.",
+      "order": 23,
+      "courses": [
+        {
+          "id": "blockchain",
+          "label": "Blockchain",
+          "emoji": "⛓️",
+          "tagline": "Confiança sem intermediário",
+          "description": "Blocos, hash, consenso e contratos inteligentes.",
+          "goals": [
+            "Entender o encadeamento",
+            "Conhecer consenso",
+            "Avaliar casos de uso"
+          ],
+          "order": 1
+        },
+        {
+          "id": "iot",
+          "label": "IoT",
+          "emoji": "📟",
+          "tagline": "Coisas conectadas",
+          "description": "Sensores, protocolos, edge e segurança.",
+          "goals": [
+            "Entender a arquitetura",
+            "Conhecer protocolos",
+            "Cuidar da segurança"
+          ],
+          "order": 2
         }
       ]
     }

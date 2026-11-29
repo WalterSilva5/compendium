@@ -28,6 +28,11 @@ export class CatalogController {
     return this.catalog.search(tenantId, q || '');
   }
 
+  @Get('tree')
+  tree(@TenantId() tenantId: string) {
+    return this.catalog.tree(tenantId);
+  }
+
   @Get('courses/:category/:course')
   course(
     @TenantId() tenantId: string,

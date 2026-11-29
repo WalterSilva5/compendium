@@ -9,6 +9,7 @@ acervo inteiro — não há banco de conteúdo nem chamada de rede para ler uma 
 content/
 ├── catalog.json      # taxonomia: categorias → cursos
 ├── index.json        # gerado por scripts/build-content.mjs (não editar)
+├── TREE.md           # árvore legível gerada por scripts/build-tree.mjs
 ├── <categoria>/
 │   └── <curso>/
 │       └── <aula>.md

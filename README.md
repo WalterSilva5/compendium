@@ -8,14 +8,16 @@ Plataforma de aprendizado **offline-first**: todo o acervo de cursos e aulas é 
 
 ### Aprendizado (acervo offline)
 
-- **Acervo versionado:** `content/**/*.md` — 4 categorias, 15 cursos e 67 aulas (semente autoral: investimentos, programação, web e SQL).
+- **Acervo versionado:** `content/**/*.md` — **23 categorias, 54 cursos e 157 aulas** (investimentos, programação, web, banco de dados, ciência da computação, Java/Spring, DevOps, qualidade, mobile, ML e mais 13 grupos).
 - **Catálogo** por categoria → curso → aula, com progresso e "continuar de onde parou".
+- **Árvore de conteúdos** (`/app/tree`): hierarquia completa com filtro e atalho para qualquer aula.
 - **Busca offline** no título, resumo, objetivos e corpo das aulas (sem serviço externo).
 - **Leitor de aula** em Markdown, com objetivos, seções, exercício corrigido e navegação anterior/próxima.
 - **Progresso:** conclusão por aula, percentual por curso/categoria, minutos estudados e sequência (streak).
 - **Métricas:** painel com gráficos de progresso por categoria e conclusões dos últimos 30 dias.
 - **Objetivos:** metas de aulas/minutos/conclusão de curso/sequência, com prazo e progresso automático.
 - **Conteúdo como arquivo:** adicionar aula = criar um `.md` e rodar `node scripts/build-content.mjs`.
+- **PWA:** instalável, com manifest, service worker e cache do app shell.
 
 ### Plataforma
 
@@ -24,6 +26,7 @@ Plataforma de aprendizado **offline-first**: todo o acervo de cursos e aulas é 
 - **Auth:** e-mail/senha (Argon2), Google OAuth, JWT + refresh rotativo, **2FA (TOTP)**, troca e reset de senha.
 - **Admin** (`ADMIN_EMAILS`): visão geral, usuários e uso de IA.
 - **Hardening:** Helmet, rate limit global e no login/registro, CORS configurável, chaves criptografadas.
+- **Backup:** snapshot consistente do SQLite para um diretório configurável, com cron diário/semanal e retenção (tela `/app/backup`).
 
 ### Investimentos
 
@@ -71,6 +74,7 @@ Plataforma de aprendizado **offline-first**: todo o acervo de cursos e aulas é 
 
 - **Back:** NestJS 11 · Prisma 6 · SQLite · Swagger.
 - **Front:** Angular 20 · PrimeNG 20 (Aura) · ECharts (ngx-echarts) · primeicons.
+- **Desktop:** Tauri v2 (Rust + WebView do sistema) + sidecar NestJS.
 - **IA:** OpenAI SDK (adaptador compatible), SSE.
 - **Infra:** local-first, sem Docker (SQLite em arquivo).
 
@@ -80,20 +84,41 @@ O conteúdo é a fonte de verdade e vive no repositório:
 
 ```
 content/
-├── catalog.json      # taxonomia: categorias → cursos
-├── index.json        # gerado por scripts/build-content.mjs (não editar à mão)
-├── investimentos/    # 57 aulas autorais (11 trilhas)
-├── programacao/      # Python
-├── web/              # HTML e JavaScript
-└── banco-de-dados/   # SQL
+├── catalog.json            # taxonomia: categorias → cursos
+├── index.json              # gerado por scripts/build-content.mjs (não editar à mão)
+├── TREE.md                # árvore legível gerada por scripts/build-tree.mjs
+├── investimentos/          # 57 aulas autorais (11 trilhas)
+├── programacao/            # Python, C, Go, Rust
+├── web/                    # HTML, CSS, JavaScript, TypeScript
+├── banco-de-dados/         # SQL, PostgreSQL, modelagem
+├── ciencia-da-computacao/  # algoritmos e estruturas de dados
+├── java-e-jvm/             # Java e Spring Boot
+├── devops/                 # Git e Docker
+├── qualidade/              # testes e TDD
+├── mobile/                 # Flutter
+├── machine-learning/       # fundamentos e Python para dados
+├── big-data/               # Hadoop, Spark, Power BI
+├── microsoft/              # C#/.NET, Azure
+├── xml/                    # XML, XSLT
+├── script/                 # Bash, PowerShell
+├── mainframe/              # COBOL, JCL
+├── telecom/                # 5G, LTE
+├── engenharia/             # controle e eletrônica
+├── matematica/             # álgebra e estatística
+├── soft-skills/            # comunicação
+├── gestao/                 # gestão de projetos
+├── marketing-digital/      # SEO
+├── sap/                    # ABAP
+└── latest-tech/            # blockchain e IoT
 ```
 
-Cada aula é um Markdown com frontmatter (`id`, `category`, `course`, `title`, `level`, `minutes`, `objectives`, `takeaways`, `exercise`, `sources`). O índice é gerado por:
+Cada aula é um Markdown com frontmatter (`id`, `category`, `course`, `title`, `level`, `minutes`, `objectives`, `takeaways`, `exercise`, `sources`). Os artefatos são gerados por:
 
 ```bash
 node scripts/build-content.mjs          # valida e gera content/index.json
 node scripts/build-content.mjs --check  # só valida (CI)
 node scripts/build-content.mjs --stats  # resumo do acervo
+node scripts/build-tree.mjs             # gera content/TREE.md (árvore)
 ```
 
 O `install.sh` e o `up.sh` já rodam esse passo. A API carrega `content/index.json` em memória no boot (`CatalogModule`), e o site consome `/api/catalog/*`.
@@ -107,6 +132,20 @@ git clone <url-do-repositorio> && cd compendium
 ```
 
 Pré-requisito: **Node 20+**. Sem Docker — SQLite em arquivo.
+
+### Desktop (Tauri)
+
+O caminho principal agora é o **app desktop Tauri v2**: shell Rust + WebView do sistema + sidecar
+NestJS + UI Angular na mesma origem. Dados em `~/.config/Compendium/` (SQLite, backups, log).
+
+```bash
+./scripts/build-tauri.sh     # acervo + Angular + NestJS + template do banco + CLI Tauri
+cd desktop-tauri && npm run dev
+```
+
+Detalhes e empacotamento: [docs/21-tauri.md](docs/21-tauri.md); objetivo e comparativos da
+migração nativa em [docs/23-migracao-nativa.md](docs/23-migracao-nativa.md). O caminho
+web (`./scripts/up.sh`) continua disponível para headless/desenvolvimento.
 
 Abra **http://localhost:4200** e entre com um dos usuários do seed:
 
@@ -219,6 +258,10 @@ compendium/
 | [Radar de oportunidades](docs/12-oportunidades.md) | narrativas, ciclo de hype, risco e ética |
 | [Oportunidades de negócio](docs/13-negocios.md) | perfil profissional, tipos de negócio e geração de ideias |
 | [Acervo e aprendizado](docs/16-acervo.md) | conteúdo offline, pipeline, catálogo, métricas e objetivos |
+| [Backup do tracking](docs/19-backup.md) | snapshot do SQLite, diretório, cron e restauração |
+| [Desktop Tauri](docs/21-tauri.md) | shell Rust, WebView do sistema e template reutilizável |
+| [Interface: resumo da implementação](docs/22-interface-implementacao.md) | arquitetura, telas, padrões, PWA e desktop |
+| [Migração nativa](docs/23-migracao-nativa.md) | fim do shell legado, sidecar lite, comparativos e build |
 
 ## Scripts
 

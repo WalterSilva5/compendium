@@ -69,6 +69,16 @@ describe('acervo e catálogo', () => {
     expect(metrics.goals).toEqual([]);
   });
 
+  it('árvore lista categoria → curso → aula com progresso', async () => {
+    const service = new CatalogService(prismaMock(), loader);
+    const tree = await service.tree('tenant-1');
+    expect(tree.categories.length).toBe(loader.allCategories().length);
+    expect(tree.categories[0].courses[0].lessons.length).toBeGreaterThan(0);
+    expect(tree.categories[0].courses[0].lessons[0]).toEqual(
+      expect.objectContaining({ id: expect.any(String), title: expect.any(String), completed: false }),
+    );
+  });
+
   it('calcula o progresso de um objetivo de conclusão de curso', async () => {
     const completedAt = new Date();
     const prisma = prismaMock({

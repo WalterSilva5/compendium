@@ -1,6 +1,9 @@
 # Scripts
 
 - `up.sh` — sobe a API (porta 3000, em background) e o frontend (porta 4200) no ambiente local.
+- `build-desktop.sh` — **descontinuado** (Electron removido): aponta para o caminho nativo `build-tauri.sh`.
+- `build-tauri.sh` — prepara o app Tauri (principal): acervo, Angular, NestJS, template do SQLite, CLI e ícones.
+- `desktop-smoke.sh` — smoke headless do caminho desktop NATIVO (health + UI + SPA fallback) com o sidecar **lite** (`dist-lite`).
 - `backup.sh` — copia o banco SQLite (`back/prisma/dev.db`) para `backups/` com retenção de 7 dias.
 - `restore.sh` — restaura o banco a partir de um arquivo de backup em `backups/`.
 - `self-maintenance.sh` — degrau L6: cria worktree isolado, roda testes/builds (back+front), corrige via OpenCode CLI em caso de falha e gera relatório para PR manual (sem push/merge automático; ver `docs/15-self-maintenance.md`).

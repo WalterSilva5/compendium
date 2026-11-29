@@ -159,3 +159,36 @@ export interface AnswerResponse {
   attempts?: number;
   done?: boolean;
 }
+
+export interface TreeLesson {
+  id: string;
+  title: string;
+  emoji: string;
+  level: string;
+  minutes: number;
+  order: number;
+  completed: boolean;
+}
+
+export interface TreeCourse extends CourseStats {
+  id: string;
+  label: string;
+  emoji: string;
+  tagline: string;
+  order: number;
+  lessons: TreeLesson[];
+}
+
+export interface TreeCategory extends CourseStats {
+  id: string;
+  label: string;
+  emoji: string;
+  description: string;
+  order: number;
+  courses: TreeCourse[];
+}
+
+export interface TreeResponse {
+  totals: CourseStats;
+  categories: TreeCategory[];
+}

@@ -1,4 +1,5 @@
 @import 'primeicons/primeicons.css';
+@import 'highlight.js/styles/github.css';
 
 :root {
   --bg: #f6f7f9;
@@ -14,6 +15,9 @@
   --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.1);
   --sidebar-bg: #101828;
   --topbar-h: 60px;
+  --code-bg: #f6f8fa;
+  --code-text: #24292e;
+  --code-border: #e4e7ec;
 }
 
 .app-dark {
@@ -27,8 +31,59 @@
   --success: #34d399;
   --danger: #f97066;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --code-bg: #0d1117;
+  --code-text: #e6edf3;
+  --code-border: #24314d;
   color-scheme: dark;
 }
+
+/* ————— Realce de código (highlight.js) —————
+   O tema claro vem de github.css; os tokens do tema escuro espelham github-dark.css. */
+.hljs {
+  background: transparent;
+  color: inherit;
+}
+.app-dark .hljs { color: #e6edf3; }
+.app-dark .hljs-doctag,
+.app-dark .hljs-keyword,
+.app-dark .hljs-meta .hljs-keyword,
+.app-dark .hljs-template-tag,
+.app-dark .hljs-template-variable,
+.app-dark .hljs-type,
+.app-dark .hljs-variable.language_ { color: #ff7b72; }
+.app-dark .hljs-title,
+.app-dark .hljs-title.class_,
+.app-dark .hljs-title.class_.inherited__,
+.app-dark .hljs-title.function_ { color: #d2a8ff; }
+.app-dark .hljs-attr,
+.app-dark .hljs-attribute,
+.app-dark .hljs-literal,
+.app-dark .hljs-meta,
+.app-dark .hljs-number,
+.app-dark .hljs-operator,
+.app-dark .hljs-variable,
+.app-dark .hljs-selector-attr,
+.app-dark .hljs-selector-class,
+.app-dark .hljs-selector-id { color: #79c0ff; }
+.app-dark .hljs-regexp,
+.app-dark .hljs-string,
+.app-dark .hljs-meta .hljs-string { color: #a5d6ff; }
+.app-dark .hljs-built_in,
+.app-dark .hljs-symbol { color: #ffa657; }
+.app-dark .hljs-comment,
+.app-dark .hljs-code,
+.app-dark .hljs-formula { color: #8b949e; }
+.app-dark .hljs-name,
+.app-dark .hljs-quote,
+.app-dark .hljs-selector-tag,
+.app-dark .hljs-selector-pseudo { color: #7ee787; }
+.app-dark .hljs-subst { color: #c9d1d9; }
+.app-dark .hljs-section { color: #1f6feb; }
+.app-dark .hljs-bullet { color: #f2cc60; }
+.app-dark .hljs-emphasis { color: #c9d1d9; }
+.app-dark .hljs-strong { color: #c9d1d9; }
+.app-dark .hljs-addition { color: #aff5b4; background-color: #033a16; }
+.app-dark .hljs-deletion { color: #ffdcd7; background-color: #67060c; }
 
 * { box-sizing: border-box; }
 
@@ -420,7 +475,7 @@ a:hover { text-decoration: underline; }
 .msg .md li { margin-bottom: 3px; }
 .msg .md a { color: var(--primary); }
 .msg .md code { background: rgba(127, 140, 160, 0.16); padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
-.msg .md pre { background: rgba(16, 24, 40, 0.92); color: #e6ebf5; padding: 10px 12px; border-radius: 8px; overflow: auto; font-size: 12.5px; }
+.msg .md pre { background: var(--code-bg); color: var(--code-text); border: 1px solid var(--code-border); padding: 10px 12px; border-radius: 8px; overflow: auto; font-size: 12.5px; }
 
 /* Tabelas markdown nos relatórios do agente */
 .msg .md table, .cw-msg .md table { border-collapse: collapse; margin: 10px 0; width: 100%; font-size: 13px; }
@@ -450,6 +505,18 @@ a:hover { text-decoration: underline; }
 .typing span:nth-child(3) { animation-delay: 0.4s; }
 @keyframes typing-dot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.35; } 30% { transform: translateY(-4px); opacity: 0.9; } }
 .msg .md pre code { background: none; padding: 0; color: inherit; }
+
+/* Blocos de código markdown fora das mensagens do chat (chat flutuante, simulador) */
+.md pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid var(--code-border);
+  padding: 10px 12px;
+  border-radius: 8px;
+  overflow: auto;
+  font-size: 12.5px;
+}
+.md pre code { background: none; padding: 0; color: inherit; }
 .msg .md blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid var(--primary); color: var(--muted); }
 .msg .md table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 13px; display: block; overflow-x: auto; }
 .msg .md th, .msg .md td { border: 1px solid var(--border); padding: 6px 9px; text-align: left; }
@@ -850,8 +917,9 @@ a:hover { text-decoration: underline; }
   font-size: 0.9em;
 }
 .lesson-body pre {
-  background: #0f172a;
-  color: #e2e8f0;
+  background: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid var(--code-border);
   padding: 12px 14px;
   border-radius: 10px;
   overflow-x: auto;
@@ -901,3 +969,42 @@ a:hover { text-decoration: underline; }
 .catalog-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
 .catalog-field span { color: var(--muted); }
 .catalog-field-wide { grid-column: 1 / -1; }
+
+/* ————— Árvore de conteúdos ————— */
+.tree-category,
+.tree-course {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+.tree-category > summary,
+.tree-course > summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+}
+.tree-category > summary::-webkit-details-marker,
+.tree-course > summary::-webkit-details-marker { display: none; }
+.tree-category[open] > summary,
+.tree-course[open] > summary { margin-bottom: 6px; }
+.tree-course {
+  margin: 8px 0 8px 18px;
+  background: color-mix(in srgb, var(--surface) 70%, var(--bg));
+}
+.tree-emoji { font-size: 16px; line-height: 1; flex: none; }
+.tree-lessons { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.tree-lessons a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+.tree-lessons a:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); }
+.tree-lesson-title { flex: 1; min-width: 0; }

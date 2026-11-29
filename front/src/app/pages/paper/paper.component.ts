@@ -56,7 +56,7 @@ interface PaperPortfolio {
 
 @Component({
   selector: 'app-paper',
-  imports: [CurrencyPipe, DecimalPipe, DatePipe, CardModule, ButtonModule, TableModule, TagModule],
+  imports: [CurrencyPipe, DecimalPipe, CardModule, ButtonModule, TableModule, TagModule],
   template: `
     <h1 class="page-title">Paper trading</h1>
     <p class="page-sub">

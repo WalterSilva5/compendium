@@ -11,9 +11,15 @@ content/
 ├── catalog.json      # taxonomia (categorias → cursos)
 ├── index.json        # gerado por scripts/build-content.mjs (nunca editar à mão)
 ├── investimentos/    # 57 aulas autorais (11 trilhas, migradas do módulo teach)
-├── programacao/      # Python (aulas-semente autorais)
-├── web/              # HTML e JavaScript
-└── banco-de-dados/   # SQL
+├── programacao/      # Python, C, Go, Rust
+├── web/              # HTML, CSS, JavaScript, TypeScript
+├── banco-de-dados/   # SQL, PostgreSQL, modelagem
+├── ciencia-da-computacao/  # algoritmos e estruturas de dados
+├── java-e-jvm/       # Java e Spring Boot
+├── devops/           # Git e Docker
+├── qualidade/        # testes e TDD
+├── mobile/           # Flutter
+└── machine-learning/ # fundamentos e Python para dados
 ```
 
 Cada aula é **um arquivo Markdown** com frontmatter. O nome do arquivo não importa; o `id` é a
@@ -94,6 +100,7 @@ API não depender de leitura de disco a cada requisição.
 | GET | `/home` | Totais, sequência, "continuar" e categorias com progresso |
 | GET | `/categories` | Taxonomia com progresso |
 | GET | `/search?q=` | Busca offline (título, resumo, objetivos, corpo) |
+| GET | `/tree` | Árvore completa categoria → curso → aula com progresso |
 | GET | `/courses/:category/:course` | Curso + aulas + progresso |
 | GET | `/lessons/:id` | Aula completa + navegação + progresso |
 | POST | `/lessons/:id/complete` | Marca a aula como concluída |

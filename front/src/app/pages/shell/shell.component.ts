@@ -12,7 +12,6 @@ import { MessageService } from 'primeng/api';
 import { ApiService } from '../../core/api.service';
 import { AuthService } from '../../core/auth.service';
 import { InsightsService } from '../../core/insights.service';
-import { ChatWidgetComponent } from '../../shared/chat-widget.component';
 import { NotificationsBellComponent } from '../../shared/notifications-bell.component';
 
 interface NavItem {
@@ -40,7 +39,6 @@ interface NavGroup {
     DialogModule,
     ToastModule,
     BadgeModule,
-    ChatWidgetComponent,
     NotificationsBellComponent,
   ],
   providers: [MessageService],
@@ -50,7 +48,9 @@ interface NavGroup {
       <p-button icon="pi pi-bars" [text]="true" (onClick)="drawer.set(true)" ariaLabel="Abrir menu" />
       <div class="logo">Compendium</div>
       <div class="grow"></div>
-      <app-notifications-bell />
+      @defer (on idle) {
+        <app-notifications-bell />
+      }
       <p-button
         [icon]="dark() ? 'pi pi-sun' : 'pi pi-moon'"
         [text]="true"
@@ -63,7 +63,9 @@ interface NavGroup {
       <aside class="sidebar desktop">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
           <div class="logo">Compendium</div>
-          <app-notifications-bell />
+          @defer (on idle) {
+        <app-notifications-bell />
+      }
         </div>
         <ng-container *ngTemplateOutlet="workspaceBlock" />
         <ng-container *ngTemplateOutlet="navBlock" />
@@ -76,8 +78,6 @@ interface NavGroup {
       </main>
     </div>
 
-    <app-chat-widget />
-
     <p-drawer
       [visible]="drawer()"
       (visibleChange)="drawer.set($event)"
@@ -87,7 +87,9 @@ interface NavGroup {
       <aside class="sidebar" style="height:100%">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
           <div class="logo">Compendium</div>
-          <app-notifications-bell />
+          @defer (on idle) {
+        <app-notifications-bell />
+      }
         </div>
         <ng-container *ngTemplateOutlet="workspaceBlock" />
         <ng-container *ngTemplateOutlet="navBlock" />
@@ -239,6 +241,7 @@ export class ShellComponent {
       title: 'Aprendizado',
       items: [
         { path: '/app/catalog', label: 'Aprender', icon: 'pi-book' },
+        { path: '/app/tree', label: 'Árvore de conteúdos', icon: 'pi-sitemap' },
         { path: '/app/progress', label: 'Progresso', icon: 'pi-chart-line' },
         { path: '/app/goals', label: 'Objetivos', icon: 'pi-flag' },
       ],
@@ -265,6 +268,7 @@ export class ShellComponent {
         { path: '/app/business', label: 'Oportunidades de negócio', icon: 'pi-briefcase' },
         { path: '/app/learning', label: 'Autonomia', icon: 'pi-graduation-cap' },
         { path: '/app/security', label: 'Segurança', icon: 'pi-shield' },
+        { path: '/app/backup', label: 'Backup', icon: 'pi-database' },
         { path: '/app/admin', label: 'Admin', icon: 'pi-cog' },
       ],
     },

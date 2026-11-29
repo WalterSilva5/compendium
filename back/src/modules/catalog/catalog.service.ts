@@ -84,6 +84,39 @@ export class CatalogService {
     };
   }
 
+  /** Árvore completa (categoria → curso → aula) com progresso por aula. */
+  async tree(tenantId: string) {
+    const progress = await this.progressMap(tenantId);
+    return {
+      totals: this.totalsView(progress),
+      categories: this.loader.allCategories().map((category) => ({
+        id: category.id,
+        label: category.label,
+        emoji: category.emoji,
+        description: category.description,
+        order: category.order,
+        ...this.categoryStats(category, progress),
+        courses: category.courses.map((course) => ({
+          id: course.id,
+          label: course.label,
+          emoji: course.emoji,
+          tagline: course.tagline,
+          order: course.order,
+          ...this.courseStats(course, progress),
+          lessons: course.lessons.map((lesson) => ({
+            id: lesson.id,
+            title: lesson.title,
+            emoji: lesson.emoji,
+            level: lesson.level,
+            minutes: lesson.minutes,
+            order: lesson.order,
+            completed: Boolean(progress.get(lesson.id)?.completedAt),
+          })),
+        })),
+      })),
+    };
+  }
+
   async course(tenantId: string, categoryId: string, courseId: string) {
     const category = this.loader.getCategory(categoryId);
     if (!category) throw new NotFoundException('Categoria não encontrada.');

@@ -11,7 +11,7 @@ import { NotificationsService } from '../core/notifications.service';
  */
 @Component({
   selector: 'app-notifications-bell',
-  imports: [DatePipe, RouterLink, ButtonModule, BadgeModule],
+  imports: [DatePipe, ButtonModule, BadgeModule],
   template: `
     <div class="notif-wrap">
       <button class="notif-bell" type="button" (click)="toggle()" title="Notificações">

@@ -9,7 +9,7 @@ BACKUP_DIR="${BACKUP_DIR:-$ROOT/backups}"
 
 mkdir -p "$BACKUP_DIR"
 STAMP="$(date +%Y%m%d_%H%M%S)"
-FILE="$BACKUP_DIR/wsi_invest_$STAMP.db"
+FILE="$BACKUP_DIR/compendium_$STAMP.db"
 
 # sqlite3 .backup faz cópia consistente; senão, cp simples.
 if command -v sqlite3 >/dev/null 2>&1; then
@@ -19,6 +19,6 @@ else
 fi
 
 # Retenção: 7 dias
-find "$BACKUP_DIR" -name 'wsi_invest_*.db' -mtime +7 -delete
+find "$BACKUP_DIR" -name 'compendium_*.db' -mtime +7 -delete
 
 echo "backup: $FILE"

@@ -838,6 +838,14 @@ model LearningGoal {
   @@index([tenantId, createdAt])
 }
 
+/// Configuração global do app (chave/valor). Usada pelo backup e por ajustes
+/// que não pertencem a um tenant específico.
+model AppSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
 model Notification {
   id        String   @id @default(cuid())
   tenantId  String

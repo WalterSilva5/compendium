@@ -1,8 +1,6 @@
 /**
- * Em desenvolvimento local, a API roda na porta 3000 da mesma máquina.
- * Usar o hostname atual permite acessar de outro dispositivo na LAN
- * (ex.: http://192.168.0.10:4200 → API em http://192.168.0.10:3000).
+ * Mesma origem por padrão: no Electron (e no PWA) a UI Angular é servida pelo
+ * próprio NestJS, que também expõe `/api`. No dev, o proxy do Angular
+ * (`proxy.conf.json`) encaminha `/api` para http://localhost:3000.
  */
-const host = typeof window !== 'undefined' ? window.location.hostname : 'localhost';
-
-export const API_BASE_URL = `http://${host}:3000/api`;
+export const API_BASE_URL = '/api';

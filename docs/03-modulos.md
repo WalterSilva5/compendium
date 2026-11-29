@@ -23,6 +23,7 @@
 | `audit` | Trilha de auditoria | `GET /audit` | — | a criar |
 | `admin` | Usuários, tenants, uso (local) | `GET /admin/users`, `/admin/usage` | auth | a criar |
 | `catalog` | Acervo offline em Markdown, busca, progresso, métricas e objetivos | `GET /catalog/home`, `/catalog/search`, `/catalog/metrics`, `GET/POST /catalog/goals` | — | ✅ implementado |
+| `backup` | Snapshot do SQLite, diretório configurável, cron e retenção | `GET/PUT /backup/settings`, `POST /backup/run`, `GET /backup/files` | — | ✅ implementado |
 
 ### Convenções
 
@@ -48,6 +49,8 @@
 | `audit` | histórico de análises | API audit |
 | `admin` | usuários/uso (local) | API admin |
 | `catalog` | catálogo, curso, aula, progresso e objetivos | API catalog |
+| `catalog/tree` | árvore de conteúdos (categoria → curso → aula) | API catalog |
+| `backup` | configuração, execução e histórico de backups | API backup |
 
 ### Convenções
 
@@ -101,7 +104,8 @@
 | `documents` | ✅ Notas + busca textual + tool `search_documents` |
 | `memories` | ✅ Memória do agente + tools `remember`/`search_memory` |
 | `admin` | ✅ Visão geral, usuários e uso de IA (ADMIN_EMAILS) |
-| `catalog` | ✅ Acervo em Markdown (67 aulas), busca, progresso, métricas e objetivos |
+| `catalog` | ✅ Acervo em Markdown (157 aulas), busca, progresso, métricas e objetivos |
+| `backup` | ✅ Snapshot do SQLite, diretório configurável, cron e retenção |
 | `teach` | ✅ Currículo legado de investimentos (dados ao vivo) — substituído pelo `catalog` |
 | `backup` | ✅ `scripts/backup.sh` e `scripts/restore.sh` |
 | `security` | ✅ Helmet, rate limit, CORS, 2FA (TOTP), troca e reset de senha |

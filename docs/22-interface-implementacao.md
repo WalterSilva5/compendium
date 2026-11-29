@@ -1,0 +1,363 @@
+# 22 — Interface do Compendium: resumo da implementação
+
+Documento de referência de **como a interface foi construída** — decisões, fluxo, padrões de
+código, telas, contratos e o caminho desktop. Serve como guia para replicar o modelo em outros
+projetos.
+
+## 1. Visão geral
+
+A interface é uma **SPA Angular 20** (standalone components + signals) com **PrimeNG 20 (Aura)** e
+**ECharts lazy**, servida pelo **próprio NestJS** na mesma origem da API. O conteúdo é Markdown
+versionado no repositório; o estado do aluno (progresso/objetivos) e as configurações ficam em
+**SQLite** via Prisma.
+
+```
+┌──────────────────────────────┐        HTTP /api         ┌──────────────────────────────┐
+│  Angular (SPA)               │  �──────────────────────>  │  NestJS                      │
+│  catálogo · aula · métricas  │  <──────────────────────  │  catalog · backup · auth     │
+│  objetivos · árvore · backup │                           │  Prisma + SQLite             │
+│  (investimentos: lazy)      │                           │  content/index.json          │
+└──────────────────────────────┘                           └──────────────────────────────┘
+```
+
+### Interface leve (bundle)
+
+| Métrica | Antes | Depois |
+|---|---|---|
+| Bundle inicial (raw) | 3,06 MB | **914 KB** (−70%) |
+| Transfer inicial (gzip) | 699 KB | **216 KB** |
+| ECharts (1,14 MB) | no boot | dynamic import no 1º gráfico |
+| marked + highlight.js (247 KB) | no boot | lazy (aula/chat) |
+| Bootstrap do acervo | tudo eager | shell + PrimeNG essencial |
+
+Como foi feito:
+1. **Rotas 100% lazy** (`loadComponent`): cada tela é um chunk próprio — acervo
+   (catalog/course/lesson/progress/goals/tree/backup) e investimentos (chat, tracking,
+   carteira, rotina diária…) carregam sob demanda.
+2. **ECharts por `NGX_ECHARTS_CONFIG` com dynamic import** (`echarts: () => import('echarts')`)
+   no lugar de `provideEchartsCore` com a lib inteira no `app.config` — a lib só baixa quando
+   o primeiro gráfico aparece.
+3. **Shell enxuto**: o widget flutuante de chat saiu do shell (a página `/app/chat` continua
+   existindo, lazy); o sino de notificações ficou, mas atrasado via `@defer (on idle)`.
+4. Redirect raiz passou a `/app/catalog` (o Compendium abre no acervo, não no overview).
+5. Budget corrigido (`950kB` warning / `1,2MB` error) e warnings NG8113 zerados.
+
+- **Web/dev:** `ng serve` (4200) com proxy `/api` → `localhost:3000`.
+- **Produção/desktop:** NestJS serve o build Angular em `/` e a API em `/api` (mesma origem).
+- **Desktop:** shell Tauri carrega a URL do NestJS (único caminho desktop; ver docs/23-migracao-nativa.md).
+
+## 2. Decisões que moldaram a interface
+
+| Decisão | Por quê |
+|---|---|
+| **Rotas lazy (loadComponent)** | bundle inicial 914 KB: cada tela é um chunk sob demanda |
+| **ECharts via dynamic import** | 1,14 MB fora do boot; só o primeiro gráfico baixa a lib |
+| **API relativa (`/api`)** | mesma origem no desktop/PWA, sem CORS, service worker consegue cachear |
+| **NestJS serve a UI** | um único processo/porta no desktop; simplifica o shell e o PWA |
+| **Conteúdo em Markdown** | clonar o repo entrega o acervo; editar aula = editar `.md` |
+| **Signals + standalone** | estado local simples, sem NgRx para telas de leitura |
+| **PrimeNG + CSS global** | componentes prontos (Card, Button, Tag) + identidade visual própria |
+| **Markdown sanitizado** | `marked` + `highlight.js` + `DOMPurify` (conteúdo é confiável, mas sanitizar é regra) — lazy junto das telas que usam |
+| **PWA** | instalação e cache do shell; catálogo same-origin |
+| **Tauri no desktop** | remove o Chromium do shell; mantém Angular/NestJS |
+
+## 3. Estrutura do front
+
+```
+front/src/app/
+├── core/
+│   ├── api.service.ts          # get/post/patch/put/delete/blob
+│   ├── api.config.ts           # API_BASE_URL = '/api'
+│   ├── catalog.types.ts        # contratos do acervo/progresso/objetivos/árvore
+│   ├── backup.types.ts         # contratos do backup
+│   ├── auth.service.ts         # modo local/login, tenant ativo
+│   └── auth.interceptor.ts     # token + x-tenant-id
+├── shared/
+│   ├── markdown.pipe.ts        # marked + marked-highlight + DOMPurify
+│   ├── charts/                 # tema e gráfico de preço (ECharts)
+│   └── chat-widget.component.ts
+├── pages/
+│   ├── catalog/                # catalog, course, lesson, tree, progress, goals
+│   ├── backup/                 # configuração e histórico do SQLite
+│   ├── shell/                  # layout, sidebar, topbar, tema
+│   └── ...                     # telas legadas de investimentos
+├── app.routes.ts
+├── app.config.ts               # providers, PrimeNG, ECharts, service worker
+└── styles.scss                 # design system + estilos das telas
+```
+
+## 4. Layout e design system
+
+O shell (`pages/shell/shell.component.ts`) mantém:
+
+- **Sidebar** com grupos de navegação (`Aprendizado`, `Mercado & análise`, `Dia a dia`,
+  `Agente de IA`, `Sistema`), workspace selector, usuário e botão de tema.
+- **Topbar** (mobile) com drawer, notificações e alternância claro/escuro.
+- **Tema** por classe `.app-dark` no `html/body`; variáveis CSS em `styles.scss`
+  (`--bg`, `--surface`, `--border`, `--primary`, `--success`, `--danger`).
+- **Componentes visuais**: `.card`, `.cards`, `.page-title`, `.page-sub`, `.progress`,
+  `.track-head`, `.table-wrap`, `.alert`, `.badge`.
+- **Responsivo**: grid de cards `auto-fit/minmax`, sidebar fixa no desktop e drawer no mobile.
+
+A navegação de aprendizado ficou assim:
+
+```ts
+{
+  title: 'Aprendizado',
+  items: [
+    { path: '/app/catalog', label: 'Aprender', icon: 'pi-book' },
+    { path: '/app/tree', label: 'Árvore de conteúdos', icon: 'pi-sitemap' },
+    { path: '/app/progress', label: 'Progresso', icon: 'pi-chart-line' },
+    { path: '/app/goals', label: 'Objetivos', icon: 'pi-flag' },
+  ],
+}
+```
+
+## 5. Telas implementadas
+
+### 5.1 Catálogo — `/app/catalog`
+
+- Busca instantânea com debounce de 250 ms (`/api/catalog/search`).
+- “Continuar de onde parou” (primeira aula incompleta).
+- Cards de resumo: aulas concluídas, minutos, sequência, cursos.
+- Categorias → cursos com barra de progresso e “Abrir curso”.
+- Estados de loading e vazio.
+
+### 5.2 Curso — `/app/catalog/:category/:course`
+
+- Breadcrumb e metadados do curso (tagline, descrição, objetivos).
+- Progresso do curso e “Continuar curso”.
+- Lista de aulas com status (`concluída`, `exercício ok`, tentativas), nível e minutos.
+
+### 5.3 Aula — `/app/catalog/:category/:course/:lessonId`
+
+- Renderização do corpo Markdown com `MarkdownPipe`.
+- Objetivos, exercício (quiz/choices ou resposta livre), feedback e “Concluir aula”.
+- Navegação anterior/próxima e posição na trilha.
+- Fontes/atribuição no rodapé.
+- Exercícios com gabarito são corrigidos; exercícios de análise registram a resposta e
+  orientam a comparação com a teoria.
+
+### 5.4 Árvore — `/app/tree`
+
+- Hierarquia completa **categoria → curso → aula** em `<details>`.
+- Filtro por categoria/curso/aula.
+- Atalho direto para qualquer aula.
+- Cards de totais (categorias, cursos, aulas, tempo).
+- Também existe `content/TREE.md` gerado por `scripts/build-tree.mjs` para leitura no repo.
+
+### 5.5 Progresso — `/app/progress`
+
+- Cards: aulas concluídas, tempo estudado, sequência e objetivos.
+- **ECharts**: barras por categoria e linha das conclusões dos últimos 30 dias.
+- Lista por curso com barra de progresso e atalho.
+- Resumo dos objetivos com status (em andamento/concluído/atrasado).
+
+### 5.6 Objetivos — `/app/goals`
+
+- CRUD de metas com `kind`: `lessons`, `minutes`, `course`, `streak`.
+- Campos: título, meta, curso (opcional/obrigatório para `course`), prazo.
+- Progresso calculado no backend (`current`, `percent`, `done`, `overdue`, `daysLeft`).
+- Edição inline (carrega no formulário) e exclusão com confirmação.
+
+### 5.7 Backup — `/app/backup`
+
+- Status (ativo/desativado), último backup, próximo, caminho do SQLite.
+- Configuração: diretório, frequência (diário/semanal), retenção.
+- “Fazer backup agora” e lista dos arquivos no destino.
+- Erros do último backup e instruções de restauração.
+
+## 6. Padrões de código do front
+
+- **Componentes standalone** com `imports` explícitos (CardModule, ButtonModule, TagModule…).
+- **Signals** para estado (`signal`, `computed`) e `inject()` para dependências.
+- **Template inline** (padrão do projeto), com control flow `@if/@for/@empty`.
+- **ApiService** centraliza HTTP; tipos em `core/*.types.ts`.
+- **Sem NgRx** para as telas de leitura: o estado é local e recarregado por chamadas.
+- **Navegação por `Router`**; params de rota observados (`paramMap.subscribe`) para recarregar
+  ao trocar de curso/aula.
+- **Feedback**: `loading`, `error`, `message` como signals; botões com `[loading]`.
+- **Formatação**: `Intl.NumberFormat('pt-BR')` para dinheiro; helpers de tamanho/data no backup.
+
+## 7. Markdown, código e exercícios
+
+`front/src/app/shared/markdown.pipe.ts`:
+
+```ts
+const markdown = new Marked({ breaks: true, gfm: true }).use(
+  markedHighlight({
+    emptyLangClass: 'hljs',
+    langPrefix: 'hljs language-',
+    highlight(code, lang) {
+      const language = lang && hljs.getLanguage(lang) ? lang : 'plaintext';
+      return hljs.highlight(code, { language }).value;
+    },
+  }),
+);
+
+transform(value) {
+  const html = markdown.parse(value || '') as string;
+  return sanitizer.bypassSecurityTrustHtml(DOMPurify.sanitize(html));
+}
+```
+
+- `highlight.js/lib/common` mantém o bundle controlado.
+- Tema `github.css` + overrides no `.app-dark`.
+- O mesmo pipe é usado no chat e nas aulas.
+- O CSS de `.lesson-body` cobre títulos, listas, `pre/code`, blockquote e tabelas.
+
+## 8. Dados e contratos
+
+### Modelo (Prisma/SQLite)
+
+| Modelo | Papel |
+|---|---|
+| `LessonProgress` | `tenantId + lessonId`, tentativas, acerto, `completedAt` |
+| `LearningGoal` | objetivo por tenant (`kind`, `target`, `courseId`, `deadline`) |
+| `AppSetting` | configuração global chave/valor (backup etc.) |
+
+### Endpoints usados pela interface
+
+| Área | Rotas |
+|---|---|
+| Catálogo | `GET /api/catalog/home`, `/categories`, `/tree`, `/search`, `/courses/:cat/:curso` |
+| Aula | `GET /api/catalog/lessons/:id`, `POST /lessons/:id/complete`, `POST /lessons/:id/answer` |
+| Métricas | `GET /api/catalog/metrics` |
+| Objetivos | `GET/POST /api/catalog/goals`, `PATCH/DELETE /api/catalog/goals/:id` |
+| Backup | `GET/PUT /api/backup/settings`, `POST /api/backup/run`, `GET /api/backup/files` |
+
+O backend calcula percentuais/streak/objetivos na leitura, então a UI não mantém estado
+derivado duplicado.
+
+## 9. Fluxo de uma aula (ponta a ponta)
+
+1. Usuário abre `/app/catalog/programacao/python/py-intro`.
+2. `LessonComponent` chama `GET /api/catalog/lessons/py-intro`.
+3. `CatalogController` → `CatalogService` → `ContentLoader` (índice em memória) + Prisma
+   (`LessonProgress`).
+4. Resposta inclui `body` Markdown, exercício, navegação e progresso.
+5. `MarkdownPipe` renderiza + sanitiza + colore código.
+6. “Corrigir” → `POST /lessons/py-intro/answer`; “Concluir” → `POST /lessons/py-intro/complete`.
+7. `LessonProgress` é atualizado; `metrics`/`home` passam a refletir o novo estado.
+
+## 10. PWA e offline
+
+- `front/public/manifest.webmanifest` (nome, pt-BR, standalone, ícones, theme-color).
+- `app.config.ts` registra `ngsw-worker.js` com `registerWhenStable:30000`.
+- `ngsw-config.json`: prefetch do app shell/CSS/JS e assets; `dataGroup` para
+  `/api/catalog/**` (performance, 1h). Com a API same-origin, o cache funciona.
+- O modo “offline” do produto é **local-first**: conteúdo no repo, SQLite na máquina, API local.
+- O service worker registra após o app estabilizar (~30 s por padrão).
+
+## 11. Desktop (Tauri)
+
+### Tauri (`desktop-tauri/`)
+
+- Shell Rust cria a janela **depois** de `GET /api/health` responder.
+- Carrega `http://127.0.0.1:9778` (UI + API na mesma origem).
+- Sidecar NestJS com `DATABASE_URL`, `CONTENT_DIR`, `UI_DIR`, `BACKUP_DIR`, `AUTH_ENABLED=false`.
+- Dados em `~/.config/Compendium/`; `template.db` copiado no 1º boot.
+- Instância única via plugin; sem tray nesta fase (falta `libayatana-appindicator3`).
+- Validação: `cargo check` + `tauri dev` (sidecar health 200, UI servida, 157 aulas).
+
+### Medição (dev)
+
+| Componente | RSS |
+|---|---|
+| WebKit do Tauri | ~380 MB |
+| Sidecar NestJS completo | ~493 MB |
+
+O shell não é o gargalo; o backend completo (AI/mercado/insights/scheduler) é. O próximo passo
+para reduzir recursos é um **backend lite de desktop** (só catálogo/progresso/objetivos/backup)
+— ver docs/23-migracao-nativa.md.
+
+## 12. Build e execução
+
+### Web/dev
+
+```bash
+./scripts/install.sh
+./scripts/up.sh          # API 3000 + Angular 4200 (proxy /api)
+```
+
+### Desktop Tauri
+
+```bash
+./scripts/build-tauri.sh
+cd desktop-tauri && npm run dev
+```
+
+### Build de produção
+
+```bash
+cd front && npm run build          # dist/front/browser
+cd back && npm run build           # dist/main
+node scripts/build-content.mjs     # content/index.json
+node scripts/build-tree.mjs        # content/TREE.md
+```
+
+## 13. Validação realizada
+
+- **Backend:** 185 testes (29 suítes), incluindo catálogo, árvore, objetivos e backup.
+- **Frontend:** build Angular verde — bundle inicial 914 KB (−70%), sem warnings; validação no
+  navegador: acervo (catálogo → aula com markdown/highlight), progresso (ECharts lazy baixado
+  no primeiro gráfico), chat de investimentos (lazy) — zero erros de console nas três rotas.
+- **Acervo:** 23 categorias / 54 cursos / 157 aulas válidos (`build-content --check`).
+- **Navegador:** catálogo, curso, aula, quiz, árvore, progresso, objetivos e backup validados;
+  highlight (`hljs language-python`) e service worker ativo; zero erros de console.
+- **Desktop:** `cargo check` + `tauri dev` (sidecar health 200, UI servida, 157 aulas).
+
+## 14. Decisões e trade-offs
+
+| Decisão | Ganho | Custo |
+|---|---|---|
+| Same-origin (`/api`) | PWA/cache, sem CORS, desktop simples | dev precisa de proxy |
+| NestJS serve a UI | um processo/porta | build do Angular precisa existir |
+| Conteúdo em Markdown | offline/clonável, edição simples | pipeline de índice |
+| Signals sem NgRx | menos boilerplate | estado global limitado |
+| Tauri | shell leve, WebView do sistema | Rust + WebKitGTK no Linux |
+| Sidecar completo | mantém todas as features | RAM alta (ver §11) |
+
+## 15. Checklist para replicar em outro projeto
+
+1. SPA chamando API por **URL relativa** (`/api`).
+2. Backend servindo o build da SPA com **fallback de rotas** (exceto `/api`).
+3. Proxy de dev (`proxy.conf.json`) para o backend.
+4. Design system em CSS variables + tema claro/escuro.
+5. Pipe de Markdown com highlight + sanitização.
+6. Contratos de API em `core/*.types.ts`.
+7. PWA: manifest + `ngsw-config.json` + `provideServiceWorker`.
+8. Shell desktop (Tauri) que espera healthcheck e carrega a URL same-origin.
+9. Dados no `userData`/config do usuário + `template.db` no 1º boot.
+10. Backup do SQLite com `VACUUM INTO`, retenção e cron.
+
+## 16. Mapa de arquivos-chave
+
+| Arquivo | Papel |
+|---|---|
+| `front/src/app/core/api.config.ts` | `/api` relativo |
+| `front/src/app/core/api.service.ts` | HTTP tipado |
+| `front/src/app/core/catalog.types.ts` | contratos do acervo |
+| `front/src/app/shared/markdown.pipe.ts` | Markdown + highlight + DOMPurify |
+| `front/src/app/pages/catalog/*` | catálogo, curso, aula, árvore, progresso, objetivos |
+| `front/src/app/pages/backup/*` | configuração do backup |
+| `front/src/app/pages/shell/*` | layout, nav, tema |
+| `front/src/styles.scss` | design system + estilos |
+| `front/ngsw-config.json` | cache do PWA |
+| `back/src/main.ts` | UI estática + SPA fallback |
+| `back/src/modules/catalog/*` | conteúdo, busca, progresso, métricas, objetivos |
+| `back/src/modules/backup/*` | snapshot SQLite, cron, retenção |
+| `back/prisma/schema.prisma` | `LessonProgress`, `LearningGoal`, `AppSetting` |
+| `desktop-tauri/src-tauri/src/main.rs` | shell Tauri + sidecar |
+| `docs/16-acervo.md` | conteúdo e pipeline |
+| `docs/19-backup.md` | backup |
+| `docs/21-tauri.md` | desktop Tauri |
+| `docs/23-migracao-nativa.md` | migração nativa: fim do shell legado, sidecar lite |
+
+## 17. Limitações e próximos passos
+
+- Backend lite de desktop para reduzir o RSS (maior ganho).
+- Tray no Tauri (dependência `libayatana-appindicator3`).
+- Empacotamento Tauri (`AppImage`/`deb`) e auto-update.
+- Testar WebKitGTK em telas/temas com PrimeNG/ECharts.
+- Busca semântica/embeddings (hoje é textual) e importador de fontes abertas com licença.

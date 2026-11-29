@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Compendium">
+  <rect width="512" height="512" fill="#1f6feb"/>
+  <path d="M256 176c-38-20-90-26-128-18v196c38-8 90-2 128 18V176z" fill="#ffffff"/>
+  <path d="M256 176c38-20 90-26 128-18v196c-38-8-90-2-128 18V176z" fill="#e8f0fe"/>
+  <path d="M256 176v196" stroke="#1557b0" stroke-width="10"/>
+  <path d="M168 212c24-2 50 2 66 11M168 248c24-2 50 2 66 11M168 284c24-2 50 2 66 11" fill="none" stroke="#1f6feb" stroke-width="9" stroke-linecap="round" opacity=".6"/>
+  <path d="M344 212c-24-2-50 2-66 11M344 248c-24-2-50 2-66 11M344 284c-24-2-50 2-66 11" fill="none" stroke="#1557b0" stroke-width="9" stroke-linecap="round" opacity=".4"/>
+</svg>
