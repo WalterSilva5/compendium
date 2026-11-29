@@ -30,6 +30,14 @@ cp "$ICON_SRC/128x128.png" "$ICONS/128x128/apps/compendium.png"
 cp "$ICON_SRC/128x128@2x.png" "$ICONS/256x256/apps/compendium.png"
 cp "$ICON_SRC/icon.png" "$ICONS/512x512/apps/compendium.png"
 
+# Remove entradas legadas do app antigo para o menu não exibir dois nomes.
+for legacy in "$APPS/wsi-invest-ai.desktop" "$DESKTOP_DIR/wsi-invest-ai.desktop"; do
+  if [ -f "$legacy" ]; then
+    mv "$legacy" "$legacy.bak.$(date +%s)"
+    echo "Atalho antigo movido: $legacy"
+  fi
+done
+
 cat > "$APPS/compendium.desktop" <<EOF
 [Desktop Entry]
 Type=Application
