@@ -167,6 +167,20 @@ A navegação de aprendizado ficou assim:
 - “Fazer backup agora” e lista dos arquivos no destino.
 - Erros do último backup e instruções de restauração.
 
+### 5.8 Notas de estudo — `/app/study-notes`
+
+- Editor Markdown com prévia, vínculo com aula (`aula:<id>`), tags e lista de notas.
+- **Obsidian**: vault, subpasta, salvar e sincronizar.
+- Ações de IA: resumir nota e gerar diagrama.
+- Mermaid renderizado na prévia.
+
+### 5.9 Tutor IA — `/app/tutor`
+
+- Chat com contexto de uma aula (ou pergunta livre).
+- Geração de diagramas Mermaid.
+- Configuração do provedor (API key, modelo, base URL, testar conexão).
+- O mesmo componente aparece no card **Tutor IA** da aula, com “Salvar nota”.
+
 ## 6. Padrões de código do front
 
 - **Componentes standalone** com `imports` explícitos (CardModule, ButtonModule, TagModule…).
@@ -248,6 +262,8 @@ derivado duplicado.
   `/api/catalog/**` (performance, 1h). Com a API same-origin, o cache funciona.
 - O modo “offline” do produto é **local-first**: conteúdo no repo, SQLite na máquina, API local.
 - O service worker registra após o app estabilizar (~30 s por padrão).
+- No **desktop** (porta 9778), o service worker é **desregistrado/desativado**
+  (`isDesktopSidecar` em `app.config.ts`) para não servir uma UI antiga; o PWA continua no app web.
 
 ## 11. Desktop (Tauri)
 
@@ -255,9 +271,11 @@ derivado duplicado.
 
 - Shell Rust cria a janela **depois** de `GET /api/health` responder.
 - Carrega `http://127.0.0.1:9778` (UI + API na mesma origem).
-- Sidecar NestJS com `DATABASE_URL`, `CONTENT_DIR`, `UI_DIR`, `BACKUP_DIR`, `AUTH_ENABLED=false`.
+- Sidecar NestJS **lite** (`back/dist-lite`) com `DATABASE_URL`, `CONTENT_DIR`, `UI_DIR`,
+  `BACKUP_DIR`, `AUTH_ENABLED=false`; carrega acervo, notas, backup, tutor e Obsidian, com o SDK
+  da OpenAI e `pdf-parse` **sob demanda**.
 - Dados em `~/.config/Compendium/`; `template.db` copiado no 1º boot.
-- Instância única via plugin; sem tray nesta fase (falta `libayatana-appindicator3`).
+- Instância única via plugin; tray atrás da feature `tray` (requer `libayatana-appindicator3`).
 - Validação: `cargo check` + `tauri dev` (sidecar health 200, UI servida, 157 aulas).
 
 ### Medição (dev)
@@ -265,11 +283,10 @@ derivado duplicado.
 | Componente | RSS |
 |---|---|
 | WebKit do Tauri | ~380 MB |
-| Sidecar NestJS completo | ~493 MB |
+| Sidecar lite (`dist-lite`) | ~137 MB (140.636 KB, SDK/PDF sob demanda) |
 
-O shell não é o gargalo; o backend completo (AI/mercado/insights/scheduler) é. O próximo passo
-para reduzir recursos é um **backend lite de desktop** (só catálogo/progresso/objetivos/backup)
-— ver docs/23-migracao-nativa.md.
+O WebKit do sistema domina o custo; o sidecar lite fica em ~137 MB. O backend completo (~493 MB)
+é usado só no app web, com todos os módulos de investimento.
 
 ## 12. Build e execução
 
@@ -291,21 +308,25 @@ cd desktop-tauri && npm run dev
 
 ```bash
 cd front && npm run build          # dist/front/browser
-cd back && npm run build           # dist/main
+cd back && npm run build           # dist/main (app web completo)
+cd back && npm run build:lite      # dist-lite (sidecar do desktop)
 node scripts/build-content.mjs     # content/index.json
 node scripts/build-tree.mjs        # content/TREE.md
 ```
 
 ## 13. Validação realizada
 
-- **Backend:** 185 testes (29 suítes), incluindo catálogo, árvore, objetivos e backup.
-- **Frontend:** build Angular verde — bundle inicial 914 KB (−70%), sem warnings; validação no
-  navegador: acervo (catálogo → aula com markdown/highlight), progresso (ECharts lazy baixado
-  no primeiro gráfico), chat de investimentos (lazy) — zero erros de console nas três rotas.
+- **Backend:** 191 testes (31 suítes), incluindo catálogo, árvore, objetivos, backup, tutor e
+  Obsidian.
+- **Frontend:** build Angular verde — com warnings de CommonJS das dependências do Mermaid, sem
+  erros; validação no navegador: acervo (catálogo → aula com markdown/highlight), progresso
+  (ECharts lazy), notas (prévia Mermaid), tutor (provedor) e Obsidian (sync) — zero erros de
+  console.
 - **Acervo:** 23 categorias / 54 cursos / 157 aulas válidos (`build-content --check`).
-- **Navegador:** catálogo, curso, aula, quiz, árvore, progresso, objetivos e backup validados;
-  highlight (`hljs language-python`) e service worker ativo; zero erros de console.
-- **Desktop:** `cargo check` + `tauri dev` (sidecar health 200, UI servida, 157 aulas).
+- **Navegador:** catálogo, curso, aula, quiz, árvore, progresso, objetivos, notas, tutor e backup
+  validados; highlight (`hljs language-python`) e Mermaid (SVG) funcionando; zero erros de
+  console.
+- **Desktop:** `cargo check` + `tauri dev` (sidecar lite health 200, UI servida, 157 aulas).
 
 ## 14. Decisões e trade-offs
 
@@ -316,7 +337,8 @@ node scripts/build-tree.mjs        # content/TREE.md
 | Conteúdo em Markdown | offline/clonável, edição simples | pipeline de índice |
 | Signals sem NgRx | menos boilerplate | estado global limitado |
 | Tauri | shell leve, WebView do sistema | Rust + WebKitGTK no Linux |
-| Sidecar completo | mantém todas as features | RAM alta (ver §11) |
+| Sidecar lite | ~137 MB, foco no aprendizado | sem os módulos de investimento |
+| IA/PDF lazy | sidecar leve no boot | primeira chamada paga o carregamento |
 
 ## 15. Checklist para replicar em outro projeto
 
@@ -340,6 +362,10 @@ node scripts/build-tree.mjs        # content/TREE.md
 | `front/src/app/core/catalog.types.ts` | contratos do acervo |
 | `front/src/app/shared/markdown.pipe.ts` | Markdown + highlight + DOMPurify |
 | `front/src/app/pages/catalog/*` | catálogo, curso, aula, árvore, progresso, objetivos |
+| `front/src/app/pages/study-notes/*` | notas, Mermaid, IA e Obsidian |
+| `front/src/app/pages/tutor/*` | tutor, chat e provedor |
+| `front/src/app/shared/mermaid.directive.ts` | render Mermaid |
+| `front/src/app/shared/tutor-chat.component.ts` | chat do tutor |
 | `front/src/app/pages/backup/*` | configuração do backup |
 | `front/src/app/pages/shell/*` | layout, nav, tema |
 | `front/src/styles.scss` | design system + estilos |
@@ -347,17 +373,20 @@ node scripts/build-tree.mjs        # content/TREE.md
 | `back/src/main.ts` | UI estática + SPA fallback |
 | `back/src/modules/catalog/*` | conteúdo, busca, progresso, métricas, objetivos |
 | `back/src/modules/backup/*` | snapshot SQLite, cron, retenção |
+| `back/src/modules/tutor/*` | chat/diagrama com contexto da aula |
+| `back/src/modules/obsidian/*` | exportação das notas para o vault |
 | `back/prisma/schema.prisma` | `LessonProgress`, `LearningGoal`, `AppSetting` |
 | `desktop-tauri/src-tauri/src/main.rs` | shell Tauri + sidecar |
 | `docs/16-acervo.md` | conteúdo e pipeline |
 | `docs/19-backup.md` | backup |
 | `docs/21-tauri.md` | desktop Tauri |
 | `docs/23-migracao-nativa.md` | migração nativa: fim do shell legado, sidecar lite |
+| `docs/24-tutor-notas-obsidian.md` | tutor, notas, Mermaid e Obsidian |
 
 ## 17. Limitações e próximos passos
 
-- Backend lite de desktop para reduzir o RSS (maior ganho).
-- Tray no Tauri (dependência `libayatana-appindicator3`).
 - Empacotamento Tauri (`AppImage`/`deb`) e auto-update.
+- Tray com `libayatana-appindicator3` (feature `tray`).
 - Testar WebKitGTK em telas/temas com PrimeNG/ECharts.
-- Busca semântica/embeddings (hoje é textual) e importador de fontes abertas com licença.
+- Importar notas do Obsidian (hoje só exporta).
+- Streaming no tutor e busca semântica/embeddings.

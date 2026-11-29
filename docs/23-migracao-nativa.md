@@ -11,10 +11,10 @@ recursos e o caminho de build/dev do app nativo.
    Tauri usa o **WebView do sistema** (WebKitGTK no Linux, WebView2 no Windows, WKWebView no
    macOS): o shell é um binário Rust pequeno, sem navegador embutido. Detalhes do shell:
    [21-tauri.md](21-tauri.md).
-2. **Sidecar lite para desktop.** O backend completo carrega AI SDK, market, insights e
-   scheduler que o app de desktop não usa. O **backend lite** carrega só
-   **acervo (catálogo/aulas/progresso/objetivos) + backup + health/auth**, cortando o RSS do
-   sidecar — o maior custo medido até aqui.
+2. **Sidecar lite para desktop.** O backend completo carrega market, insights, scheduler,
+   paper, banking etc. que o desktop não usa. O **lite** carrega saúde + modo local + acervo +
+   backup + notas (Documents) + provedores de IA + tutor + Obsidian, com o SDK da OpenAI e o
+   `pdf-parse` **sob demanda**; o RSS fica em ~137 MB.
 3. **Um único caminho desktop.** Manter dois shells dobrava o custo de empacotamento e
    validação. O Tauri ficou maduro o suficiente (janela após healthcheck, instância única,
    ciclo de vida do sidecar) e o legado foi desligado.
@@ -49,7 +49,7 @@ tratados como "a medir no build final".
 | Sidecar | Módulos carregados | RSS |
 |---|---|---|
 | Completo (`back/dist`) | tudo: AI SDK, market, insights, scheduler, auth, catálogo, backup | **~493 MB** — medido em dev nesta máquina (doc 22 §11 / doc 21 § "Medição") |
-| **Lite (`back/dist-lite`)** | só health/auth + acervo (catálogo, aulas, progresso, objetivos, árvore) + backup | **~138 MB medidos** (141.528 KB, `node dist-lite/main-lite.js`) — **−68%** vs o processo completo vivo (~438 MB) e ~−72% vs os 493 MB documentados |
+| **Lite (`back/dist-lite`)** | saúde + modo local + acervo + backup + notas + provedores IA + tutor + Obsidian (SDK/PDF lazy) | **~137 MB medidos** (140.636 KB, `node dist-lite/main-lite.js`) — ~72% abaixo do completo (~493 MB) |
 
 ## Caminho do build nativo
 
@@ -75,7 +75,7 @@ npx tauri build --no-bundle  # opcional: só o binário, mais rápido
 
 ```bash
 (cd back && npm run build:lite)          # gera back/dist-lite
-PORT=9778 node back/dist-lite/main.js    # sidecar lite: UI + /api em 127.0.0.1:9778
+PORT=9778 node back/dist-lite/main-lite.js    # sidecar lite: UI + /api em 127.0.0.1:9778
 (cd desktop-tauri && npm run dev)        # shell Rust: healthcheck na 9778 e abre a janela
 ```
 

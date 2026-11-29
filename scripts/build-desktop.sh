@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [DESMONTINUADO] Preparava o shell Electron (legado removido).
+# [DESCONTINUADO] Preparava o shell Electron (legado removido).
 # O caminho desktop nativo agora é o Tauri: ./scripts/build-tauri.sh
 set -euo pipefail
 

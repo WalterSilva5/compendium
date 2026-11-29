@@ -191,6 +191,9 @@ sem push automático).
 
 ## Prints
 
+> Capturas do vertical de investimentos (app web completo). O app desktop lite abre em
+> **Aprender** — catálogo, tutor IA, notas, progresso e backup.
+
 | Visão geral | Carteira |
 |---|---|
 | ![Visão geral](docs/prints/01-visao-geral.jpeg) | ![Carteira](docs/prints/02-carteira.jpeg) |
@@ -264,7 +267,7 @@ compendium/
 | [Backup do tracking](docs/19-backup.md) | snapshot do SQLite, diretório, cron e restauração |
 | [Desktop Tauri](docs/21-tauri.md) | shell Rust, WebView do sistema e template reutilizável |
 | [Interface: resumo da implementação](docs/22-interface-implementacao.md) | arquitetura, telas, padrões, PWA e desktop |
-| [Tutor IA, notas e Obsidian](docs/23-tutor-notas-obsidian.md) | tutor, notas Markdown, Mermaid e sync com vault |
+| [Tutor IA, notas e Obsidian](docs/24-tutor-notas-obsidian.md) | tutor, notas Markdown, Mermaid e sync com vault |
 | [Migração nativa](docs/23-migracao-nativa.md) | fim do shell legado, sidecar lite, comparativos e build |
 
 ## Scripts
