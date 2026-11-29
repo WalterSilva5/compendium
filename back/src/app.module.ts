@@ -26,6 +26,7 @@ import { AiModule } from './modules/ai/ai.module';
 import { InsightsModule } from './modules/insights/insights.module';
 import { BankingModule } from './modules/banking/banking.module';
 import { FinanceModule } from './modules/finance/finance.module';
+import { DailyModule } from './modules/daily/daily.module';
 import { OpportunitiesModule } from './modules/opportunities/opportunities.module';
 import { LearningModule } from './modules/learning/learning.module';
 import { DiscoveryModule } from './modules/discovery/discovery.module';
@@ -63,6 +64,7 @@ import { PaperModule } from './modules/paper/paper.module';
     InsightsModule,
     BankingModule,
     FinanceModule,
+    DailyModule,
     OpportunitiesModule,
     BusinessModule,
     LearningModule,

@@ -270,6 +270,15 @@ a:hover { text-decoration: underline; }
   margin-top: 18px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
 }
 
+/* Barra de progresso do ensino */
+.progress {
+  height: 8px; border-radius: 6px; background: rgba(127, 140, 160, 0.18); overflow: hidden;
+}
+.progress-fill {
+  height: 100%; border-radius: 6px; background: var(--primary);
+  transition: width 0.3s ease;
+}
+
 /* Seletor do tracking: chips + busca inline */
 .track-picker { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
 .track-picker .chips { flex: 1 1 auto; }
@@ -540,4 +549,202 @@ a:hover { text-decoration: underline; }
   .echart { height: 260px; }
   .chat-input { flex-direction: column; }
   .insights-head { flex-direction: column; }
+}
+
+/* Seletores (swarm) */
+
+/* Chips: alvo de toque >=32px, estados visíveis e transição 150ms */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  line-height: 1.2;
+  user-select: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+.chip:hover { background: color-mix(in srgb, var(--primary) 7%, var(--surface)); }
+.chip:active { transform: translateY(1px); }
+.chip:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.chip.active {
+  border-color: var(--primary-dark);
+  box-shadow: 0 1px 6px color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.app-dark .chip.active { box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); }
+
+/* Período do tracking: largura estável ao trocar de faixa */
+.track-range { min-width: 132px; }
+
+/* Dropdown de busca do tracking: hover claro, nome com elipse (sem scrollbar horizontal) */
+.track-results {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 12px;
+  min-width: 230px;
+  max-width: min(420px, calc(100vw - 32px));
+}
+.track-result {
+  align-items: center;
+  border-radius: 8px;
+  padding: 9px 10px;
+  min-height: 36px;
+  overflow: hidden;
+  transition: background-color 150ms ease;
+}
+.track-result:hover,
+.track-result:focus-visible { background: color-mix(in srgb, var(--primary) 10%, var(--surface)); }
+.track-result:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.track-result.selected { background: color-mix(in srgb, var(--primary) 14%, var(--surface)); }
+.track-result.selected strong { color: var(--primary); }
+.track-result-main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.track-result-ico { flex: 0 0 auto; font-size: 14px; line-height: 1; }
+.track-result-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 58%; }
+
+/* Seletor de símbolo (app-symbol-input / p-autocomplete): foco, seta e limpar */
+.sym-ac { display: inline-flex; }
+.sym-ac .p-autocomplete-input {
+  min-width: 120px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.sym-ac .p-autocomplete-input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+.sym-ac .p-autocomplete-clear-icon { color: var(--muted); }
+.sym-ac .p-autocomplete-clear-icon:hover { color: var(--danger); }
+.sym-ac .p-autocomplete-dropdown { color: var(--muted); }
+.sym-ac .p-autocomplete-dropdown:not(:disabled):hover { color: var(--primary); }
+
+/* Painel do autocomplete: sombra, cantos e largura mínima decentes */
+.sym-panel.p-autocomplete-overlay {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(16, 24, 40, 0.22);
+  min-width: min(320px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  padding: 6px;
+}
+.sym-panel .p-autocomplete-list { padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.sym-panel .p-autocomplete-option {
+  border-radius: 8px;
+  padding: 9px 10px;
+  transition: background-color 150ms ease;
+}
+.sym-panel .p-autocomplete-option:hover,
+.sym-panel .p-autocomplete-option.p-focus {
+  background: color-mix(in srgb, var(--primary) 9%, var(--surface));
+  color: var(--text);
+}
+.sym-panel .p-autocomplete-empty-message { padding: 10px 12px; color: var(--muted); }
+.sym-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.sym-item-symbol { font-weight: 700; }
+.sym-item-name {
+  color: var(--muted);
+  font-size: 12.5px;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 55%;
+}
+.sym-item-selected .sym-item-symbol { color: var(--primary); }
+.sym-panel .p-autocomplete-option:has(.sym-item-selected) {
+  background: color-mix(in srgb, var(--primary) 12%, var(--surface));
+}
+
+/* Botão Simular do simulador: destaque e largura total no mobile */
+.wi-go .p-button {
+  min-height: 42px;
+  min-width: 132px;
+  padding-inline: 22px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+.wi-go .p-button:hover {
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--primary) 40%, transparent);
+}
+.app-dark .wi-go .p-button { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
+@media (max-width: 768px) {
+  .wi-go .p-button { width: 100%; }
+}
+
+/* ————— Responsividade (swarm) ————— */
+/* Faixa média (861–1100px): qualificada com min-width para que as regras de
+   padding não "vazem" por cascata para as telas <=860px, que já recebem o
+   layout mobile no bloco acima. Telas largas (>1100px) seguem intocadas. */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .content { padding: 24px; }
+  .cards { gap: 14px; }
+  .section { margin-top: 24px; }
+  .section h2 { font-size: 17px; }
+  .toolbar { gap: 8px; }
+  .toolbar .group { gap: 6px; }
+}
+
+/* Celulares e phablets (<=768px) */
+@media (max-width: 768px) {
+  /* p-table sem wrapper: rolamento horizontal em vez de colunas espremidas */
+  p-table { display: block; }
+  p-table .p-datatable-table-container { overflow-x: auto; }
+  p-table .p-datatable-table { min-width: 520px; }
+  .table-wrap table { min-width: 540px; font-size: 12.5px; }
+
+  /* Toolbars, seções e títulos mais compactos */
+  .toolbar { gap: 8px; margin-bottom: 12px; }
+  .toolbar .group { gap: 6px; }
+  .chips { gap: 6px; }
+  .cards { gap: 12px; }
+  .section { margin-top: 20px; }
+  .section h2 { font-size: 16px; }
+  .page-sub { margin-bottom: 16px; font-size: 13.5px; }
+
+  /* Alvos de toque com no mínimo 40px */
+  .btn { min-height: 44px; }
+  .chip { display: inline-flex; align-items: center; min-height: 40px; }
+  .notif-bell { width: 40px; height: 40px; }
+  .topbar .p-button { width: 44px; height: 44px; }
+  .workspace-add { min-height: 40px; }
+  .cw-icon { width: 34px; height: 34px; }
+  .track-result { padding: 10px 12px; }
+  .attach-remove { width: 24px; height: 24px; font-size: 15px; }
+
+  /* Chat flutuante: fab em posição segura (respeita o safe-area do iOS) e
+     botão "Final" sai do fluxo absoluto para não colidir com o fab */
+  .cw-fab { right: 16px; bottom: max(16px, env(safe-area-inset-bottom, 16px)); }
+  .scroll-end { position: static; box-shadow: none; }
+}
+
+/* Celulares pequenos (<=480px, ex.: 360px) */
+@media (max-width: 480px) {
+  .content { padding: 12px 12px 40px; }
+  .cards { grid-template-columns: 1fr; }
+  .section { margin-top: 16px; }
+  .page-title { font-size: 19px; }
+  .page-sub { margin-bottom: 12px; }
+  .card { padding: 14px; }
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .stat-value { font-size: 19px; overflow-wrap: anywhere; }
+
+  /* Painéis flutuantes quase full-width, com 8px de folga nas bordas */
+  .notif-panel { left: 8px; right: 8px; width: auto; top: calc(var(--topbar-h, 60px) + 6px); }
+  .cw-panel { left: 8px; right: 8px; bottom: 74px; width: auto; height: calc(100vh - 108px); }
+  .cw-msg { max-width: 92%; }
+
+  /* Drawer do menu e dialogs não passam da tela estreita */
+  .p-drawer.mobile-drawer { width: min(300px, 84vw); }
+  .p-dialog { max-width: calc(100vw - 16px); }
+  .auth-card { padding: 22px; }
 }

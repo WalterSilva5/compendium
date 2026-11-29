@@ -1,4 +1,4 @@
-import { IsNumber, IsObject, IsOptional, Min } from 'class-validator';
+import { IsNumber, IsObject, IsOptional, IsString, MaxLength, Min } from 'class-validator';
 
 export class ContributionDto {
   @IsNumber()
@@ -7,6 +7,12 @@ export class ContributionDto {
 
   @IsObject()
   target: Record<string, number>;
+
+  /** Texto livre: restrições e preferências do usuário ("nada de cripto hoje", "priorize FIIs", "só ITUB4"). */
+  @IsOptional()
+  @IsString()
+  @MaxLength(600)
+  context?: string;
 }
 
 export class RunwayDto {

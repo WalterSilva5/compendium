@@ -124,8 +124,23 @@ interface Summary {
             [disabled]="!contribution()?.items?.length"
           />
         </div>
+        <div class="field" style="margin-top:8px">
+          <label>Restrições e preferências (texto livre, opcional)</label>
+          <input
+            class="input"
+            style="width:100%"
+            placeholder='Ex.: "nada de cripto hoje", "priorize FIIs", "só renda fixa" — o mapa e o agente respeitam'
+            [(ngModel)]="context"
+          />
+          <div class="chips" style="margin-top:6px">
+            <button class="chip" (click)="context = 'nada de cripto hoje'">🚫 nada de cripto</button>
+            <button class="chip" (click)="context = 'priorize FIIs'">⬆️ priorize FIIs</button>
+            <button class="chip" (click)="context = 'só renda fixa'">🏦 só renda fixa</button>
+            <button class="chip" (click)="context = 'priorize ações'">⬆️ priorize ações</button>
+          </div>
+        </div>
         <p class="muted small" style="margin-top:8px">
-          O mapa é matemática do rebalanceamento (grátis). A análise do agente usa suas dicas e gasta tokens.
+          O mapa é matemática do rebalanceamento + suas restrições (grátis). A análise do agente usa suas dicas e gasta tokens.
         </p>
 
         @if (mapError()) {
@@ -296,6 +311,7 @@ export class AnalysisComponent {
   readonly mapError = signal<string | null>(null);
 
   aporte = 1000;
+  context = '';
 
   runwayForm = { monthlyExpense: 3000, monthlyIncome: 0, rateAnnual: 12 };
   projectForm = { principal: 20000, monthlyContribution: 2500, rateAnnual: 14, months: 24 };
@@ -397,7 +413,7 @@ export class AnalysisComponent {
     this.loadingMap.set(true);
     this.mapError.set(null);
     this.api
-      .post<ContributionMap>('/analysis/contribution', { amount, target: this.target })
+      .post<ContributionMap>('/analysis/contribution', { amount, target: this.target, context: this.context || undefined })
       .subscribe({
         next: (c) => {
           this.loadingMap.set(false);
@@ -422,6 +438,7 @@ export class AnalysisComponent {
       .post<{ map: ContributionMap; advice: ContributionAdvice }>('/analysis/contribution/advice', {
         amount,
         target: this.target,
+        context: this.context || undefined,
       })
       .subscribe({
         next: (res) => {

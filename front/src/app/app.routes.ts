@@ -6,6 +6,7 @@ import { AnalysisComponent } from './pages/analysis/analysis.component';
 import { BankingComponent } from './pages/banking/banking.component';
 import { FinanceComponent } from './pages/finance/finance.component';
 import { WhatIfComponent } from './pages/whatif/whatif.component';
+import { DailyComponent } from './pages/daily/daily.component';
 import { BusinessComponent } from './pages/business/business.component';
 import { ChatComponent } from './pages/chat/chat.component';
 import { FixedIncomeComponent } from './pages/fixed-income/fixed-income.component';
@@ -53,6 +54,7 @@ export const routes: Routes = [
       { path: 'banking', component: BankingComponent },
       { path: 'finance', component: FinanceComponent },
       { path: 'whatif', component: WhatIfComponent },
+      { path: 'daily', component: DailyComponent },
       { path: 'analysis', component: AnalysisComponent },
       { path: 'fixed-income', component: FixedIncomeComponent },
       { path: 'alerts', component: AlertsComponent },

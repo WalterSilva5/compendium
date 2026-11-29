@@ -13,6 +13,7 @@ const INSIGHT_PROMPT = `Você gera "insights" diários para um investidor pessoa
 Regras obrigatórias:
 - Use APENAS os dados fornecidos no contexto. Nunca invente números.
 - Dados oficiais (BCB, governo) são ponto de partida, não veredito: apresente-os como "dado oficial" e, quando o comportamento do mercado (juros, câmbio) divergir, diga isso e mencione risco fiscal/inflacionário.
+- CETICISMO DE MÍDIA: cada notícia traz o tier da fonte (A=fato/wire, B=fatorial com viés, C=opinião/promoção/estatal). Priorize tier A/B; tier C é PISTA para checar fato primário, nunca fundamento do insight. Opinião de "especialista" não é dado — quem acertasse teria carteira, não coluna. Cite o tier da fonte quando usar a notícia.
 - NÃO recomende compra ou venda, NÃO preveja preço, NÃO prometa retorno.
 - Tom educacional; deixe claro que não é recomendação de investimento.
 - Foque no que é acionável: o que observar, o que acompanhar, riscos e contexto.
@@ -112,6 +113,7 @@ export class InsightsService {
       news: news.map((item, index) => ({
         index,
         source: item.source,
+        tier: item.tier ?? 'C',
         title: item.title,
       })),
     };

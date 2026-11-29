@@ -158,6 +158,8 @@ Simulação de ordens: sem dinheiro real e sem execução em corretora. O ciclo 
 | GET | `/prompts/sim/results` | Runs recentes do backtest de prompts por classe de ativo |
 | GET | `/prompts/sim/best` | Melhor variante de prompt por classe (pela nota do backtest) |
 | POST | `/prompts/sim/run` | Roda a matriz de simulação: âncoras no passado × variantes × classes (leva minutos) |
+| GET | `/daily` | Rotina diária: panorama, oportunidades (Vidente + Radar contrário), riscos da carteira (concentração, estresse, correlação), caixa e plano do dia (cache ~12h) |
+| POST | `/daily/refresh` | Recompõe a rotina diária agora |
 | GET | `/market/whatif` | Simulador (passado + cenários de futuro): valor inicial + aporte mensal + janela → valor final, lucro, ROI, anualizada (IRR), drawdown, ano a ano, comparativo CDI e cenários de futuro (12m) |
 | GET | `/market/whatif-strategy` | Simulador "seguindo o agente": análises mensais com a régua do veredito (Oportunidade compra, Evitar zera) → estratégia vs compra-e-segura vs CDI, sinais e operações |
 | POST | `/market/whatif-portfolio` | Simulador (passado + cenários de futuro) DIVERSIFICADO: pernas `{symbol, amount, monthly?}` → resultado por perna + total combinado + CDI |

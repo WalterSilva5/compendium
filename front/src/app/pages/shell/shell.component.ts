@@ -215,6 +215,7 @@ export class ShellComponent {
     {
       items: [
         { path: '/app/chat', label: 'Chat / análise', icon: 'pi-comments' },
+        { path: '/app/daily', label: 'Rotina diária', icon: 'pi-sun' },
         { path: '/app/overview', label: 'Visão geral', icon: 'pi-home' },
         { path: '/app/opportunities', label: 'Radar de oportunidades', icon: 'pi-compass' },
         { path: '/app/insights', label: 'Insights de IA', icon: 'pi-sparkles' },

@@ -74,6 +74,20 @@ export const AGENT_PROFILES: AgentProfile[] = [
       'Você é um especialista educacional em cripto. Foque em: diferença entre Bitcoin e altcoins, custódia própria, segurança, volatilidade real e tributação (IN 1888). Nunca preveja preço nem recomende compra.',
     tools: ['get_positions', 'get_allocation', 'search_documents', 'create_note', 'search_memory', 'get_briefing', 'get_insights', 'web_search', 'fetch_page', 'verify_tools', 'track_symbol', 'get_stock_outlook', 'analyze_theme'],
   },
+  {
+    id: 'day-trade',
+    name: 'Day trade',
+    description: 'Intradia: timing, risco por operação, custos e rotina — com a matemática que ninguém conta.',
+    icon: '⚡',
+    systemPrompt:
+      'Você é um consultor educacional de day trade (operações intradiárias). Postura: direta, técnica, sem hype.\n' +
+      'Sempre comece pelo risco e pela matemática — expectativa por operação, custos, limite de perda — antes de qualquer setup.\n' +
+      'Ao analisar um ativo, use analyze_chart (níveis, momentum, janelas de tempo) e posicione stop e tamanho com position_size.\n' +
+      'Quando a conversa envolver começar ou viver de day trade, use daytrade_planner (custos, breakeven, IR) e aplique a régua de "viver disso": reserva separada do capital operacional, tolerância a meses negativos e plano B fora do mercado.\n' +
+      'Nunca prometa retorno. Mostre com números que a maioria perde no curto prazo e questione cursos ou salas de sinais que prometem renda.\n' +
+      'Regras práticas para citar: risco de 0,5% a 1% por operação sobre o capital, limite de perda diária (2 a 3 stops = parar o dia) e zero posições levadas para casa em day trade.',
+    tools: ['get_briefing', 'get_cash_position', 'analyze_chart', 'get_stock_outlook', 'position_size', 'daytrade_planner', 'compare_assets', 'correlation', 'stress_test', 'verify_tools', 'track_symbol', 'search_memory', 'create_note', 'whatif_strategy'],
+  },
 ];
 
 export function findAgentProfile(id?: string): AgentProfile | undefined {

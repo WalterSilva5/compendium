@@ -5,31 +5,39 @@ import { AutoCompleteCompleteEvent, AutoCompleteModule, AutoCompleteSelectEvent 
 /**
  * Seletor de ticker: autocomplete com seta (mostra a lista inteira), digitação
  * livre e seleção com clique ou Enter. Emite `submitted` quando o usuário
- * confirma — o pai decide carregar a análise.
+ * confirma — o pai decide carregar a análise. O × limpa o valor (sem emitir).
  */
 @Component({
   selector: 'app-symbol-input',
   imports: [FormsModule, AutoCompleteModule],
   template: `
     <p-autocomplete
+      styleClass="sym-ac"
+      panelStyleClass="sym-panel"
       [ngModel]="value()"
       (ngModelChange)="onChange($event)"
       [suggestions]="filtered()"
       (completeMethod)="filter($event)"
       [dropdown]="true"
       [forceSelection]="false"
+      [showClear]="true"
       optionLabel="symbol"
       [placeholder]="placeholder()"
       [inputStyle]="{ width: '180px' }"
+      [inputId]="inputId()"
+      ariaLabel="Ticker do ativo"
+      emptyMessage="Nenhum resultado"
       (onSelect)="onSelect($event)"
       (onKeyUp)="onKeyUp($event)"
       (onHide)="emitSubmit()"
       appendTo="body"
     >
       <ng-template let-option pTemplate="item">
-        <div style="display:flex;justify-content:space-between;gap:12px">
-          <strong>{{ option.symbol }}</strong>
-          <span class="muted small">{{ option.name }}</span>
+        <div class="sym-item" [class.sym-item-selected]="option.symbol === value()">
+          <span class="sym-item-symbol">{{ option.symbol }}</span>
+          @if (option.name) {
+            <span class="sym-item-name">{{ option.name }}</span>
+          }
         </div>
       </ng-template>
     </p-autocomplete>
@@ -39,6 +47,7 @@ export class SymbolInputComponent {
   readonly value = model<string>('');
   readonly options = input<Array<{ symbol: string; name?: string }>>([]);
   readonly placeholder = input('Ticker');
+  readonly inputId = input<string>();
   readonly submitted = output<string>();
 
   readonly filtered = signal<Array<{ symbol: string; name?: string }>>([]);
@@ -64,8 +73,13 @@ export class SymbolInputComponent {
     );
   }
 
-  onChange(raw: string) {
-    this.value.set((raw || '').toUpperCase());
+  /** Recebe texto digitado (string) ou sugestão clicada (objeto com optionLabel "symbol"). */
+  onChange(raw: string | { symbol?: string } | object | null) {
+    const text = typeof raw === 'string' ? raw : ((raw as { symbol?: string })?.symbol ?? '');
+    const next = text.toUpperCase();
+    this.value.set(next);
+    // Ao limpar (×) o "último emitido" zera, para que o mesmo símbolo possa ser submetido de novo.
+    if (!next) this.lastEmitted = '';
   }
 
   onSelect(event: AutoCompleteSelectEvent) {

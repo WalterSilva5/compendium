@@ -1,4 +1,4 @@
-import { Component, OnDestroy, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
@@ -113,11 +113,14 @@ const REFRESH_MS = 60_000;
 
     <!-- Seletor: chips de troca rápida + busca de ticker novo -->
     <div class="track-picker">
-      <div class="chips" style="margin-bottom:0">
+      <div class="chips">
         @for (option of watchOptions(); track option.symbol) {
           <button
+            type="button"
             class="chip"
             [class.active]="symbol === option.symbol"
+            [title]="option.name || option.symbol"
+            [attr.aria-pressed]="symbol === option.symbol"
             (click)="switchTo(option.symbol)"
           >
             {{ option.symbol }}
@@ -129,16 +132,27 @@ const REFRESH_MS = 60_000;
           class="input"
           [(ngModel)]="custom"
           placeholder="Buscar ticker…"
+          aria-label="Buscar ticker"
           (keyup.enter)="viewCustom()"
+          (keydown.escape)="searchResults.set([])"
           (input)="onSearchInput($event)"
           [style.width.px]="searchWidth()"
         />
         @if (searchResults().length) {
           <div class="track-results">
             @for (result of searchResults(); track result.symbol) {
-              <button class="track-result" (click)="selectFromSearch(result.symbol)">
-                <strong>{{ result.symbol }}</strong>
-                <span class="muted small">{{ result.name }}</span>
+              <button
+                type="button"
+                class="track-result"
+                [class.selected]="result.symbol === symbol"
+                [attr.aria-label]="result.symbol + (result.name ? ' — ' + result.name : '')"
+                (click)="selectFromSearch(result.symbol)"
+              >
+                <span class="track-result-main">
+                  <span class="track-result-ico" aria-hidden="true">{{ typeIcon(result.name) }}</span>
+                  <strong>{{ result.symbol }}</strong>
+                </span>
+                <span class="track-result-name muted small">{{ result.name }}</span>
               </button>
             }
           </div>
@@ -148,7 +162,14 @@ const REFRESH_MS = 60_000;
 
     <div class="toolbar">
       <div class="group">
-        <p-select [options]="ranges" [(ngModel)]="range" (onChange)="load()" appendTo="body" styleClass="track-range" />
+        <p-select
+          [options]="ranges"
+          [(ngModel)]="range"
+          (onChange)="load()"
+          appendTo="body"
+          styleClass="track-range"
+          ariaLabel="Período do gráfico"
+        />
       </div>
       <div class="group">
         @if (data(); as d) {
@@ -422,6 +443,21 @@ const REFRESH_MS = 60_000;
 export class TrackingComponent implements OnDestroy {
   private readonly api = inject(ApiService);
   private readonly route = inject(ActivatedRoute);
+  private readonly hostElement = inject(ElementRef<HTMLElement>);
+
+  /** Fecha o dropdown de resultados quando o clique cai fora do seletor. */
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    if (!this.searchResults().length) return;
+    const target = event.target as Node | null;
+    if (target && this.hostElement.nativeElement.contains(target)) return;
+    this.searchResults.set([]);
+  }
+
+  /** Emoji por origem do símbolo listado: posição da carteira ou descoberta do radar. */
+  typeIcon(name?: string): string {
+    return (name || '').startsWith('descoberto') ? '🔍' : '💼';
+  }
 
   readonly data = signal<Indicators | null>(null);
   readonly outlook = signal<Outlook | null>(null);

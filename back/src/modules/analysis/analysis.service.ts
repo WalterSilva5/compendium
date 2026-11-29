@@ -3,11 +3,13 @@ import { AiProviderRegistry } from '../ai-provider/ai-provider.registry';
 import { PortfoliosService } from '../portfolios/portfolios.service';
 import { PrismaService } from '../../prisma/prisma.service';
 import { ContributionDto, ProjectDto, RebalanceDto, RunwayDto } from './dto/analysis.dto';
+import { applyContributionContext } from './context';
 
 const ADVICE_PROMPT = `Você é o assistente de aporte do dia de um investidor pessoa física no Brasil.
-Recebe: valor do aporte de hoje, mapa de distribuição por tipo de ativo (calculado pelo rebalanceamento) e dicas recentes.
+Recebe: valor do aporte de hoje, mapa de distribuição por tipo de ativo (calculado pelo rebalanceamento), dicas recentes e — quando presente — contexto do usuário (restrições e preferências em texto livre).
 Regras:
 - NÃO recomende compra ou venda de ativo específico, NÃO preveja preço, NÃO prometa retorno. Tom educacional.
+- RESPEITE o contexto do usuário: se ele pediu "nada de cripto hoje" ou "priorize FIIs", o mapa sugerido deve refletir isso — explique o trade-off (defasagem vs meta) de atender o pedido.
 - Comente o mapa: por que esses tipos foram priorizados (defasagem vs meta) e o que observar hoje (use as dicas).
 - Seja curto e prático.
 
@@ -117,8 +119,10 @@ export class AnalysisService {
       biggest.amount = Math.round((biggest.amount + diff) * 100) / 100;
     }
 
-    mapped.sort((a, b) => b.amount - a.amount);
-    return { amount: dto.amount, portfolioTotal: total, items: mapped };
+    // Contexto do usuário em texto: "nada de cripto hoje", "priorize FIIs", "só renda fixa"...
+    const adjusted = applyContributionContext(mapped, dto.amount, dto.context || '');
+    adjusted.sort((a, b) => b.amount - a.amount);
+    return { amount: dto.amount, portfolioTotal: total, items: adjusted };
   }
 
   /**
@@ -142,6 +146,7 @@ export class AnalysisService {
           role: 'user',
           content: JSON.stringify({
             aporte: dto.amount,
+            contexto: dto.context?.trim() || null,
             mapa: map.items,
             dicas: tips.map((t) => ({
               categoria: t.category,

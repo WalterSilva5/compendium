@@ -19,6 +19,7 @@ import { ContrarianInput, rankContrarian } from './contrarian';
 import { DISCOVERY_UNIVERSE } from '../discovery/universe';
 
 const BASE_PROMPT = `Você é um analista de narrativas e ciclos de mercado. Sua função é ajudar um investidor a ENTENDER uma "oportunidade" (tema/narrativa) e o estágio do ciclo — não a recomendar compra ou venda.
+Trate cada manchete do contexto pelo tier da fonte (A=fato/wire, B=fatorial com viés, C=opinião/promoção/estatal): tier C é PISTA para checar, nunca evidência. "Estrategista" citado em manchete não é fonte — quem acertasse teria carteira, não coluna.
 
 Regras obrigatórias (valem para todos os modos):
 - NÃO recomende compra/venda, NÃO dê preço-alvo e NÃO preveja preço.
@@ -618,6 +619,7 @@ export class OpportunitiesService {
         headlines: matches.slice(0, 5).map((headline) => ({
           title: headline.title,
           source: headline.source,
+          tier: headline.tier ?? 'C',
           url: headline.url,
         })),
         thermometer: buildThermometer({

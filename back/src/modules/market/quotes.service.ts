@@ -455,8 +455,32 @@ export class QuotesService {
     return { symbol, range, source: b3.source, currency: b3.currency, points: b3.points };
   }
 
-  private async cryptoHistory(symbol: string, days: number): Promise<Array<{ date: string; close: number }>> {
+  private async cryptoHistory(symbol: string, days: number): Promise<Array<{ date: string; close: number; open?: number; high?: number; low?: number }>> {
     const id = CRYPTO_IDS[symbol];
+    // OHLC do CoinGecko: dias permitidos (1/7/14/30/61/90/365) — velas para cripto.
+    const ohlcDays = [1, 7, 14, 30, 61, 90, 365].find((allowed) => allowed >= days);
+    if (ohlcDays) {
+      try {
+        const ohlcResponse = await fetch(
+          `https://api.coingecko.com/api/v3/coins/${encodeURIComponent(id)}/ohlc?vs_currency=brl&days=${ohlcDays}`,
+        );
+        if (ohlcResponse.ok) {
+          const ohlc = (await ohlcResponse.json()) as Array<[number, number, number, number, number]>;
+          const points = (ohlc || [])
+            .filter((row) => Array.isArray(row) && row[4] > 0)
+            .map(([ts, open, high, low, close]) => ({
+              date: new Date(ts).toISOString().slice(0, 10),
+              close,
+              open,
+              high,
+              low,
+            }));
+          if (points.length) return points;
+        }
+      } catch {
+        // cai para o market_chart (só fechamento)
+      }
+    }
     const url = `https://api.coingecko.com/api/v3/coins/${encodeURIComponent(id)}/market_chart?vs_currency=brl&days=${days}`;
     const response = await fetch(url);
     if (!response.ok) {
@@ -529,18 +553,34 @@ export class QuotesService {
         result?: Array<{
           meta?: { currency?: string };
           timestamp?: number[];
-          indicators?: { quote?: Array<{ close?: Array<number | null> }> };
+          indicators?: {
+            quote?: Array<{
+              close?: Array<number | null>;
+              open?: Array<number | null>;
+              high?: Array<number | null>;
+              low?: Array<number | null>;
+            }>;
+          };
         }>;
       };
     };
     const result = data.chart?.result?.[0];
-    const closes = result?.indicators?.quote?.[0]?.close || [];
+    const quote = result?.indicators?.quote?.[0] || {};
+    const closes = quote.close || [];
     const stamps = result?.timestamp || [];
-    const points: Array<{ date: string; close: number }> = [];
+    const points: Array<{ date: string; close: number; open?: number; high?: number; low?: number }> = [];
     for (let i = 0; i < stamps.length && i < closes.length; i += 1) {
       const close = closes[i];
       if (typeof close === 'number' && close > 0) {
-        points.push({ date: new Date(stamps[i] * 1000).toISOString().slice(0, 10), close });
+        // OHLC do Yahoo (quando presentes) — velas no fallback também.
+        const open = typeof quote.open?.[i] === 'number' ? (quote.open as number[])[i] : null;
+        const high = typeof quote.high?.[i] === 'number' ? (quote.high as number[])[i] : null;
+        const low = typeof quote.low?.[i] === 'number' ? (quote.low as number[])[i] : null;
+        points.push({
+          date: new Date(stamps[i] * 1000).toISOString().slice(0, 10),
+          close,
+          ...(open && high && low && open > 0 && high > 0 && low > 0 ? { open, high, low } : {}),
+        });
       }
     }
     if (!points.length) throw new Error(`yahoo ${ticker}: sem dados`);

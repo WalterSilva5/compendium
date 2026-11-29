@@ -16,6 +16,13 @@ import { WhatIfService } from '../market/whatif.service';
 import { alignSeries, weeklySample, correlationPairs, portfolioBacktest, round2 } from './tool-math';
 import { chartBreakdown } from '../market/chart';
 import { positionSize } from '../market/whatif';
+import {
+  breakevenWinRate,
+  dayTradeCosts,
+  dayTradeIr,
+  EMOLUMENTOS_PCT_POR_LADO,
+  livingMath,
+} from '../market/daytrade';
 import { NewsService } from '../insights/news.service';
 import { FxService } from '../market/fx.service';
 import { ToolDefinition } from '../ai-provider/openai-compatible.provider';
@@ -110,6 +117,29 @@ export class AiToolsService {
             type: 'object',
             properties: {
               shockPct: { type: 'number', description: 'choque negativo em % (padrão 30; aplica queda)' },
+            },
+            required: [],
+          },
+        },
+      },
+      {
+        type: 'function',
+        function: {
+          name: 'daytrade_planner',
+          description:
+            'Matemática do day trade: custo real por operação/mês (emolumentos+corretagem), winrate de breakeven dado o payoff, IR de day trade (20% sobre líquido mensal, educacional) e a conta de viver de trading (capital necessário para a renda com folga). Use quando o usuário falar de começar/medir/viver de day trade.',
+          parameters: {
+            type: 'object',
+            properties: {
+              capital: { type: 'number', description: 'capital disponível para trading em BRL (padrão 10000)' },
+              avgTicket: { type: 'number', description: 'valor médio de cada operação em BRL (padrão 10000)' },
+              tradesPerDay: { type: 'number', description: 'round trips por dia (padrão 5)' },
+              payoff: { type: 'number', description: 'ganho médio ÷ perda média (padrão 1.5)' },
+              monthlyIncomeNeeded: { type: 'number', description: 'renda mensal desejada em BRL (padrão 8000)' },
+              avgMonthlyReturnPct: {
+                type: 'number',
+                description: 'retorno mensal realista esperado em % (padrão 1; faixa educacional 0,5–2)',
+              },
             },
             required: [],
           },
@@ -656,6 +686,8 @@ export class AiToolsService {
           return await this.positionSize(args);
         case 'stress_test':
           return await this.stressTest(tenantId, Number(args.shockPct) || 30);
+        case 'daytrade_planner':
+          return this.daytradePlanner(args);
         case 'analyze_chart':
           return await this.analyzeChart(String(args.symbol || ''));
         case 'whatif_investment':
@@ -1458,11 +1490,22 @@ export class AiToolsService {
         result: {
           query: query || null,
           total: filtered.length,
-          items: filtered.slice(0, 8),
-          note: 'manchetes dos feeds RSS — leia criticamente: título não é fato',
+          items: filtered.slice(0, 8).map((item) => ({
+            title: item.title,
+            source: item.source,
+            tier: item.tier ?? 'C',
+            tierNote: item.tierNote ?? null,
+            publishedAt: item.publishedAt,
+          })),
+          note:
+            'Tiers: A=fato/wire, B=fatorial com viés, C=opinião/promoção/estatal. Tier C é apenas PISTA para checar fato primário (balanço, BCB/CVM, B3) — nunca fundamento de conclusão. Analista que acertasse teria carteira, não coluna.',
           asOf,
         },
-        citation: { tool: 'get_news', source: 'feeds RSS (InfoMoney, Exame, ABr, CoinDesk)', asOf },
+        citation: {
+          tool: 'get_news',
+          source: 'feeds RSS com tier de confiabilidade (BBC/Money Times/CoinDesk/InfoMoney/Exame/ABr/The Block)',
+          asOf,
+        },
       };
     } catch (error) {
       return { result: { error: `Notícias indisponíveis agora: ${(error as Error).message.slice(0, 100)}` } };
@@ -1537,6 +1580,75 @@ export class AiToolsService {
     } catch (error) {
       return { result: { error: (error as Error).message.slice(0, 140) } };
     }
+  }
+
+  /** Matemática do day trade: custos, breakeven, IR e a régua de "viver disso". */
+  private daytradePlanner(args: Record<string, unknown>): ToolExecution {
+    const asOf = new Date().toISOString();
+    // Todos opcionais com defaults sensatos; NaN marca valor informado inválido.
+    const pick = (value: unknown, fallback: number): number => {
+      if (value == null || value === '') return fallback;
+      const parsed = Number(value);
+      return Number.isFinite(parsed) && parsed > 0 ? parsed : NaN;
+    };
+    const capital = pick(args.capital, 10000);
+    const avgTicket = pick(args.avgTicket, 10000);
+    const tradesPerDay = pick(args.tradesPerDay, 5);
+    const payoff = pick(args.payoff, 1.5);
+    const monthlyIncomeNeeded = pick(args.monthlyIncomeNeeded, 8000);
+    const avgMonthlyReturnPct = pick(args.avgMonthlyReturnPct, 1);
+    if (
+      [capital, avgTicket, tradesPerDay, payoff, monthlyIncomeNeeded, avgMonthlyReturnPct].some(
+        (n) => Number.isNaN(n),
+      )
+    ) {
+      return {
+        result: {
+          error:
+            'Parâmetros precisam ser números positivos: capital, avgTicket, tradesPerDay, payoff, monthlyIncomeNeeded, avgMonthlyReturnPct.',
+        },
+      };
+    }
+    // Hipóteses padrão do bloco de custos: 20 pregões/mês e corretagem zero.
+    const costs = dayTradeCosts({ avgTicket, tradesPerDay, daysPerMonth: 20, brokerageFixed: 0 });
+    const winRate = costs ? breakevenWinRate(payoff, costs.roundTripCostPct / 100) : null;
+    // Exemplo ilustrativo de IR (a tool não recebe ganhos/perdas do usuário).
+    const irExample = dayTradeIr({ grossProfitMonth: 5000, grossLossMonth: 2000 });
+    const living = livingMath({
+      capital,
+      monthlyIncomeNeeded,
+      avgMonthlyReturnPctRealistic: avgMonthlyReturnPct,
+    });
+    if (!costs || winRate == null || !irExample || !living) {
+      return { result: { error: 'Não foi possível calcular com esses parâmetros.' } };
+    }
+    return {
+      result: {
+        hipoteses: { daysPerMonth: 20, brokerageFixed: 0, emolumentosPctPorLado: EMOLUMENTOS_PCT_POR_LADO },
+        custos: costs,
+        breakeven: {
+          payoff,
+          costPerTradePct: costs.roundTripCostPct,
+          winRatePct: round2(winRate * 100),
+          impossible: winRate > 1,
+        },
+        irDayTrade: {
+          aliquotaPct: 20,
+          exemploGanhosBrl: 5000,
+          exemploPerdasBrl: 2000,
+          exemplo: irExample,
+        },
+        livingMath: living,
+        note:
+          'A maioria dos day traders perde dinheiro no agregado — estes números mostram o custo e o winrate mínimo antes de qualquer lucro. Conteúdo educacional, não é recomendação de investimento. Regras de IR mudam e têm exceções: confirme com contador/Receita antes de declarar.',
+        asOf,
+      },
+      citation: {
+        tool: 'daytrade_planner',
+        source: 'cálculo determinístico (emolumentos B3 + regras educacionais de IR)',
+        asOf,
+      },
+    };
   }
 
   /** Caixa disponível para investir (pessoal + empresa) — base para qualquer dica de aporte. */

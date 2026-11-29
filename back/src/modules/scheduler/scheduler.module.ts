@@ -8,10 +8,11 @@ import { OpportunitiesModule } from '../opportunities/opportunities.module';
 import { PromptsModule } from '../prompts/prompts.module';
 import { AiModule } from '../ai/ai.module';
 import { PaperModule } from '../paper/paper.module';
+import { DailyModule } from '../daily/daily.module';
 import { SchedulerService } from './scheduler.service';
 
 @Module({
-  imports: [MarketModule, AlertsModule, InsightsModule, OpportunitiesModule, LearningModule, DiscoveryModule, PromptsModule, AiModule, PaperModule],
+  imports: [MarketModule, AlertsModule, InsightsModule, OpportunitiesModule, LearningModule, DiscoveryModule, PromptsModule, AiModule, PaperModule, DailyModule],
   providers: [SchedulerService],
 })
 export class SchedulerModule {}

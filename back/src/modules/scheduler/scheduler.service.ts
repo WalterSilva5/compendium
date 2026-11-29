@@ -9,6 +9,7 @@ import { DiscoveryService } from '../discovery/discovery.service';
 import { PromptTuneService } from '../ai/prompt-tune.service';
 import { OpportunitiesService } from '../opportunities/opportunities.service';
 import { PaperService } from '../paper/paper.service';
+import { DailyService } from '../daily/daily.service';
 
 @Injectable()
 export class SchedulerService {
@@ -24,7 +25,15 @@ export class SchedulerService {
     private readonly discovery: DiscoveryService,
     private readonly promptTune: PromptTuneService,
     private readonly paper: PaperService,
+    private readonly daily: DailyService,
   ) {}
+
+  /** Dias úteis, 8h10: rotina diária (desk salvo como documento + notificação). */
+  @Cron('10 8 * * 1-5')
+  async runDailyDesk(): Promise<void> {
+    if (process.env.ENABLE_CRON === 'false') return;
+    await this.daily.runDailyCron();
+  }
 
   /** Dias úteis, 18h (horário do servidor). */
   @Cron('0 18 * * 1-5')

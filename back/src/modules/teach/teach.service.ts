@@ -2,7 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { QuotesService } from '../market/quotes.service';
 import { halvingContext } from '../market/halving';
-import { LESSONS, ExerciseType, TRACK_LABELS, trackOf } from './lessons.content';
+import { LESSONS, ExerciseType, TRACK_LABELS, TRACK_META, trackOf } from './lessons.content';
 
 export interface LiveExerciseData {
   symbol: string;
@@ -145,7 +145,6 @@ export class TeachService {
     const progress = await this.prisma.lessonProgress.findMany({ where: { tenantId } });
     const byId = new Map(progress.map((row) => [row.lessonId, row]));
 
-    const trackOrder = Object.keys(TRACK_LABELS);
     const groups = new Map<string, Array<Record<string, unknown>>>();
     for (const lesson of LESSONS) {
       const track = trackOf(lesson);
@@ -156,26 +155,75 @@ export class TeachService {
         emoji: lesson.emoji,
         title: lesson.title,
         summary: lesson.summary,
+        level: lesson.level ?? 'intermediário',
+        minutes: lesson.minutes ?? 10,
+        objectives: lesson.objectives ?? [],
         attempts: row?.attempts ?? 0,
         correct: row?.correct ?? false,
         completed: Boolean(row?.completedAt),
       });
     }
 
-    const tracks = trackOrder
-      .filter((track) => groups.has(track))
-      .map((track) => ({
-        id: track,
-        label: TRACK_LABELS[track] || track,
-        lessons: groups.get(track)!,
-        completed: groups.get(track)!.filter((l) => l.completed).length,
-        total: groups.get(track)!.length,
-      }));
+    const LEVEL_ORDER: Record<string, number> = { iniciante: 0, 'intermediário': 1, 'avançado': 2 };
+    for (const lessons of groups.values()) {
+      lessons.sort(
+        (a, b) =>
+          (LEVEL_ORDER[String(a.level)] ?? 1) - (LEVEL_ORDER[String(b.level)] ?? 1) ||
+          String(a.id).localeCompare(String(b.id)),
+      );
+    }
+
+    const tracks = [...groups.keys()]
+      .map((track) => {
+        const meta = TRACK_META[track];
+        const lessons = groups.get(track)!;
+        const completed = lessons.filter((l) => l.completed).length;
+        const minutesTotal = lessons.reduce((acc, l) => acc + (Number(l.minutes) || 0), 0);
+        const minutesDone = lessons
+          .filter((l) => l.completed)
+          .reduce((acc, l) => acc + (Number(l.minutes) || 0), 0);
+        const next = lessons.find((l) => !l.completed) ?? null;
+        return {
+          id: track,
+          label: meta?.label || TRACK_LABELS[track] || track,
+          tagline: meta?.tagline || '',
+          description: meta?.description || '',
+          goals: meta?.goals || [],
+          order: meta?.order ?? 99,
+          lessons,
+          completed,
+          total: lessons.length,
+          percent: lessons.length ? Math.round((completed / lessons.length) * 100) : 0,
+          minutesTotal,
+          minutesDone,
+          nextLessonId: (next as { id: string } | null)?.id ?? null,
+        };
+      })
+      .sort((a, b) => a.order - b.order);
+
+    const completedCount = progress.filter((row) => row.completedAt).length;
+    const minutesTotal = LESSONS.reduce((acc, l) => acc + (l.minutes ?? 10), 0);
+    // Próxima aula sugerida: primeira incompleta na ordem das trilhas.
+    let nextLesson: { trackId: string; lessonId: string; title: string } | null = null;
+    for (const track of tracks) {
+      const pending = (track.lessons as Array<Record<string, unknown>>).find((l) => !l.completed);
+      if (pending) {
+        nextLesson = {
+          trackId: track.id,
+          lessonId: String(pending.id),
+          title: String((pending as { title: string }).title),
+        };
+        break;
+      }
+    }
 
     return {
       tracks,
-      completed: progress.filter((row) => row.completedAt).length,
+      completed: completedCount,
       total: LESSONS.length,
+      percent: LESSONS.length ? Math.round((completedCount / LESSONS.length) * 100) : 0,
+      minutesTotal,
+      nextLesson,
     };
   }
 
@@ -188,8 +236,28 @@ export class TeachService {
     });
 
     const data = await this.liveData(lesson.symbol).catch(() => null);
+
+    // Navegação: anterior/próxima dentro da trilha (ordenada por nível) e no currículo geral.
+    const track = trackOf(lesson);
+    const LEVEL_ORDER: Record<string, number> = { iniciante: 0, 'intermediário': 1, 'avançado': 2 };
+    const trackLessons = LESSONS.filter((item) => trackOf(item) === track).sort(
+      (a, b) =>
+        (LEVEL_ORDER[a.level ?? 'intermediário'] ?? 1) - (LEVEL_ORDER[b.level ?? 'intermediário'] ?? 1) ||
+        a.id.localeCompare(b.id),
+    );
+    const trackIndex = trackLessons.findIndex((item) => item.id === lesson.id);
+    const globalIndex = LESSONS.findIndex((item) => item.id === lesson.id);
+    const prev = trackIndex > 0 ? trackLessons[trackIndex - 1] : null;
+    const next = trackIndex >= 0 && trackIndex < trackLessons.length - 1 ? trackLessons[trackIndex + 1] : null;
+
     return {
       ...lesson,
+      track,
+      trackLabel: TRACK_META[track]?.label || TRACK_LABELS[track] || track,
+      trackPosition: trackIndex >= 0 ? { index: trackIndex + 1, total: trackLessons.length } : null,
+      prevLesson: prev ? { id: prev.id, title: prev.title, emoji: prev.emoji } : null,
+      nextLesson: next ? { id: next.id, title: next.title, emoji: next.emoji } : null,
+      globalPosition: globalIndex >= 0 ? { index: globalIndex + 1, total: LESSONS.length } : null,
       progress: progress
         ? {
             attempts: progress.attempts,

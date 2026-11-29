@@ -12,6 +12,9 @@ interface CurriculumItem {
   emoji: string;
   title: string;
   summary: string;
+  level?: string;
+  minutes?: number;
+  objectives?: string[];
   attempts: number;
   correct: boolean;
   completed: boolean;
@@ -20,9 +23,17 @@ interface CurriculumItem {
 interface CurriculumTrack {
   id: string;
   label: string;
+  tagline?: string;
+  description?: string;
+  goals?: string[];
+  order?: number;
   lessons: CurriculumItem[];
   completed: number;
   total: number;
+  percent?: number;
+  minutesTotal?: number;
+  minutesDone?: number;
+  nextLessonId?: string | null;
 }
 
 interface LiveData {
@@ -61,11 +72,27 @@ interface LessonSection {
   text: string;
 }
 
+interface NavLesson {
+  id: string;
+  title: string;
+  emoji: string;
+}
+
 interface LessonContent {
   id: string;
   emoji: string;
   title: string;
   summary: string;
+  track?: string;
+  trackLabel?: string;
+  trackPosition?: { index: number; total: number } | null;
+  globalPosition?: { index: number; total: number } | null;
+  prevLesson?: NavLesson | null;
+  nextLesson?: NavLesson | null;
+  level?: string;
+  minutes?: number;
+  objectives?: string[];
+  takeaways?: string[];
   sections: LessonSection[];
   exercise: {
     type: string;
@@ -87,18 +114,45 @@ interface LessonContent {
     @if (!lesson()) {
       <h1 class="page-title">Aprender a investir</h1>
       <p class="page-sub">
-        Módulo de ensino com lições curtas, exemplos com <strong>dados reais do app</strong> e
-        exercícios corrigidos na hora. Comece pela primeira ou escolha onde precisa.
+        Formação completa: teoria densa, exemplos com <strong>dados reais do app</strong> e
+        exercícios corrigidos na hora. Siga a ordem das trilhas — cada uma constrói a próxima.
       </p>
 
-      <div class="muted small" style="margin-bottom:14px">
-        Progresso: {{ curriculum()?.completed ?? 0 }} de {{ curriculum()?.total ?? 0 }} aulas concluídas
-      </div>
+      <p-card styleClass="mt-card">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div>
+            <strong>{{ curriculum()?.completed ?? 0 }} de {{ curriculum()?.total ?? 0 }} aulas concluídas</strong>
+            <span class="muted small"> · {{ curriculum()?.percent ?? 0 }}% · ~{{ curriculum()?.minutesTotal ?? 0 }} min de formação</span>
+          </div>
+          @if (curriculum()?.nextLesson; as next) {
+            <p-button
+              label="Continuar: {{ next.title }}"
+              size="small"
+              (onClick)="openLesson(next.lessonId)"
+            />
+          }
+        </div>
+        <div class="progress" style="margin-top:8px">
+          <div class="progress-fill" [style.width.%]="curriculum()?.percent ?? 0"></div>
+        </div>
+      </p-card>
 
       @for (track of curriculum()?.tracks || []; track track.id) {
         <div class="track-head">
           <h2 style="font-size:16px;margin:0 0 2px">{{ track.label }}</h2>
-          <span class="muted small">{{ track.completed }}/{{ track.total }} concluídas</span>
+          <span class="muted small">{{ track.completed }}/{{ track.total }} concluídas · {{ track.percent ?? 0 }}% · ~{{ track.minutesTotal ?? 0 }} min</span>
+        </div>
+        @if (track.tagline) {
+          <p class="muted small" style="margin:2px 0 4px"><strong>{{ track.tagline }}</strong></p>
+        }
+        @if (track.description) {
+          <p class="small" style="margin:0 0 6px;max-width:900px">{{ track.description }}</p>
+        }
+        @if (track.goals?.length) {
+          <p class="muted small" style="margin:0 0 8px">🎯 {{ track.goals!.join(' · ') }}</p>
+        }
+        <div class="progress" style="margin-bottom:8px;max-width:420px">
+          <div class="progress-fill" [style.width.%]="track.percent ?? 0"></div>
         </div>
         <div class="cards" style="margin-bottom:8px">
           @for (lesson of track.lessons; track lesson.id) {
@@ -114,6 +168,14 @@ interface LessonContent {
                 }
               </div>
               <p class="muted small" style="margin:8px 0 0">{{ lesson.summary }}</p>
+              <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+                @if (lesson.level) {
+                  <p-tag [value]="lesson.level" severity="secondary" />
+                }
+                @if (lesson.minutes) {
+                  <span class="muted small">⏱ ~{{ lesson.minutes }} min</span>
+                }
+              </div>
               <p-button
                 label="Estudar"
                 size="small"
@@ -125,8 +187,27 @@ interface LessonContent {
         </div>
       }
     } @else if (lesson(); as current) {
+      <p class="muted small" style="margin-bottom:4px">
+        <a routerLink="/app/teach" (click)="back(); $event.preventDefault()" style="cursor:pointer">Aprender</a>
+        @if (current.trackLabel) { · {{ current.trackLabel }} }
+        @if (current.trackPosition) { · aula {{ current.trackPosition.index }}/{{ current.trackPosition.total }} da trilha }
+        @if (current.globalPosition) { · {{ current.globalPosition.index }}/{{ current.globalPosition.total }} no curso }
+      </p>
       <h1 class="page-title">{{ current.emoji }} {{ current.title }}</h1>
       <p class="page-sub">{{ current.summary }}</p>
+      <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;align-items:center">
+        @if (current.level) {
+          <p-tag [value]="current.level" severity="secondary" />
+        }
+        @if (current.minutes) {
+          <span class="muted small">⏱ ~{{ current.minutes }} min</span>
+        }
+        @if (current.progress.completedAt) {
+          <p-tag value="concluída" severity="success" />
+        } @else if (current.progress.correct) {
+          <p-tag value="exercício ok" severity="info" />
+        }
+      </div>
 
       <button class="btn secondary" style="margin-bottom:16px" (click)="back()">
         ← Voltar ao currículo
@@ -151,10 +232,21 @@ interface LessonContent {
         </div>
       }
 
-      @for (section of current.sections; track section.title) {
+      @for (section of current.sections; track section.title; let i = $index) {
         <section class="section" style="margin-top:18px">
-          <h2 style="font-size:17px;margin:0 0 6px">{{ section.title }}</h2>
-          <p style="margin:0;white-space:pre-wrap">{{ section.text }}</p>
+          <h2 style="font-size:17px;margin:0 0 6px">{{ i + 1 }}. {{ section.title }}</h2>
+          <p style="margin:0;white-space:pre-wrap;line-height:1.65">{{ section.text }}</p>
+        </section>
+      }
+
+      @if (current.objectives?.length) {
+        <section class="section" style="margin-top:18px">
+          <h2 style="font-size:17px;margin:0 0 6px">🎯 Ao terminar, você consegue</h2>
+          <ul class="small" style="margin:0;padding-left:20px;line-height:1.6">
+            @for (objective of current.objectives; track objective) {
+              <li style="margin-bottom:4px">{{ objective }}</li>
+            }
+          </ul>
         </section>
       }
 
@@ -236,10 +328,25 @@ interface LessonContent {
 
       <section class="section" style="display:flex;gap:8px;flex-wrap:wrap">
         <p-button label="Concluir aula" (onClick)="complete()" [loading]="completing()" />
-        @if (nextLessonId()) {
+        @if (current.prevLesson) {
+          <p-button label="← {{ current.prevLesson.title }}" severity="secondary" [outlined]="true" (onClick)="openLesson(current.prevLesson!.id)" />
+        }
+        @if (current.nextLesson) {
+          <p-button label="{{ current.nextLesson.title }} →" severity="secondary" [outlined]="true" (onClick)="openLesson(current.nextLesson!.id)" />
+        } @else if (nextLessonId()) {
           <p-button label="Próxima aula →" severity="secondary" [outlined]="true" (onClick)="openLesson(nextLessonId()!)" />
         }
       </section>
+
+      @if (current.takeaways?.length) {
+        <p-card header="📌 Leve daqui" styleClass="mt-card">
+          <ul style="margin:0;padding-left:20px;line-height:1.6">
+            @for (takeaway of current.takeaways; track takeaway) {
+              <li style="margin-bottom:4px">{{ takeaway }}</li>
+            }
+          </ul>
+        </p-card>
+      }
 
       <p class="muted small" style="margin-top:12px">
         Fontes: {{ current.sources.join(' · ') }}. Conteúdo educacional — não é recomendação de investimento.
@@ -254,6 +361,9 @@ export class TeachComponent {
     tracks: CurriculumTrack[];
     completed: number;
     total: number;
+    percent?: number;
+    minutesTotal?: number;
+    nextLesson?: { trackId: string; lessonId: string; title: string } | null;
   } | null>(null);
   readonly lesson = signal<LessonContent | null>(null);
   readonly checking = signal(false);

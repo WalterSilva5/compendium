@@ -120,8 +120,9 @@ interface StrategyResult {
       <div class="wi-form">
         <div class="wi-row">
           <div class="wi-field">
-            <label>Ativo</label>
+            <label for="wi-symbol">Ativo</label>
             <app-symbol-input
+              inputId="wi-symbol"
               [(value)]="symbol"
               [options]="symbolOptions()"
               placeholder="Ticker (ITUB4, IVVB11, BTC…)"
@@ -130,9 +131,15 @@ interface StrategyResult {
           </div>
           <div class="wi-field">
             <label>Janela</label>
-            <div class="chips">
+            <div class="chips" role="group" aria-label="Janela da simulação">
               @for (option of monthOptions; track option) {
-                <button class="chip" [class.active]="months === option" (click)="months = option">
+                <button
+                  type="button"
+                  class="chip"
+                  [class.active]="months === option"
+                  [attr.aria-pressed]="months === option"
+                  (click)="months = option"
+                >
                   {{ option === 12 ? '1 ano' : option === 60 ? '5 anos' : option / 12 + ' anos' }}
                 </button>
               }
@@ -142,29 +149,63 @@ interface StrategyResult {
 
         <div class="wi-row">
           <div class="wi-field">
-            <label>Valor inicial (R$)</label>
-            <input class="input" type="number" min="10" [(ngModel)]="amount" style="width:140px" />
-            <div class="chips" style="margin-left:6px">
-              @for (value of amountOptions; track value) {
-                <button class="chip" [class.active]="amount === value" (click)="amount = value">
-                  {{ value }}
-                </button>
-              }
+            <label for="wi-amount">Valor inicial (R$)</label>
+            <div class="wi-inline">
+              <input
+                id="wi-amount"
+                class="input wi-num"
+                type="number"
+                min="10"
+                inputmode="decimal"
+                aria-label="Valor inicial em reais"
+                [(ngModel)]="amount"
+              />
+              <div class="chips">
+                @for (value of amountOptions; track value) {
+                  <button
+                    type="button"
+                    class="chip"
+                    [class.active]="amount === value"
+                    [attr.aria-pressed]="amount === value"
+                    [title]="'Valor inicial R$ ' + value"
+                    (click)="amount = value"
+                  >
+                    {{ value }}
+                  </button>
+                }
+              </div>
             </div>
           </div>
           <div class="wi-field">
-            <label>Aporte mensal (opcional)</label>
-            <input class="input" type="number" min="0" [(ngModel)]="monthly" style="width:140px" />
-            <div class="chips" style="margin-left:6px">
-              @for (value of monthlyOptions; track value) {
-                <button class="chip" [class.active]="monthly === value" (click)="monthly = value">
-                  {{ value === 0 ? 'sem aporte' : value }}
-                </button>
-              }
+            <label for="wi-monthly">Aporte mensal (opcional)</label>
+            <div class="wi-inline">
+              <input
+                id="wi-monthly"
+                class="input wi-num"
+                type="number"
+                min="0"
+                inputmode="decimal"
+                aria-label="Aporte mensal em reais"
+                [(ngModel)]="monthly"
+              />
+              <div class="chips">
+                @for (value of monthlyOptions; track value) {
+                  <button
+                    type="button"
+                    class="chip"
+                    [class.active]="monthly === value"
+                    [attr.aria-pressed]="monthly === value"
+                    [title]="'Aporte mensal R$ ' + value"
+                    (click)="monthly = value"
+                  >
+                    {{ value === 0 ? 'sem aporte' : value }}
+                  </button>
+                }
+              </div>
             </div>
           </div>
           <div class="wi-field wi-go">
-            <label>&nbsp;</label>
+            <label aria-hidden="true">&nbsp;</label>
             <p-button label="Simular" [loading]="loading()" (onClick)="run()" />
           </div>
         </div>
@@ -431,14 +472,20 @@ interface StrategyResult {
   `,
   styles: [
     `
-      .wi-form { display: flex; flex-direction: column; gap: 12px; }
-      .wi-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
-      .wi-field { display: flex; flex-direction: column; gap: 6px; }
-      .wi-field label { font-size: 12px; color: var(--muted); font-weight: 600; }
-      .wi-field .chips { display: flex; gap: 4px; flex-wrap: wrap; }
+      .wi-form { display: flex; flex-direction: column; gap: 14px; }
+      .wi-row { display: flex; gap: 14px 22px; flex-wrap: wrap; align-items: flex-end; }
+      .wi-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+      .wi-field label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+      .wi-field .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+      .wi-inline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .wi-num { width: 150px; min-width: 150px; max-width: 100%; }
       .wi-go { justify-content: flex-end; }
       .wi-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: start; }
       @media (max-width: 1100px) { .wi-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 768px) {
+        .wi-field { width: 100%; }
+        .wi-go { width: 100%; }
+      }
       .wi-chat-body {
         max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
         padding: 4px 2px;
