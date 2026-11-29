@@ -45,7 +45,7 @@ home="$(curl -fsS "http://127.0.0.1:$PORT/")"
 spa="$(curl -fsS "http://127.0.0.1:$PORT/app/catalog")"
 
 case "$health" in *'"status":"ok"'*) ;; *) echo "health falhou: $health" >&2; exit 1;; esac
-case "$home" in *'<title>Compendium</title>'*) ;; *) echo "UI não servida em /" >&2; exit 1;; esac
-case "$spa" in *'<title>Compendium</title>'*) ;; *) echo "SPA fallback falhou em /app/catalog" >&2; exit 1;; esac
+case "$home" in *'<app-root>'*) ;; *) echo "UI não servida em /" >&2; exit 1;; esac
+case "$spa" in *'<app-root>'*) ;; *) echo "SPA fallback falhou em /app/catalog" >&2; exit 1;; esac
 
 echo "smoke ok: health + UI + SPA fallback (porta $PORT)"

@@ -38,6 +38,27 @@ de recursos e histórico: [23-migracao-nativa.md](23-migracao-nativa.md).
 cd desktop-tauri && npm run dev
 ```
 
+## Atalho no KDE
+
+```bash
+./scripts/install-kde-shortcut.sh
+```
+
+Instala:
+
+- entrada no menu: `~/.local/share/applications/compendium.desktop`
+- atalho na área de trabalho (`xdg-user-dir DESKTOP`, ex.: `~/Área de trabalho`)
+- ícones em `~/.local/share/icons/hicolor/*/apps/compendium.png`
+- comando `compendium` em `~/.local/bin` (se estiver no PATH)
+
+O `.desktop` aponta para `scripts/compendium-desktop.sh`, que resolve o binário
+release/debug do Tauri, valida `back/dist`, `front/dist` e `template.db`, e registra falhas em
+`~/.config/Compendium/launcher.log` (com notificação do desktop). Para testar sem clicar:
+
+```bash
+gtk-launch compendium
+```
+
 O primeiro `npm run dev` compila Rust/crates (alguns minutos). O shell sempre usa o sidecar
 (node do sistema, ou o binário apontado em `COMPENDIUM_NODE`).
 

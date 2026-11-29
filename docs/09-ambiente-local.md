@@ -91,7 +91,7 @@ AI_ENCRYPTION_KEY=
 ./scripts/backup.sh
 
 # restaurar
-./scripts/restore.sh backups/wsi_invest_YYYYmmdd_HHMMSS.db
+./scripts/restore.sh backups/compendium_YYYYmmdd_HHMMSS.db
 ```
 
 ## Solução de problemas

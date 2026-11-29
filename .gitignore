@@ -1,5 +1,7 @@
 node_modules/
 dist/
+dist-lite/
+back/dist-lite/
 .env
 .env.*
 !.env.example
