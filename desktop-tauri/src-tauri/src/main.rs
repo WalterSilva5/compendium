@@ -95,14 +95,18 @@ impl AppDirs {
                     .join("..")
             });
 
-        let content = pick(
-            resource.as_ref().map(|r| r.join("content")),
-            repo.join("content"),
-        );
-        let ui = pick(
-            resource.as_ref().map(|r| r.join("ui")),
-            repo.join("front/dist/front/browser"),
-        );
+        let repo_content = repo.join("content");
+        let content = if cfg!(debug_assertions) && repo_content.join("index.json").exists() {
+            repo_content
+        } else {
+            pick(resource.as_ref().map(|r| r.join("content")), repo_content)
+        };
+        let repo_ui = repo.join("front/dist/front/browser");
+        let ui = if cfg!(debug_assertions) && repo_ui.join("index.html").exists() {
+            repo_ui
+        } else {
+            pick(resource.as_ref().map(|r| r.join("ui")), repo_ui)
+        };
         let template = pick(
             resource.as_ref().map(|r| r.join("template.db")),
             repo.join("back/prisma/template.db"),
@@ -126,11 +130,23 @@ impl AppDirs {
         // Backend lite: entrada esperada é dist-lite/main-lite.js (saída do nest
         // para src/main-lite.ts), com tolerância a dist-lite/main.js — nunca o
         // backend completo em back/dist.
-        let sidecar_js = resource
-            .as_ref()
-            .map(|r| r.join("sidecar/back/dist-lite"))
-            .and_then(|dir| lite_entry(&dir))
-            .or_else(|| lite_entry(&repo.join("back/dist-lite")));
+        // Em debug preferimos o repo (build local) para o atalho não usar uma
+        // cópia stale de target/debug; no pacote, os resources mandam.
+        let repo_lite = repo.join("back/dist-lite");
+        let sidecar_js = if cfg!(debug_assertions) {
+            lite_entry(&repo_lite).or_else(|| {
+                resource
+                    .as_ref()
+                    .map(|r| r.join("sidecar/back/dist-lite"))
+                    .and_then(|dir| lite_entry(&dir))
+            })
+        } else {
+            resource
+                .as_ref()
+                .map(|r| r.join("sidecar/back/dist-lite"))
+                .and_then(|dir| lite_entry(&dir))
+                .or_else(|| lite_entry(&repo_lite))
+        };
         let sidecar_cwd = sidecar_js
             .as_ref()
             .and_then(|path| path.parent())

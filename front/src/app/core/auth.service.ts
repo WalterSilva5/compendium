@@ -33,6 +33,8 @@ export class AuthService {
    * sem cadastro/login — assume app rodando localmente.
    */
   readonly openMode = signal(false);
+  /** 'full' = app web completo; 'lite' = desktop de aprendizado. */
+  readonly mode = signal<'full' | 'lite'>('full');
   readonly isAuthenticated = computed(
     () => this.openMode() || Boolean(this.user() && this.tenantId()),
   );
@@ -53,8 +55,9 @@ export class AuthService {
 
   /** Consulta /health (público) para saber se o ambiente exige autenticação. */
   checkOpenMode() {
-    this.api.get<{ authEnabled?: boolean; localMode?: boolean }>('/health').subscribe({
+    this.api.get<{ authEnabled?: boolean; localMode?: boolean; mode?: string }>('/health').subscribe({
       next: (res) => {
+        this.mode.set(res?.mode === 'lite' ? 'lite' : 'full');
         const open = res?.authEnabled === false || (res?.authEnabled === undefined && res?.localMode === true);
         if (open) {
           this.openMode.set(true);
@@ -62,7 +65,7 @@ export class AuthService {
             const localUser: AuthUser = { id: 'local', email: 'local@compendium.local', name: 'Local' };
             this.user.set(localUser);
           }
-          this.refreshMemberships();
+          if (this.mode() === 'full') this.refreshMemberships();
         }
         this.resolveReady();
       },

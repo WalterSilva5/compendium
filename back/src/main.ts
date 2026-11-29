@@ -5,7 +5,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { json, urlencoded } from 'express';
 import helmet from 'helmet';
 import { existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
@@ -54,8 +54,9 @@ async function bootstrap() {
   // Em produção/Electron o próprio NestJS serve o build do Angular na mesma
   // origem (API + UI na mesma porta), como o FastAPI do Relay. Em dev o
   // `ng serve` usa proxy para /api; se o build não existir, o site segue só API.
-  const uiDir =
-    process.env.UI_DIR || join(__dirname, '..', '..', 'front', 'dist', 'front', 'browser');
+  const uiDir = process.env.UI_DIR
+    ? resolve(process.env.UI_DIR)
+    : join(__dirname, '..', '..', 'front', 'dist', 'front', 'browser');
   if (existsSync(join(uiDir, 'index.html'))) {
     app.useStaticAssets(uiDir, { index: 'index.html' });
     app.use((req, res, next) => {

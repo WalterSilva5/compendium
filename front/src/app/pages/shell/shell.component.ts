@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -48,8 +48,10 @@ interface NavGroup {
       <p-button icon="pi pi-bars" [text]="true" (onClick)="drawer.set(true)" ariaLabel="Abrir menu" />
       <div class="logo">Compendium</div>
       <div class="grow"></div>
-      @defer (on idle) {
-        <app-notifications-bell />
+      @if (!lite()) {
+        @defer (on idle) {
+          <app-notifications-bell />
+        }
       }
       <p-button
         [icon]="dark() ? 'pi pi-sun' : 'pi pi-moon'"
@@ -63,14 +65,20 @@ interface NavGroup {
       <aside class="sidebar desktop">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
           <div class="logo">Compendium</div>
-          @defer (on idle) {
-        <app-notifications-bell />
-      }
+          @if (!lite()) {
+            @defer (on idle) {
+              <app-notifications-bell />
+            }
+          }
         </div>
-        <ng-container *ngTemplateOutlet="workspaceBlock" />
+        @if (!lite()) {
+          <ng-container *ngTemplateOutlet="workspaceBlock" />
+        }
         <ng-container *ngTemplateOutlet="navBlock" />
         <div class="spacer"></div>
-        <ng-container *ngTemplateOutlet="userBlock" />
+        @if (!lite()) {
+          <ng-container *ngTemplateOutlet="userBlock" />
+        }
       </aside>
 
       <main class="content">
@@ -87,14 +95,20 @@ interface NavGroup {
       <aside class="sidebar" style="height:100%">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
           <div class="logo">Compendium</div>
-          @defer (on idle) {
-        <app-notifications-bell />
-      }
+          @if (!lite()) {
+            @defer (on idle) {
+              <app-notifications-bell />
+            }
+          }
         </div>
-        <ng-container *ngTemplateOutlet="workspaceBlock" />
+        @if (!lite()) {
+          <ng-container *ngTemplateOutlet="workspaceBlock" />
+        }
         <ng-container *ngTemplateOutlet="navBlock" />
         <div class="spacer"></div>
-        <ng-container *ngTemplateOutlet="userBlock" />
+        @if (!lite()) {
+          <ng-container *ngTemplateOutlet="userBlock" />
+        }
       </aside>
     </p-drawer>
 
@@ -213,7 +227,7 @@ export class ShellComponent {
   selectedWorkspace = '';
 
   /** Topo: as seis telas do dia a dia. Demais telas agrupadas por tema. */
-  readonly navGroups = signal<NavGroup[]>([
+  private readonly fullNavGroups: NavGroup[] = [
     {
       items: [
         { path: '/app/chat', label: 'Chat / análise', icon: 'pi-comments' },
@@ -272,11 +286,35 @@ export class ShellComponent {
         { path: '/app/admin', label: 'Admin', icon: 'pi-cog' },
       ],
     },
-  ]);
+  ];
+
+  /** No desktop/lite o produto é só o acervo de estudo + backup. */
+  private readonly liteNavGroups: NavGroup[] = [
+    {
+      title: 'Aprendizado',
+      items: [
+        { path: '/app/catalog', label: 'Aprender', icon: 'pi-book' },
+        { path: '/app/tree', label: 'Árvore de conteúdos', icon: 'pi-sitemap' },
+        { path: '/app/progress', label: 'Progresso', icon: 'pi-chart-line' },
+        { path: '/app/goals', label: 'Objetivos', icon: 'pi-flag' },
+      ],
+    },
+    {
+      title: 'Sistema',
+      items: [{ path: '/app/backup', label: 'Backup', icon: 'pi-database' }],
+    },
+  ];
+
+  readonly lite = computed(() => this.auth.mode() === 'lite');
+  readonly navGroups = computed<NavGroup[]>(() =>
+    this.lite() ? this.liteNavGroups : this.fullNavGroups,
+  );
 
   constructor() {
     this.applyTheme();
-    this.insights.refreshUnread();
+    this.auth.ready.then(() => {
+      if (!this.lite()) this.insights.refreshUnread();
+    });
     const current = this.auth.tenantId();
     if (current) this.selectedWorkspace = current;
     effect(() => {

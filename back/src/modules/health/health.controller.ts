@@ -16,6 +16,7 @@ export class HealthController {
       timestamp: new Date().toISOString(),
       authEnabled: !open,
       localMode: open,
+      mode: process.env.COMPENDIUM_MODE === 'lite' ? 'lite' : 'full',
     };
   }
 }
