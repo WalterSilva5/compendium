@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T18:41:43.765Z",
+  "generatedAt": "2026-11-30T18:44:45.684Z",
   "totals": {
     "categories": 23,
-    "courses": 63,
-    "lessons": 199,
-    "minutes": 2107
+    "courses": 66,
+    "lessons": 209,
+    "minutes": 2225
   },
   "categories": [
     {
@@ -364,8 +364,8 @@
       "emoji": "🌐",
       "description": "A base da web: estrutura, estilo e comportamento no navegador.",
       "order": 3,
-      "total": 18,
-      "minutesTotal": 200,
+      "total": 22,
+      "minutesTotal": 248,
       "courses": [
         {
           "id": "html",
@@ -486,6 +486,27 @@
             "node-api",
             "node-async"
           ]
+        },
+        {
+          "id": "angular",
+          "label": "Angular",
+          "emoji": "🅰️",
+          "tagline": "Framework completo",
+          "description": "Componentes, templates, serviços e rotas: aplicações com TypeScript.",
+          "goals": [
+            "Criar componentes e templates",
+            "Compartilhar dados com serviços",
+            "Navegar com o roteador"
+          ],
+          "order": 7,
+          "total": 4,
+          "minutesTotal": 48,
+          "lessonIds": [
+            "angular-intro",
+            "angular-templates",
+            "angular-servicos",
+            "angular-rotas"
+          ]
         }
       ]
     },
@@ -495,8 +516,8 @@
       "emoji": "🗄️",
       "description": "Consultar e combinar dados com SQL, a linguagem universal dos bancos relacionais.",
       "order": 4,
-      "total": 16,
-      "minutesTotal": 183,
+      "total": 19,
+      "minutesTotal": 217,
       "courses": [
         {
           "id": "sql",
@@ -597,6 +618,26 @@
             "mongo-crud",
             "mongo-modelagem",
             "mongo-agregacao"
+          ]
+        },
+        {
+          "id": "redis",
+          "label": "Redis",
+          "emoji": "⚡",
+          "tagline": "Velocidade em memória",
+          "description": "Strings, hashes, listas e expiração: cache e estruturas rápidas.",
+          "goals": [
+            "Operar strings, hashes e listas",
+            "Usar expiração para cache com TTL",
+            "Evitar os erros que derrubam o Redis"
+          ],
+          "order": 6,
+          "total": 3,
+          "minutesTotal": 34,
+          "lessonIds": [
+            "redis-intro",
+            "redis-estruturas",
+            "redis-cache"
           ]
         }
       ]
@@ -710,8 +751,8 @@
       "emoji": "🛠️",
       "description": "Versionamento, containers e operação.",
       "order": 7,
-      "total": 18,
-      "minutesTotal": 194,
+      "total": 21,
+      "minutesTotal": 230,
       "courses": [
         {
           "id": "git",
@@ -814,6 +855,26 @@
             "linux-permissoes",
             "linux-processos",
             "linux-rede"
+          ]
+        },
+        {
+          "id": "ansible",
+          "label": "Ansible",
+          "emoji": "🔧",
+          "tagline": "Automação sem agente",
+          "description": "Inventário, playbooks, módulos e idempotência: servidores configurados por código.",
+          "goals": [
+            "Escrever playbooks idempotentes",
+            "Organizar inventário e variáveis",
+            "Automatizar configuração com segurança"
+          ],
+          "order": 6,
+          "total": 3,
+          "minutesTotal": 36,
+          "lessonIds": [
+            "ansible-intro",
+            "ansible-modulos",
+            "ansible-vars"
           ]
         }
       ]
@@ -2060,6 +2121,286 @@
       "body": "## A linguagem das expressões\n\nA álgebra começa quando deixamos de escrever apenas números e passamos a usar letras para representar valores desconhecidos ou variáveis. Em `3x + 5`, a letra x é a variável, 3 é o coeficiente e 5 é o termo constante. A expressão não afirma nada sobre o mundo: ela apenas descreve uma operação que pode ser calculada para diferentes valores de x.\n\nEssa generalidade é o que torna a álgebra útil. Em vez de calcular o custo de uma corrida para um trajeto específico, escrevemos `C(x) = 5 + 2x`, em que 5 é a bandeirada e 2 é o preço por quilômetro. A mesma expressão responde a qualquer distância, e a estrutura fica visível: o custo cresce 2 reais por quilômetro, independentemente do ponto de partida.\n\nSimplificar uma expressão é reduzir termos semelhantes e aplicar a propriedade distributiva. `2(x + 3) + 4x` vira `2x + 6 + 4x`, que vira `6x + 6`. Não há mágica: apenas reorganizamos parcelas e fatores preservando o valor.\n\n## Equações de primeiro grau\n\nUma equação é uma igualdade entre duas expressões, e resolvê-la significa encontrar os valores da incógnita que tornam a igualdade verdadeira. A regra de ouro é simples: toda operação aplicada a um lado precisa ser aplicada ao outro, porque a balança deve continuar equilibrada.\n\nPara resolver `4x - 7 = 21`, somamos 7 nos dois lados, obtendo `4x = 28`, e dividimos por 4, chegando a `x = 7`. A verificação é obrigatória na prática: substituir o valor encontrado e conferir se os dois lados batem. Equações de primeiro grau têm exatamente uma solução quando o coeficiente da incógnita é diferente de zero.\n\nAlguns casos exigem cuidado. Se a incógnita aparece nos dois lados, como em `3x + 2 = x + 10`, subtraímos `x` dos dois lados e depois isolamos o resto. Se a equação se reduz a algo como `0 = 5`, não há solução; se se reduz a `0 = 0`, qualquer valor serve, e a equação é uma identidade.\n\n## Funções\n\nUma função é uma regra que associa cada entrada a exatamente uma saída. Escrevemos `f(x) = 2x + 3`: para x = 1, a saída é 5; para x = 4, é 11. O conjunto de entradas permitidas é o domínio, e o conjunto de saídas possíveis é a imagem. Dizer \"exatamente uma saída\" é o que diferencia uma função de uma relação qualquer.\n\nO gráfico de uma função é o conjunto de pares (x, f(x)) no plano cartesiano. Na função afim `f(x) = ax + b`, o gráfico é uma reta: `a` é a inclinação, que indica quanto a saída muda por unidade de entrada, e `b` é o ponto em que a reta cruza o eixo vertical. Uma inclinação positiva indica crescimento; negativa, decrescimento.\n\nFunções aparecem o tempo todo disfarçadas. A temperatura em função da hora, a distância em função do tempo, o imposto em função da renda. Reconhecer o padrão permite prever valores que não foram medidos e comparar comportamentos.\n\n## Do enunciado ao modelo\n\nO passo mais difícil costuma ser a tradução. \"Um estacionamento cobra 8 reais pela primeira hora e 3 reais por hora adicional\" vira uma função definida por partes, porque a regra muda depois da primeira hora. Já \"o dobro de um número mais cinco é igual a dezessete\" vira `2x + 5 = 17`, cuja solução é 6.\n\nVale sempre nomear as grandezas antes de escrever a equação: o que é x, em que unidade, o que a expressão representa. Erros de álgebra são raros quando o modelo está claro; erros de modelo são frequentes quando a pressa toma o lugar da leitura. A álgebra não substitui a interpretação, ela organiza a interpretação.",
       "text": "Álgebra: a linguagem das equações Como usar letras para representar números, resolver equações de primeiro grau e enxergar funções. A linguagem das expressões A álgebra começa quando deixamos de escrever apenas números e passamos a usar letras para representar valores desconhecidos ou variáveis. Em 3x + 5, a letra x é a variável, 3 é o coeficiente e 5 é o termo constante. A expressão não afirma nada sobre o mundo: ela apenas descreve uma operação que pode ser calculada para diferentes valores de x. Essa generalidade é o que torna a álgebra útil. Em vez de calcular o custo de uma corrida para um trajeto específico, escrevemos C(x) = 5 + 2x, em que 5 é a bandeirada e 2 é o preço por quilômetro. A mesma expressão responde a qualquer distância, e a estrutura fica visível: o custo cresce 2 reais por quilômetro, independentemente do ponto de partida. Simplificar uma expressão é reduzir termos semelhantes e aplicar a propriedade distributiva. 2(x + 3) + 4x vira 2x + 6 + 4x, que vira 6x + 6. Não há mágica: apenas reorganizamos parcelas e fatores preservando o valor. Equações de primeiro grau Uma equação é uma igualdade entre duas expressões, e resolvê-la significa encontrar os valores da incógnita que tornam a igualdade verdadeira. A regra de ouro é simples: toda operação aplicada a um lado precisa ser aplicada ao outro, porque a balança deve continuar equilibrada. Para resolver 4x - 7 = 21, somamos 7 nos dois lados, obtendo 4x = 28, e dividimos por 4, chegando a x = 7. A verificação é obrigatória na prática: substituir o valor encontrado e conferir se os dois lados batem. Equações de primeiro grau têm exatamente uma solução quando o coeficiente da incógnita é diferente de zero. Alguns casos exigem cuidado. Se a incógnita aparece nos dois lados, como em 3x + 2 = x + 10, subtraímos x dos dois lados e depois isolamos o resto. Se a equação se reduz a algo como 0 = 5, não há solução; se se reduz a 0 = 0, qualquer valor serve, e a equação é uma identidade. Funções Uma função é uma regra que associa cada entrada a exatamente uma saída. Escrevemos f(x) = 2x + 3: para x = 1, a saída é 5; para x = 4, é 11. O conjunto de entradas permitidas é o domínio, e o conjunto de saídas possíveis é a imagem. Dizer \"exatamente uma saída\" é o que diferencia uma função de uma relação qualquer. O gráfico de uma função é o conjunto de pares (x, f(x)) no plano cartesiano. Na função afim f(x) = ax + b, o gráfico é uma reta: a é a inclinação, que indica quanto a saída muda por unidade de entrada, e b é o ponto em que a reta cruza o eixo vertical. Uma inclinação positiva indica crescimento; negativa, decrescimento. Funções aparecem o tempo todo disfarçadas. A temperatura em função da hora, a distância em função do tempo, o imposto em função da renda. Reconhecer o padrão permite prever valores que não foram medidos e comparar comportamentos. Do enunciado ao modelo O passo mais difícil costuma ser a tradução. \"Um estacionamento cobra 8 reais pela primeira hora e 3 reais por hora adicional\" vira uma função definida por partes, porque a regra muda depois da primeira hora. Já \"o dobro de um número mais cinco é igual a dezessete\" vira 2x + 5 = 17, cuja solução é 6. Vale sempre nomear as grandezas antes de escrever a equação: o que é x, em que unidade, o que a expressão representa. Erros de álgebra são raros quando o modelo está claro; erros de modelo são frequentes quando a pressa toma o lugar da leitura. A álgebra não substitui a interpretação, ela organiza a interpretação.",
       "file": "content/matematica/algebra/algebra-intro.md"
+    },
+    "angular-intro": {
+      "id": "angular-intro",
+      "category": "web",
+      "course": "angular",
+      "emoji": "🅰️",
+      "title": "Angular: aplicação com opinião",
+      "summary": "O que o framework entrega pronto, a anatomia de um componente e o primeiro app rodando.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 1,
+      "symbol": "",
+      "objectives": [
+        "Explicar o que o Angular decide por você",
+        "Gerar e servir um app com a CLI",
+        "Ler a anatomia de um componente standalone"
+      ],
+      "takeaways": [
+        "Framework = decisões prontas; biblioteca = peças avulsas",
+        "CLI gera, serve e compila; component = TS + template + estilo",
+        "Standalone dispensa NgModule para começar"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Qual a diferença prática entre framework e biblioteca?",
+        "hint": "Quem chama quem?",
+        "choices": [
+          "São sinônimos",
+          "No framework, ele chama seu código dentro da estrutura dele; na biblioteca, você chama as funções",
+          "Framework é sempre mais lento"
+        ],
+        "answer": "No framework, ele chama seu código dentro da estrutura dele; na biblioteca, você chama as funções",
+        "explanation": "É a inversão de controle: o Angular define o ciclo de vida e chama seus componentes, serviços e rotas; com uma biblioteca, seu código mantém o comando e só usa as funções dela."
+      },
+      "body": "## Opinião como recurso\n\nReact entrega peças; Angular entrega a **fábrica**: CLI, roteador, formulários, cliente HTTP e injeção de dependência no mesmo pacote, com convenções para cada um. O preço é curva de aprendizado maior; o ganho é time inteiro escrevendo do mesmo jeito, sem reinventar decisão básica.\n\n## Gerando o primeiro app\n\n```bash\nnpm install -g @angular/cli\nng new minha-app --standalone\ncd minha-app\nng serve\n```\n\nAbra `http://localhost:4200`: hot reload recarrega a cada save. A CLI também gera peças (`ng generate component cabecalho`) já no padrão do projeto.\n\n## Anatomia de um componente\n\n```ts\nimport { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-saudar',\n  standalone: true,\n  template: `<h1>Olá, {{ nome }}!</h1>`,\n})\nexport class SaudarComponent {\n  nome = 'Ana';\n}\n```\n\n- **`@Component`** — o decorador que marca a classe e carrega metadados.\n- **`selector`** — a tag que instancia o componente (`<app-saudar>`).\n- **`template`** — a marcação (pode ser arquivo separado via `templateUrl`).\n- **`{{ }}`** — interpolação: exibe valores da classe.\n\nNo modo **standalone** (padrão atual), o componente se declara sozinho e é listado nos `imports` de quem usa — sem módulo intermediário.\n\n> Próximo passo: templates reativos — binding, eventos e diretivas.",
+      "text": "Angular: aplicação com opinião O que o framework entrega pronto, a anatomia de um componente e o primeiro app rodando. Opinião como recurso React entrega peças; Angular entrega a fábrica : CLI, roteador, formulários, cliente HTTP e injeção de dependência no mesmo pacote, com convenções para cada um. O preço é curva de aprendizado maior; o ganho é time inteiro escrevendo do mesmo jeito, sem reinventar decisão básica. Gerando o primeiro app Abra http://localhost:4200: hot reload recarrega a cada save. A CLI também gera peças (ng generate component cabecalho) já no padrão do projeto. Anatomia de um componente - @Component — o decorador que marca a classe e carrega metadados. - selector — a tag que instancia o componente (<app-saudar ). - template — a marcação (pode ser arquivo separado via templateUrl). - {{ }} — interpolação: exibe valores da classe. No modo standalone (padrão atual), o componente se declara sozinho e é listado nos imports de quem usa — sem módulo intermediário. Próximo passo: templates reativos — binding, eventos e diretivas.",
+      "file": "content/web/angular/angular-intro.md"
+    },
+    "angular-rotas": {
+      "id": "angular-rotas",
+      "category": "web",
+      "course": "angular",
+      "emoji": "🧭",
+      "title": "Rotas: navegar sem recarregar",
+      "summary": "Mapear URLs a componentes, navegar com routerLink e ler parâmetros de rota.",
+      "level": "intermediário",
+      "minutes": 12,
+      "order": 4,
+      "symbol": "",
+      "objectives": [
+        "Declarar rotas com componentes e redirect",
+        "Navegar pelo template e pelo código",
+        "Ler parâmetros e proteger rotas com guard"
+      ],
+      "takeaways": [
+        "Routes = mapa URL → componente; router-outlet = palco",
+        "routerLink navega; navigate() decide em código",
+        "Guard barra acesso antes de renderizar"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O que o router-outlet faz?",
+        "hint": "É o palco onde algo aparece.",
+        "choices": [
+          "Lista todas as rotas",
+          "Marca onde o componente da rota ativa é renderizado",
+          "Redireciona para login sempre"
+        ],
+        "answer": "Marca onde o componente da rota ativa é renderizado",
+        "explanation": "O router-outlet é o placeholder: ao navegar, o roteador instancia o componente da rota e o exibe ali, sem recarregar a página."
+      },
+      "body": "## O mapa da aplicação\n\n```ts\nimport { Routes } from '@angular/router';\nimport { CatalogComponent } from './catalog/catalog.component';\nimport { LessonComponent } from './lesson/lesson.component';\n\nexport const routes: Routes = [\n  { path: '', pathMatch: 'full', redirectTo: 'catalog' },\n  { path: 'catalog', component: CatalogComponent },\n  { path: 'catalog/:id', component: LessonComponent },\n  { path: '**', redirectTo: 'catalog' },\n];\n```\n\n`pathMatch: 'full'` no redirect da raiz evita matches parciais; `'**'` é o coringa 404. O `:id` marca parâmetro — `/catalog/py-intro` entrega `py-intro` ao componente.\n\n## Navegando\n\n```html\n<a routerLink=\"/catalog\" routerLinkActive=\"active\">Catálogo</a>\n<a [routerLink]=\"['/catalog', aula.id]\">{{ aula.titulo }}</a>\n```\n\n```ts\nconstructor(private router: Router) {}\nabrir(id: string) {\n  this.router.navigate(['/catalog', id]);\n}\n```\n\nNo template, `routerLink` (com `routerLinkActive` para destacar a rota atual); no código, `navigate()` quando a decisão é programática (após salvar, após login).\n\n## Lendo parâmetros e guardando rotas\n\n```ts\nimport { ActivatedRoute } from '@angular/router';\n\nexport class LessonComponent {\n  id = inject(ActivatedRoute).snapshot.paramMap.get('id');\n}\n```\n\nE para barrar acesso — rota de admin, por exemplo — um **guard** decide antes de renderizar:\n\n```ts\nexport const authGuard: CanActivateFn = () => {\n  return temSessao() ? true : router.createUrlTree(['/login']);\n};\n```\n\nGuardado na rota (`canActivate: [authGuard]`), ele redireciona em vez de exibir. É o mesmo padrão deste próprio Compendium.\n\n> Fim do curso. Com componentes, serviços e rotas, você monta SPAs completas — o próximo nível é estado global e testes.",
+      "text": "Rotas: navegar sem recarregar Mapear URLs a componentes, navegar com routerLink e ler parâmetros de rota. O mapa da aplicação pathMatch: 'full' no redirect da raiz evita matches parciais; ' ' é o coringa 404. O :id marca parâmetro — /catalog/py-intro entrega py-intro ao componente. Navegando No template, routerLink (com routerLinkActive para destacar a rota atual); no código, navigate() quando a decisão é programática (após salvar, após login). Lendo parâmetros e guardando rotas E para barrar acesso — rota de admin, por exemplo — um guard decide antes de renderizar: Guardado na rota (canActivate: [authGuard]), ele redireciona em vez de exibir. É o mesmo padrão deste próprio Compendium. Fim do curso. Com componentes, serviços e rotas, você monta SPAs completas — o próximo nível é estado global e testes.",
+      "file": "content/web/angular/angular-rotas.md"
+    },
+    "angular-servicos": {
+      "id": "angular-servicos",
+      "category": "web",
+      "course": "angular",
+      "emoji": "💉",
+      "title": "Serviços e injeção de dependência",
+      "summary": "Extrair lógica para serviços injetáveis e buscar dados com HttpClient.",
+      "level": "intermediário",
+      "minutes": 12,
+      "order": 3,
+      "symbol": "",
+      "objectives": [
+        "Criar um serviço com providedIn root",
+        "Injetar com inject() e usar no componente",
+        "Buscar dados com HttpClient e Observables"
+      ],
+      "takeaways": [
+        "Componente exibe; serviço executa lógica e dados",
+        "providedIn: 'root' = singleton preguiçoso",
+        "HttpClient devolve Observable; async pipe gerencia a inscrição"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Onde deve morar a chamada HTTP que busca usuários?",
+        "hint": "Componente magro, serviço gordo.",
+        "choices": [
+          "No template",
+          "Num serviço injetado no componente",
+          "Numa variável global"
+        ],
+        "answer": "Num serviço injetado no componente",
+        "explanation": "Serviços concentram acesso a dados e regras, testáveis isoladamente; o componente só exibe e delega. Lógica no template não é testável nem reutilizável."
+      },
+      "body": "## Magro na tela, gordo no serviço\n\nComponente com `fetch` espalhado é difícil de testar e reutilizar. O padrão Angular: **serviços** (`@Injectable`) fazem o trabalho, componentes exibem e o framework **injeta** as dependências.\n\n```ts\nimport { Injectable } from '@angular/core';\n\n@Injectable({ providedIn: 'root' })\nexport class SaudacaoService {\n  saudar(nome: string): string {\n    return `Olá, ${nome}!`;\n  }\n}\n```\n\n`providedIn: 'root'` registra um singleton criado sob demanda — sem configurar provedor em módulo.\n\n## Injetando e usando\n\n```ts\nimport { Component, inject } from '@angular/core';\n\n@Component({ selector: 'app-demo', standalone: true, template: `<p>{{ msg }}</p>` })\nexport class DemoComponent {\n  private saudacao = inject(SaudacaoService);\n  msg = this.saudacao.saudar('Ana');\n}\n```\n\n`inject()` pede a instância ao framework. Em testes, troca-se por um mock sem tocar no componente.\n\n## Buscando com HttpClient\n\n```ts\nimport { HttpClient } from '@angular/common/http';\n\n@Injectable({ providedIn: 'root' })\nexport class UsuariosService {\n  constructor(private http: HttpClient) {}\n\n  listar() {\n    return this.http.get<Usuario[]>('/api/usuarios');\n  }\n}\n```\n\n```html\n<ul>\n  @for (u of usuarios$ | async; track u.id) {\n    <li>{{ u.nome }}</li>\n  }\n</ul>\n```\n\nO retorno é um **Observable** (valor futuro com operadores). O pipe `async` no template inscreve, exibe quando chegar e **cancela sozinho** — sem vazamento de inscrição, o erro mais comum de quem subscreve manualmente e esquece o `unsubscribe`.\n\n> Próximo passo: rotas — navegar entre telas sem recarregar.",
+      "text": "Serviços e injeção de dependência Extrair lógica para serviços injetáveis e buscar dados com HttpClient. Magro na tela, gordo no serviço Componente com fetch espalhado é difícil de testar e reutilizar. O padrão Angular: serviços (@Injectable) fazem o trabalho, componentes exibem e o framework injeta as dependências. providedIn: 'root' registra um singleton criado sob demanda — sem configurar provedor em módulo. Injetando e usando inject() pede a instância ao framework. Em testes, troca-se por um mock sem tocar no componente. Buscando com HttpClient O retorno é um Observable (valor futuro com operadores). O pipe async no template inscreve, exibe quando chegar e cancela sozinho — sem vazamento de inscrição, o erro mais comum de quem subscreve manualmente e esquece o unsubscribe. Próximo passo: rotas — navegar entre telas sem recarregar.",
+      "file": "content/web/angular/angular-servicos.md"
+    },
+    "angular-templates": {
+      "id": "angular-templates",
+      "category": "web",
+      "course": "angular",
+      "emoji": "🖼️",
+      "title": "Templates: binding e diretivas",
+      "summary": "Exibir dados, reagir a eventos, repetir listas e condicionar blocos no template.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 2,
+      "symbol": "",
+      "objectives": [
+        "Usar interpolação, property e event binding",
+        "Repetir listas com @for e condicionar com @if",
+        "Aplicar two-way binding com ngModel"
+      ],
+      "takeaways": [
+        "{{ }} mostra; [prop] configura; (evento) reage",
+        "@for exige track; @if troca blocos inteiros",
+        "[(ngModel)] sincroniza input e variável nos dois sentidos"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O que `[(ngModel)]=\"nome\"` faz?",
+        "hint": "Caixa de banana: parêntese dentro de colchete.",
+        "choices": [
+          "Só exibe o valor",
+          "Sincroniza input e variável nos dois sentidos",
+          "Só valida o campo"
+        ],
+        "answer": "Sincroniza input e variável nos dois sentidos",
+        "explanation": "O two-way binding combina property binding (exibe) com event binding (atualiza): digitou, atualiza a variável; mudou a variável, atualiza o input."
+      },
+      "body": "## Três sintaxes, três direções\n\n```html\n<p>{{ titulo }}</p>                    <!-- classe → tela -->\n<img [src]=\"url\" />                    <!-- classe → atributo -->\n<button (click)=\"salvar()\">Salvar</button>  <!-- tela → classe -->\n```\n\n- **Interpolação** `{{ }}` exibe valores.\n- **Property binding** `[src]` configura atributos/propriedades a partir da classe.\n- **Event binding** `(click)` chama métodos em resposta ao usuário.\n\n## Repetindo e condicionando\n\n```html\n@if (carregando) {\n  <p>Carregando…</p>\n} @else {\n  <ul>\n    @for (u of usuarios; track u.id) {\n      <li>{{ u.nome }}</li>\n    }\n  </ul>\n}\n```\n\nA sintaxe de **blocos** (`@if`, `@for`, `@empty`) substitui as diretivas antigas com `*`. O `track u.id` diz ao Angular como identificar cada item — mesma função da `key` do React, sem ela a lista pode redesenhar errado.\n\n## Two-way binding\n\n```html\n<input [(ngModel)]=\"nome\" placeholder=\"Seu nome\" />\n<p>Olá, {{ nome }}!</p>\n```\n\nPrecisa importar `FormsModule` no componente. Para formulários simples é imbatível; para validações complexas, o próximo nível são os **Reactive Forms** (controles explícitos no TypeScript).\n\n> Próximo passo: serviços e injeção de dependência.",
+      "text": "Templates: binding e diretivas Exibir dados, reagir a eventos, repetir listas e condicionar blocos no template. Três sintaxes, três direções - Interpolação {{ }} exibe valores. - Property binding [src] configura atributos/propriedades a partir da classe. - Event binding (click) chama métodos em resposta ao usuário. Repetindo e condicionando A sintaxe de blocos (@if, @for, @empty) substitui as diretivas antigas com . O track u.id diz ao Angular como identificar cada item — mesma função da key do React, sem ela a lista pode redesenhar errado. Two-way binding Precisa importar FormsModule no componente. Para formulários simples é imbatível; para validações complexas, o próximo nível são os Reactive Forms (controles explícitos no TypeScript). Próximo passo: serviços e injeção de dependência.",
+      "file": "content/web/angular/angular-templates.md"
+    },
+    "ansible-intro": {
+      "id": "ansible-intro",
+      "category": "devops",
+      "course": "ansible",
+      "emoji": "🔧",
+      "title": "Ansible: SSH com propósito",
+      "summary": "Automação sem agente, inventário e o primeiro playbook idempotente.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 1,
+      "symbol": "",
+      "objectives": [
+        "Explicar a arquitetura sem agente do Ansible",
+        "Montar um inventário funcional",
+        "Executar comandos ad-hoc e o primeiro playbook"
+      ],
+      "takeaways": [
+        "Só SSH e Python no destino: nada para instalar e manter",
+        "Inventário lista quem; playbook diz o quê",
+        "Idempotência: rodar duas vezes dá no mesmo"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O que torna o Ansible diferente de Chef/Puppet nesse quesito?",
+        "hint": "Pense no que precisa existir no servidor gerenciado.",
+        "choices": [
+          "Usa YAML",
+          "Não precisa de agente instalado no destino",
+          "É mais rápido"
+        ],
+        "answer": "Não precisa de agente instalado no destino",
+        "explanation": "O Ansible opera por SSH com Python já presente nos servidores — sem agente para instalar, atualizar e monitorar. Menos peça móvel, menos superfície de falha."
+      },
+      "body": "## Automação sem agente\n\nA maioria das ferramentas de configuração exige um **agente** rodando em cada servidor — mais um software para instalar, atualizar e vigiar. O Ansible abriu mão disso: ele se conecta por **SSH**, executa tarefas com o Python do destino e vai embora. O custo é não ter estado contínuo; o ganho é simplicidade radical.\n\n## Inventário: quem entra no jogo\n\n```ini\n[web]\nweb1.exemplo.com\nweb2.exemplo.com\n\n[db]\ndb1.exemplo.com ansible_user=admin\n```\n\nO inventário agrupa hosts com nomes e variáveis. Teste a conectividade antes de tudo:\n\n```bash\nansible web -m ping\nansible web -a \"uptime\"\n```\n\nO `-m` escolhe o módulo; o `-a` passa argumentos. Comandos ad-hoc resolvem o \"preciso rodar isso em 20 máquinas, agora\".\n\n## Primeiro playbook\n\n```yaml\n- name: Garantir nginx instalado\n  hosts: web\n  become: true\n  tasks:\n    - name: Instalar nginx\n      apt:\n        name: nginx\n        state: present\n```\n\n`become: true` eleva para root. E o ponto central: rodar de novo **não duplica nada** — se o nginx já está instalado, o módulo `apt` reporta \"ok\" sem mudar nada. Essa **idempotência** é o que separa automação de script perigoso.\n\n> Próximo passo: módulos essenciais do dia a dia.",
+      "text": "Ansible: SSH com propósito Automação sem agente, inventário e o primeiro playbook idempotente. Automação sem agente A maioria das ferramentas de configuração exige um agente rodando em cada servidor — mais um software para instalar, atualizar e vigiar. O Ansible abriu mão disso: ele se conecta por SSH , executa tarefas com o Python do destino e vai embora. O custo é não ter estado contínuo; o ganho é simplicidade radical. Inventário: quem entra no jogo O inventário agrupa hosts com nomes e variáveis. Teste a conectividade antes de tudo: O -m escolhe o módulo; o -a passa argumentos. Comandos ad-hoc resolvem o \"preciso rodar isso em 20 máquinas, agora\". Primeiro playbook become: true eleva para root. E o ponto central: rodar de novo não duplica nada — se o nginx já está instalado, o módulo apt reporta \"ok\" sem mudar nada. Essa idempotência é o que separa automação de script perigoso. Próximo passo: módulos essenciais do dia a dia.",
+      "file": "content/devops/ansible/ansible-intro.md"
+    },
+    "ansible-modulos": {
+      "id": "ansible-modulos",
+      "category": "devops",
+      "course": "ansible",
+      "emoji": "🧰",
+      "title": "Módulos do dia a dia",
+      "summary": "Copiar arquivos com template, gerenciar pacotes e serviços sem reinventar a roda.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 2,
+      "symbol": "",
+      "objectives": [
+        "Usar apt, service, copy e template",
+        "Renderizar configuração com variáveis Jinja2",
+        "Reiniciar serviços só quando algo mudar (handlers)"
+      ],
+      "takeaways": [
+        "Módulo certo > shell genérico: idempotência de graça",
+        "template + variáveis = um playbook, N ambientes",
+        "notify + handlers evitam restarts desnecessários"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Por que preferir o módulo copy ao invés de um echo via shell?",
+        "hint": "Pense no que acontece na segunda execução.",
+        "choices": [
+          "É mais rápido",
+          "O módulo é idempotente; o echo reescreve e sempre marca mudança",
+          "O shell não funciona no Ansible"
+        ],
+        "answer": "O módulo é idempotente; o echo reescreve e sempre marca mudança",
+        "explanation": "Módulos verificam o estado antes de agir e reportam ok quando nada mudou; shell sempre executa — e um playbook que sempre 'muda' não é confiável para detectar deriva."
+      },
+      "body": "## Módulos em vez de shell\n\nCada módulo encapsula uma tarefa com verificação de estado. Os que cobrem 80% da operação:\n\n```yaml\n- name: Garantir nginx instalado e rodando\n  apt:\n    name: nginx\n    state: present\n    update_cache: true\n- name: Garantir serviço ativo no boot\n  service:\n    name: nginx\n    state: started\n    enabled: true\n```\n\nPrefira sempre o módulo específico ao `shell`/`command` genérico: só ele sabe dizer \"já está assim\" sem fingir mudança.\n\n## Templates com variáveis\n\nArquivos de configuração variam por ambiente (porta, domínio, senha). Em vez de um arquivo por ambiente, um **template** Jinja2:\n\n```jinja\nserver {\n    listen {{ http_port }};\n    server_name {{ dominio }};\n}\n```\n\n```yaml\n- name: Publicar configuração do site\n  template:\n    src: site.conf.j2\n    dest: /etc/nginx/sites-enabled/site.conf\n  notify: Recarregar nginx\n```\n\n## Handlers: restart só quando precisa\n\n```yaml\nhandlers:\n  - name: Recarregar nginx\n    service:\n      name: nginx\n      state: reloaded\n```\n\nO `notify` agenda o handler, que roda **uma vez no fim** — e só se algo realmente mudou. Configuração idêntica, zero restarts. É assim que deploys de config ficam seguros e silenciosos.\n\n> Próximo passo: variáveis, inventário organizado e segredos.",
+      "text": "Módulos do dia a dia Copiar arquivos com template, gerenciar pacotes e serviços sem reinventar a roda. Módulos em vez de shell Cada módulo encapsula uma tarefa com verificação de estado. Os que cobrem 80% da operação: Prefira sempre o módulo específico ao shell/command genérico: só ele sabe dizer \"já está assim\" sem fingir mudança. Templates com variáveis Arquivos de configuração variam por ambiente (porta, domínio, senha). Em vez de um arquivo por ambiente, um template Jinja2: Handlers: restart só quando precisa O notify agenda o handler, que roda uma vez no fim — e só se algo realmente mudou. Configuração idêntica, zero restarts. É assim que deploys de config ficam seguros e silenciosos. Próximo passo: variáveis, inventário organizado e segredos.",
+      "file": "content/devops/ansible/ansible-modulos.md"
+    },
+    "ansible-vars": {
+      "id": "ansible-vars",
+      "category": "devops",
+      "course": "ansible",
+      "emoji": "🗂️",
+      "title": "Variáveis, inventário e segredos",
+      "summary": "Precedência de variáveis, group_vars/host_vars e Vault para não commitar senha.",
+      "level": "intermediário",
+      "minutes": 12,
+      "order": 3,
+      "symbol": "",
+      "objectives": [
+        "Organizar variáveis por grupo e host",
+        "Entender a precedência (específico vence genérico)",
+        "Criptografar segredos com Ansible Vault"
+      ],
+      "takeaways": [
+        "group_vars/host_vars espelham o inventário em arquivos",
+        "Quanto mais específico, maior a precedência",
+        "Segredo em texto claro no repo é incidente"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Onde colocar a senha do banco de produção no Ansible?",
+        "hint": "Nem no playbook, nem em texto claro.",
+        "choices": [
+          "Direto no playbook",
+          "Em arquivo criptografado com Vault, referenciado por variável",
+          "No inventário em texto claro"
+        ],
+        "answer": "Em arquivo criptografado com Vault, referenciado por variável",
+        "explanation": "O Vault criptografa valores sensíveis; o playbook usa a variável normalmente e a senha só existe em claro na memória durante a execução."
+      },
+      "body": "## Um valor, muitos lugares\n\nPortas, domínios e versões mudam por ambiente. Espalhar no playbook vira caos; o Ansible organiza em camadas que espelham o inventário:\n\n```\ngroup_vars/\n  web.yml        # vale para o grupo [web]\n  db.yml         # vale para o grupo [db]\nhost_vars/\n  db1.yml        # só para o host db1\n```\n\nA regra de precedência: **o mais específico vence**. Padrão no role, sobrescrito por grupo, sobrescrito por host, sobrescrito por `-e` na linha de comando (o rei da precedência, ideal para testes pontuais).\n\n## Segredos com Vault\n\n```bash\nansible-vault create group_vars/db/vault.yml\nansible-vault edit group_vars/db/vault.yml\nansible-playbook -i inventario site.yml --ask-vault-pass\n```\n\nArquivos Vault ficam criptografados no repo — legíveis só com a senha. O playbook referencia `{{ db_senha }}` normalmente. Guarde a senha do Vault fora do repo (gerenciador de segredos, variável de ambiente em CI) e **nunca** commite arquivo `--ask-vault-pass` contornado com senha em texto.\n\n> Fim do curso. Para executar playbooks a cada commit, veja Jenkins; para o que roda dentro das máquinas, systemd e Docker.",
+      "text": "Variáveis, inventário e segredos Precedência de variáveis, group vars/host vars e Vault para não commitar senha. Um valor, muitos lugares Portas, domínios e versões mudam por ambiente. Espalhar no playbook vira caos; o Ansible organiza em camadas que espelham o inventário: A regra de precedência: o mais específico vence . Padrão no role, sobrescrito por grupo, sobrescrito por host, sobrescrito por -e na linha de comando (o rei da precedência, ideal para testes pontuais). Segredos com Vault Arquivos Vault ficam criptografados no repo — legíveis só com a senha. O playbook referencia {{ db senha }} normalmente. Guarde a senha do Vault fora do repo (gerenciador de segredos, variável de ambiente em CI) e nunca commite arquivo --ask-vault-pass contornado com senha em texto. Fim do curso. Para executar playbooks a cada commit, veja Jenkins; para o que roda dentro das máquinas, systemd e Docker.",
+      "file": "content/devops/ansible/ansible-vars.md"
     },
     "arvores-busca": {
       "id": "arvores-busca",
@@ -7993,6 +8334,126 @@
       "body": "## A página vira peças\n\nNuma página tradicional, o HTML é um documento gigante. No React, a tela é montada de **peças** chamadas componentes: o cabeçalho é um, o cartão de produto é outro, a lista é outro. Cada peça cuida da própria aparência e recebe o que precisa de fora.\n\n## O primeiro componente\n\n```jsx\nfunction Saudacao() {\n  return <h1>Olá, mundo!</h1>;\n}\n```\n\nUm componente é uma função cujo nome começa com maiúscula e que devolve marcação. O `Saudacao` acima renderiza um título. Para usá-lo dentro de outro, escreva como se fosse uma tag:\n\n```jsx\nfunction App() {\n  return (\n    <div>\n      <Saudacao />\n      <p>Bem-vindo ao curso.</p>\n    </div>\n  );\n}\n```\n\n## JSX: marcação com superpoderes\n\nO `<h1>` dentro do JavaScript se chama **JSX**. Parece HTML, mas permite expressões entre chaves:\n\n```jsx\nfunction Saudacao({ nome }) {\n  return <h1>Olá, {nome}!</h1>;\n}\n\n<Saudacao nome=\"Ana\" />\n```\n\nAs chaves executam JavaScript: `{nome}` mostra o valor recebido. E `nome=\"Ana\"` é uma **prop** — o jeito de o componente pai passar dados para o filho. Props só descem: filho não muda a prop que recebeu, apenas usa.\n\n## Regras rápidas do JSX\n\n- Um componente devolve **um** elemento raiz (agrupe com `<div>` ou fragmento `<>`).\n- Atributos usam camelCase: `className` em vez de `class`, `onClick` em vez de `onclick`.\n- Toda tag precisa fechar, inclusive as sem conteúdo: `<img />`, `<br />`.\n\n> Próximo passo: estado com `useState` — telas que reagem a cliques.",
       "text": "React: UI como componentes O que é um componente, como montar a primeira tela e como o JSX mistura marcação e código. A página vira peças Numa página tradicional, o HTML é um documento gigante. No React, a tela é montada de peças chamadas componentes: o cabeçalho é um, o cartão de produto é outro, a lista é outro. Cada peça cuida da própria aparência e recebe o que precisa de fora. O primeiro componente Um componente é uma função cujo nome começa com maiúscula e que devolve marcação. O Saudacao acima renderiza um título. Para usá-lo dentro de outro, escreva como se fosse uma tag: JSX: marcação com superpoderes O <h1 dentro do JavaScript se chama JSX . Parece HTML, mas permite expressões entre chaves: As chaves executam JavaScript: {nome} mostra o valor recebido. E nome=\"Ana\" é uma prop — o jeito de o componente pai passar dados para o filho. Props só descem: filho não muda a prop que recebeu, apenas usa. Regras rápidas do JSX - Um componente devolve um elemento raiz (agrupe com <div ou fragmento < ). - Atributos usam camelCase: className em vez de class, onClick em vez de onclick. - Toda tag precisa fechar, inclusive as sem conteúdo: <img / , <br / . Próximo passo: estado com useState — telas que reagem a cliques.",
       "file": "content/web/react/react-intro.md"
+    },
+    "redis-cache": {
+      "id": "redis-cache",
+      "category": "banco-de-dados",
+      "course": "redis",
+      "emoji": "💨",
+      "title": "Cache com TTL e armadilhas",
+      "summary": "Padrão cache-aside, invalidação, chaves que explodem e memória cheia.",
+      "level": "intermediário",
+      "minutes": 12,
+      "order": 3,
+      "symbol": "",
+      "objectives": [
+        "Aplicar o padrão cache-aside com TTL",
+        "Invalidar cache na escrita",
+        "Evitar chaves gigantes e expiração em massa"
+      ],
+      "takeaways": [
+        "Leia do cache; errou, busque na fonte e guarde com TTL",
+        "Toda escrita invalida o que ela torna obsoleto",
+        "TTL com jitter evita avalanche de expirações"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Milhares de chaves com o mesmo TTL expiram juntas e o banco afunda. Como evitar?",
+        "hint": "Espalhe os vencimentos.",
+        "choices": [
+          "Aumentar o TTL de todas",
+          "Adicionar jitter aleatório ao TTL",
+          "Desligar a expiração"
+        ],
+        "answer": "Adicionar jitter aleatório ao TTL",
+        "explanation": "Jitter espalha as expirações no tempo, diluindo a recomposição. Sem ele, tudo vence junto e o thundering herd derruba a fonte."
+      },
+      "body": "## O padrão cache-aside\n\n```python\ndef get_produto(pid):\n    dados = redis.get(f\"produto:{pid}\")\n    if dados:\n        return json.loads(dados)          # cache hit\n    dados = banco.buscar_produto(pid)     # miss: fonte da verdade\n    redis.set(f\"produto:{pid}\", json.dumps(dados), ex=300)\n    return dados\n```\n\nLeia do cache; errou, busque na fonte e **guarde com TTL** (aqui, 5 minutos). Dados levemente defasados em troca de velocidade — aceite só quando o negócio tolerar.\n\n## Invalidação: a parte difícil\n\nCache desatualizado mente. Regra: **toda escrita invalida o que ela torna obsoleto**:\n\n```python\ndef atualizar_preco(pid, novo):\n    banco.atualizar(pid, novo)\n    redis.delete(f\"produto:{pid}\")   # próxima leitura reconstrói\n```\n\nApagar (em vez de atualizar o cache) é mais seguro: a próxima leitura reconstrói a partir da fonte. Os dois erros clássicos são esquecer de invalidar e invalidar a chave errada.\n\n## Armadilhas operacionais\n\n- **Chave gigante** — valor de megabytes bloqueia o Redis single-thread ao serializar. Limite prático: centenas de KB por valor.\n- **Expiração em massa** — milhares de TTLs iguais vencem juntos e afundam a fonte. Some jitter: `ex=300 + random(0, 60)`.\n- **Memória cheia** — configure `maxmemory` + política (`allkeys-lru`): sem elas, o Redis pode parar de aceitar escritas ou ser morto pelo SO.\n\n> Fim do curso. Para filas pesadas e eventos, veja Kafka; para verdade durável, SQL e Postgres.",
+      "text": "Cache com TTL e armadilhas Padrão cache-aside, invalidação, chaves que explodem e memória cheia. O padrão cache-aside Leia do cache; errou, busque na fonte e guarde com TTL (aqui, 5 minutos). Dados levemente defasados em troca de velocidade — aceite só quando o negócio tolerar. Invalidação: a parte difícil Cache desatualizado mente. Regra: toda escrita invalida o que ela torna obsoleto : Apagar (em vez de atualizar o cache) é mais seguro: a próxima leitura reconstrói a partir da fonte. Os dois erros clássicos são esquecer de invalidar e invalidar a chave errada. Armadilhas operacionais - Chave gigante — valor de megabytes bloqueia o Redis single-thread ao serializar. Limite prático: centenas de KB por valor. - Expiração em massa — milhares de TTLs iguais vencem juntos e afundam a fonte. Some jitter: ex=300 + random(0, 60). - Memória cheia — configure maxmemory + política (allkeys-lru): sem elas, o Redis pode parar de aceitar escritas ou ser morto pelo SO. Fim do curso. Para filas pesadas e eventos, veja Kafka; para verdade durável, SQL e Postgres.",
+      "file": "content/banco-de-dados/redis/redis-cache.md"
+    },
+    "redis-estruturas": {
+      "id": "redis-estruturas",
+      "category": "banco-de-dados",
+      "course": "redis",
+      "emoji": "🧱",
+      "title": "Hashes, listas e sets",
+      "summary": "Guardar objetos em hashes, filas em listas e conjuntos únicos em sets.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 2,
+      "symbol": "",
+      "objectives": [
+        "Modelar objetos com hashes",
+        "Implementar filas com listas",
+        "Controlar unicidade com sets"
+      ],
+      "takeaways": [
+        "Hash = objeto com campos; HGETALL lê tudo de uma vez",
+        "LPUSH + BRPOP = fila com espera bloqueante",
+        "Set garante unicidade e responde interseções"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Como implementar uma fila de tarefas com Redis?",
+        "hint": "Um lado empilha, o outro espera e desempilha.",
+        "choices": [
+          "SET/GET na mesma chave",
+          "LPUSH para entrar e BRPOP para sair bloqueando",
+          "INCR em contador"
+        ],
+        "answer": "LPUSH para entrar e BRPOP para sair bloqueando",
+        "explanation": "LPUSH adiciona à esquerda e BRPOP retira da direita esperando se vazia — fila FIFO com espera eficiente, sem polling."
+      },
+      "body": "## Hashes: objetos com campos\n\nGuardar um usuário como string JSON funciona, mas impede ler um campo só. O **hash** resolve:\n\n```bash\nHSET usuario:7 nome \"Ana\" email \"ana@ex.com\" pontos 120\nHGET usuario:7 nome\nHGETALL usuario:7\nHINCRBY usuario:7 pontos 10\n```\n\nCada campo é independente: dá para ler e incrementar sem reescrever o objeto inteiro.\n\n## Listas: filas prontas\n\n```bash\nLPUSH tarefas \"enviar-email\"\nLPUSH tarefas \"gerar-pdf\"\nBRPOP tarefas 30\n```\n\n`BRPOP` com timeout **bloqueia** esperando item — o worker dorme sem gastar CPU e acorda quando há trabalho. É a base de filas simples sem sistema dedicado.\n\n## Sets: unicidade e conjuntos\n\n```bash\nSADD visitados:hoje \"ana\" \"beto\" \"ana\"\nSMEMBERS visitados:hoje\nSISMEMBER visitados:hoje \"ana\"\n```\n\nRepetido não entra: o set responde \"quantos únicos?\" (`SCARD`) e \"já viu?\" (`SISMEMBER`) em tempo constante. Com `SINTER` dá para cruzar conjuntos — quem visitou hoje **e** comprou, por exemplo.\n\n> Próximo passo: cache com TTL e os erros que derrubam o Redis.",
+      "text": "Hashes, listas e sets Guardar objetos em hashes, filas em listas e conjuntos únicos em sets. Hashes: objetos com campos Guardar um usuário como string JSON funciona, mas impede ler um campo só. O hash resolve: Cada campo é independente: dá para ler e incrementar sem reescrever o objeto inteiro. Listas: filas prontas BRPOP com timeout bloqueia esperando item — o worker dorme sem gastar CPU e acorda quando há trabalho. É a base de filas simples sem sistema dedicado. Sets: unicidade e conjuntos Repetido não entra: o set responde \"quantos únicos?\" (SCARD) e \"já viu?\" (SISMEMBER) em tempo constante. Com SINTER dá para cruzar conjuntos — quem visitou hoje e comprou, por exemplo. Próximo passo: cache com TTL e os erros que derrubam o Redis.",
+      "file": "content/banco-de-dados/redis/redis-estruturas.md"
+    },
+    "redis-intro": {
+      "id": "redis-intro",
+      "category": "banco-de-dados",
+      "course": "redis",
+      "emoji": "⚡",
+      "title": "Redis: o banco na memória",
+      "summary": "Por que tudo em RAM é rápido, tipos nativos e os comandos que resolvem 80% dos casos.",
+      "level": "iniciante",
+      "minutes": 10,
+      "order": 1,
+      "symbol": "",
+      "objectives": [
+        "Explicar o modelo chave-valor em memória",
+        "Operar strings, contadores e expiração",
+        "Decidir o que vai para o Redis e o que não vai"
+      ],
+      "takeaways": [
+        "RAM = microssegundos; disco = milissegundos",
+        "SET/GET/INCR/EXPIRE cobrem a maioria dos usos",
+        "Redis guarda estado quente e reconstruível, não fonte da verdade"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O que o comando SET sessao:42 \"dados\" EX 3600 faz?",
+        "hint": "EX define tempo de vida em segundos.",
+        "choices": [
+          "Guarda para sempre",
+          "Guarda por 1 hora e apaga sozinho",
+          "Guarda só se a chave não existir"
+        ],
+        "answer": "Guarda por 1 hora e apaga sozinho",
+        "explanation": "EX 3600 = expira em 3600 segundos (1h). Expiração automática é a base de sessões e caches com TTL."
+      },
+      "body": "## Velocidade tem endereço: a RAM\n\nBancos em disco respondem em milissegundos; o Redis, morando na RAM, responde em **microssegundos** — até mil vezes mais rápido. O preço: a memória é cara e volátil. Por isso o Redis guarda o **quente e reconstruível** (sessão, cache, placar) e o banco relacional guarda a **verdade durável** (pedidos, cadastros).\n\n## O básico que resolve quase tudo\n\n```bash\nSET sessao:42 \"dados-do-usuario\" EX 3600\nGET sessao:42\nINCR visitas:hoje\nTTL sessao:42\n```\n\n- `SET chave valor [EX segundos]` — guarda, opcionalmente com expiração.\n- `GET` — lê. Chave vencida ou inexistente devolve nulo.\n- `INCR` — incrementa inteiro atomicamente (contadores sem condição de corrida).\n- `TTL` — segundos restantes de vida (`-1` = sem expiração, `-2` = não existe).\n\nChaves com `:` criam \"namespaces\" (`sessao:42`, `carrinho:7`) — convenção, não hierarquia real.\n\n## Quando NÃO usar\n\nDados que não podem ser perdidos nem reconstruídos não moram só no Redis. Persistência em disco (RDB/AOF) reduz o risco, mas o desenho mental continua: Redis acelera, relacional assegura.\n\n> Próximo passo: hashes, listas e sets — estruturas além da string.",
+      "text": "Redis: o banco na memória Por que tudo em RAM é rápido, tipos nativos e os comandos que resolvem 80% dos casos. Velocidade tem endereço: a RAM Bancos em disco respondem em milissegundos; o Redis, morando na RAM, responde em microssegundos — até mil vezes mais rápido. O preço: a memória é cara e volátil. Por isso o Redis guarda o quente e reconstruível (sessão, cache, placar) e o banco relacional guarda a verdade durável (pedidos, cadastros). O básico que resolve quase tudo - SET chave valor [EX segundos] — guarda, opcionalmente com expiração. - GET — lê. Chave vencida ou inexistente devolve nulo. - INCR — incrementa inteiro atomicamente (contadores sem condição de corrida). - TTL — segundos restantes de vida (-1 = sem expiração, -2 = não existe). Chaves com : criam \"namespaces\" (sessao:42, carrinho:7) — convenção, não hierarquia real. Quando NÃO usar Dados que não podem ser perdidos nem reconstruídos não moram só no Redis. Persistência em disco (RDB/AOF) reduz o risco, mas o desenho mental continua: Redis acelera, relacional assegura. Próximo passo: hashes, listas e sets — estruturas além da string.",
+      "file": "content/banco-de-dados/redis/redis-intro.md"
     },
     "rf-cdb-lci": {
       "id": "rf-cdb-lci",

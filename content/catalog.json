@@ -300,6 +300,19 @@
             "Criar uma API HTTP simples"
           ],
           "order": 6
+        },
+        {
+          "id": "angular",
+          "label": "Angular",
+          "emoji": "🅰️",
+          "tagline": "Framework completo",
+          "description": "Componentes, templates, serviços e rotas: aplicações com TypeScript.",
+          "goals": [
+            "Criar componentes e templates",
+            "Compartilhar dados com serviços",
+            "Navegar com o roteador"
+          ],
+          "order": 7
         }
       ]
     },
@@ -374,6 +387,19 @@
             "Modelar por agregação e agregar dados"
           ],
           "order": 5
+        },
+        {
+          "id": "redis",
+          "label": "Redis",
+          "emoji": "⚡",
+          "tagline": "Velocidade em memória",
+          "description": "Strings, hashes, listas e expiração: cache e estruturas rápidas.",
+          "goals": [
+            "Operar strings, hashes e listas",
+            "Usar expiração para cache com TTL",
+            "Evitar os erros que derrubam o Redis"
+          ],
+          "order": 6
         }
       ]
     },
@@ -518,6 +544,19 @@
             "Diagnosticar com logs e rede"
           ],
           "order": 5
+        },
+        {
+          "id": "ansible",
+          "label": "Ansible",
+          "emoji": "🔧",
+          "tagline": "Automação sem agente",
+          "description": "Inventário, playbooks, módulos e idempotência: servidores configurados por código.",
+          "goals": [
+            "Escrever playbooks idempotentes",
+            "Organizar inventário e variáveis",
+            "Automatizar configuração com segurança"
+          ],
+          "order": 6
         }
       ]
     },
