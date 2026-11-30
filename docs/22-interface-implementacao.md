@@ -161,10 +161,12 @@ A navegação de aprendizado ficou assim:
 
 ### 5.4 Árvore — `/app/tree`
 
-- Hierarquia completa **categoria → curso → aula** em `<details>`.
-- Filtro por categoria/curso/aula.
-- Atalho direto para qualquer aula.
-- Cards de totais (categorias, cursos, aulas, tempo).
+- Navegação em **drill-down**: categoria → curso → aula, um nível de cada vez.
+- Cards de categoria/curso com descrição, progresso e atalho; breadcrumb e botão de voltar.
+- Busca global por categoria, curso ou aula, sem acento (ex.: `programacao` acha “Programação”),
+  com resultados em lista e tipo do item.
+- “Continuar estudando” retoma o curso com maior progresso que ainda tenha aula pendente.
+- Categorias e cursos com progresso aparecem primeiro; os intocados mantêm a ordem do acervo.
 - Também existe `content/TREE.md` gerado por `scripts/build-tree.mjs` para leitura no repo.
 
 ### 5.5 Progresso — `/app/progress`
@@ -354,6 +356,9 @@ node scripts/build-tree.mjs        # content/TREE.md
   (`/api/health` → `authEnabled:false`) e `/app/login` cai direto no catálogo.
 - **Tema desk:** dark e light verificados em Chrome headless; botão primário verde com texto
   `#04110a`, cards `#0e1622`, marcador de título verde e gráficos escuros.
+- **Árvore de conteúdos:** drill-down categoria → curso → aula, busca sem acento (`variaveis`,
+  `programacao`) e layout mobile em 390px sem overflow; “Continuar estudando” prioriza o curso
+  com progresso.
 - **Desktop:** `cargo check` + `tauri dev` (sidecar lite health 200, UI servida, 157 aulas).
 
 ## 14. Decisões e trade-offs
