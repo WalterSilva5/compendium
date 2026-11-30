@@ -322,6 +322,19 @@
             "Evitar armadilhas comuns"
           ],
           "order": 3
+        },
+        {
+          "id": "mysql",
+          "label": "MySQL",
+          "emoji": "🐬",
+          "tagline": "O banco open source da web",
+          "description": "Instalação, tabelas, escritas com cuidado e administração básica: usuários e backup.",
+          "goals": [
+            "Criar banco, tabelas e chaves",
+            "Inserir, atualizar e apagar com segurança",
+            "Gerenciar usuários e fazer backup"
+          ],
+          "order": 4
         }
       ]
     },
