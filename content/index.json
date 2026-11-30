@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T17:54:40.212Z",
+  "generatedAt": "2026-11-30T17:57:59.857Z",
   "totals": {
     "categories": 23,
-    "courses": 56,
-    "lessons": 168,
-    "minutes": 1747
+    "courses": 59,
+    "lessons": 183,
+    "minutes": 1923
   },
   "categories": [
     {
@@ -364,8 +364,8 @@
       "emoji": "🌐",
       "description": "A base da web: estrutura, estilo e comportamento no navegador.",
       "order": 3,
-      "total": 10,
-      "minutesTotal": 106,
+      "total": 14,
+      "minutesTotal": 154,
       "courses": [
         {
           "id": "html",
@@ -443,6 +443,27 @@
             "ts-intro",
             "ts-tipos",
             "ts-angular"
+          ]
+        },
+        {
+          "id": "react",
+          "label": "React",
+          "emoji": "⚛️",
+          "tagline": "Interfaces por componentes",
+          "description": "Componentes, props, estado com hooks e efeitos: o jeito React de construir UI.",
+          "goals": [
+            "Criar componentes e compor telas",
+            "Gerenciar estado com useState",
+            "Buscar dados com useEffect"
+          ],
+          "order": 5,
+          "total": 4,
+          "minutesTotal": 48,
+          "lessonIds": [
+            "react-intro",
+            "react-estado",
+            "react-efeitos",
+            "react-formularios"
           ]
         }
       ]
@@ -596,8 +617,8 @@
       "emoji": "☕",
       "description": "Java moderno e o ecossistema Spring para backend.",
       "order": 6,
-      "total": 6,
-      "minutesTotal": 66,
+      "total": 10,
+      "minutesTotal": 110,
       "courses": [
         {
           "id": "java-fundamentos",
@@ -638,6 +659,27 @@
             "spring-rest",
             "spring-jpa"
           ]
+        },
+        {
+          "id": "kotlin",
+          "label": "Kotlin",
+          "emoji": "🟣",
+          "tagline": "Moderna na JVM",
+          "description": "Null safety, data classes, coleções funcionais e interoperabilidade com Java.",
+          "goals": [
+            "Escrever Kotlin idiomático",
+            "Eliminar NullPointerException com o type system",
+            "Usar data classes e coleções"
+          ],
+          "order": 3,
+          "total": 4,
+          "minutesTotal": 44,
+          "lessonIds": [
+            "kotlin-intro",
+            "kotlin-null-safety",
+            "kotlin-data-classes",
+            "kotlin-colecoes"
+          ]
         }
       ]
     },
@@ -647,8 +689,8 @@
       "emoji": "🛠️",
       "description": "Versionamento, containers e operação.",
       "order": 7,
-      "total": 6,
-      "minutesTotal": 56,
+      "total": 10,
+      "minutesTotal": 104,
       "courses": [
         {
           "id": "git",
@@ -688,6 +730,27 @@
             "docker-intro",
             "docker-compose",
             "docker-boas-praticas"
+          ]
+        },
+        {
+          "id": "kubernetes",
+          "label": "Kubernetes",
+          "emoji": "☸️",
+          "tagline": "Orquestrar containers",
+          "description": "Pods, Deployments, Services e o ciclo declarar-aplicar-observar.",
+          "goals": [
+            "Entender a arquitetura do cluster",
+            "Publicar apps com Deployments e Services",
+            "Diagnosticar pods com kubectl"
+          ],
+          "order": 3,
+          "total": 4,
+          "minutesTotal": 48,
+          "lessonIds": [
+            "k8s-intro",
+            "k8s-pods",
+            "k8s-deploy",
+            "k8s-servicos"
           ]
         }
       ]
@@ -758,8 +821,8 @@
       "emoji": "🤖",
       "description": "Fundamentos de ML e o caminho com Python.",
       "order": 10,
-      "total": 6,
-      "minutesTotal": 65,
+      "total": 9,
+      "minutesTotal": 101,
       "courses": [
         {
           "id": "fundamentos",
@@ -793,12 +856,15 @@
             "Treinar um modelo"
           ],
           "order": 2,
-          "total": 3,
-          "minutesTotal": 34,
+          "total": 6,
+          "minutesTotal": 70,
           "lessonIds": [
             "pandas-intro",
             "pandas-limpeza",
-            "sklearn-intro"
+            "sklearn-intro",
+            "numpy-intro",
+            "numpy-operacoes",
+            "numpy-analise"
           ]
         }
       ]
@@ -5034,6 +5100,326 @@
       "text": "Introdução ao JavaScript Variáveis, tipos e funções — o comportamento que roda no navegador. Onde o JavaScript roda No navegador, o JavaScript roda ao lado do HTML e do CSS. Você pode incluí-lo numa tag <script ou num arquivo .js referenciado com <script src=\"app.js\" defer </script . O atributo defer espera o HTML ser lido antes de executar. Variáveis Use const por padrão e let só quando o valor precisar mudar. Evite var: ele tem regras de escopo mais confusas. Tipos O operador typeof revela o tipo: typeof \"olá\" devolve \"string\". Funções A função recebe parâmetros , executa um bloco e devolve um valor com return. Sem return, o resultado é undefined. A forma (a, b) = ... é a arrow function , comum em callbacks. Console console.log(valor) imprime no console do navegador (F12 → Console). É a ferramenta de depuração mais direta para começar.",
       "file": "content/web/javascript/js-intro.md"
     },
+    "k8s-deploy": {
+      "id": "k8s-deploy",
+      "category": "devops",
+      "course": "kubernetes",
+      "emoji": "🚀",
+      "title": "Deployments: réplicas e updates",
+      "summary": "Manter N cópias rodando, atualizar por rolling update e voltar atrás com rollback.",
+      "level": "intermediário",
+      "minutes": 12,
+      "order": 3,
+      "symbol": "",
+      "objectives": [
+        "Declarar réplicas com um Deployment",
+        "Atualizar a imagem com rolling update",
+        "Reverter uma versão com rollout undo"
+      ],
+      "takeaways": [
+        "Deployment garante N Pods iguais o tempo todo",
+        "Rolling update troca aos poucos, sem zerar o serviço",
+        "rollout history + undo é o plano B embutido"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Como voltar para a versão anterior de um Deployment problemático?",
+        "hint": "O comando começa com rollout.",
+        "choices": [
+          "kubectl delete deployment e recriar",
+          "kubectl rollout undo deployment/<nome>",
+          "kubectl scale --replicas=0"
+        ],
+        "answer": "kubectl rollout undo deployment/<nome>",
+        "explanation": "O Deployment guarda o histórico de revisões; rollout undo reverte para a anterior sem recriar nada na mão."
+      },
+      "body": "## Do Pod avulso ao gerenciado\n\nCriar Pods na mão funciona para teste, mas ninguém quer recriar na unha quando um morre ou quando precisa de cinco cópias. O **Deployment** é o gerente: você diz quantas réplicas quer, e ele mantém esse número — criando, matando e substituindo Pods conforme preciso.\n\n```yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: site\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: site\n  template:\n    metadata:\n      labels:\n        app: site\n    spec:\n      containers:\n        - name: web\n          image: nginx:1.27\n```\n\nO `template` é o \"molde\" do Pod; o `selector` diz quais Pods pertencem a este Deployment (os rótulos precisam bater). Mudou o molde? O Deployment providencia a troca.\n\n## Atualizando sem derrubar\n\nTrocar a imagem é uma linha:\n\n```bash\nkubectl set image deployment/site web=nginx:1.28\n```\n\nPor padrão rola um **rolling update**: sobe um Pod novo, espera ficar pronto, desliga um velho — e repete. O serviço nunca zera. Dá para acompanhar com `kubectl rollout status deployment/site` e pausar/cancelar se algo cheirar mal.\n\n## O plano B embutido\n\n```bash\nkubectl rollout history deployment/site\nkubectl rollout undo deployment/site\n```\n\nCada mudança gera uma revisão guardada. Se a versão nova quebrou em produção, `rollout undo` volta para a anterior em segundos — sem caçar YAML antigo. Por isso deployments versionados no Git + rollout formam uma dupla tão forte.\n\n> Próximo passo: Services — dar endereço estável para quem chama.",
+      "text": "Deployments: réplicas e updates Manter N cópias rodando, atualizar por rolling update e voltar atrás com rollback. Do Pod avulso ao gerenciado Criar Pods na mão funciona para teste, mas ninguém quer recriar na unha quando um morre ou quando precisa de cinco cópias. O Deployment é o gerente: você diz quantas réplicas quer, e ele mantém esse número — criando, matando e substituindo Pods conforme preciso. O template é o \"molde\" do Pod; o selector diz quais Pods pertencem a este Deployment (os rótulos precisam bater). Mudou o molde? O Deployment providencia a troca. Atualizando sem derrubar Trocar a imagem é uma linha: Por padrão rola um rolling update : sobe um Pod novo, espera ficar pronto, desliga um velho — e repete. O serviço nunca zera. Dá para acompanhar com kubectl rollout status deployment/site e pausar/cancelar se algo cheirar mal. O plano B embutido Cada mudança gera uma revisão guardada. Se a versão nova quebrou em produção, rollout undo volta para a anterior em segundos — sem caçar YAML antigo. Por isso deployments versionados no Git + rollout formam uma dupla tão forte. Próximo passo: Services — dar endereço estável para quem chama.",
+      "file": "content/devops/kubernetes/k8s-deploy.md"
+    },
+    "k8s-intro": {
+      "id": "k8s-intro",
+      "category": "devops",
+      "course": "kubernetes",
+      "emoji": "☸️",
+      "title": "Kubernetes: o maestro dos containers",
+      "summary": "Por que orquestrar, a arquitetura em cluster e o ciclo declarar-aplicar-observar.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 1,
+      "symbol": "",
+      "objectives": [
+        "Explicar o problema que o Kubernetes resolve",
+        "Identificar control plane, nodes e pods",
+        "Aplicar um manifesto com kubectl"
+      ],
+      "takeaways": [
+        "Docker roda containers; Kubernetes decide onde e quantos",
+        "Tudo é objeto declarado em YAML; o cluster persegue o estado desejado",
+        "kubectl é o controle remoto do cluster"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Qual a diferença de papel entre Docker e Kubernetes?",
+        "hint": "Um empacota, o outro distribui.",
+        "choices": [
+          "São concorrentes que fazem o mesmo",
+          "Docker empacota containers; Kubernetes orquestra onde rodam e em que quantidade",
+          "Kubernetes substitui a imagem Docker"
+        ],
+        "answer": "Docker empacota containers; Kubernetes orquestra onde rodam e em que quantidade",
+        "explanation": "O Docker cria e roda containers; o Kubernetes distribui esses containers pelos nodes, replica, substitui os que caem e expõe o serviço."
+      },
+      "body": "## O problema dos muitos containers\n\nUm container no Docker é ótimo. Cem containers espalhados em dez máquinas já é outra história: quem decide onde cada um roda? O que acontece quando uma máquina cai? Como atualizar sem derrubar o serviço? Fazer isso na mão não escala — e é aí que entra o **orquestrador**.\n\n## O cluster em poucas peças\n\n- **Control plane** — o \"cérebro\": guarda o estado desejado e toma decisões (agendar, replicar, substituir).\n- **Nodes** — as máquinas trabalhadoras onde os containers de fato rodam.\n- **Pod** — a menor unidade: um ou mais containers que nascem, vivem e morrem juntos, no mesmo node.\n\nVocê nunca manda \"rode isso na máquina 3\". Você **declara** \"quero 3 cópias deste app rodando\" e o cluster resolve o resto — inclusive repor cópias quando algo falha. Essa reconciliação contínua entre estado desejado e real é a ideia central.\n\n## Declarar, aplicar, observar\n\nTudo no Kubernetes é um objeto descrito em **YAML** (o manifesto) e operado pelo `kubectl`:\n\n```bash\nkubectl apply -f app.yaml   # declara: \"deixe assim\"\nkubectl get pods            # observa: \"como está?\"\n```\n\n`apply` é idempotente: aplicar o mesmo arquivo dez vezes dá no mesmo. Essa é a base do GitOps — o repositório vira a fonte da verdade da infraestrutura.\n\n> Próximo passo: Pods na prática — criar, inspecionar e diagnosticar.",
+      "text": "Kubernetes: o maestro dos containers Por que orquestrar, a arquitetura em cluster e o ciclo declarar-aplicar-observar. O problema dos muitos containers Um container no Docker é ótimo. Cem containers espalhados em dez máquinas já é outra história: quem decide onde cada um roda? O que acontece quando uma máquina cai? Como atualizar sem derrubar o serviço? Fazer isso na mão não escala — e é aí que entra o orquestrador . O cluster em poucas peças - Control plane — o \"cérebro\": guarda o estado desejado e toma decisões (agendar, replicar, substituir). - Nodes — as máquinas trabalhadoras onde os containers de fato rodam. - Pod — a menor unidade: um ou mais containers que nascem, vivem e morrem juntos, no mesmo node. Você nunca manda \"rode isso na máquina 3\". Você declara \"quero 3 cópias deste app rodando\" e o cluster resolve o resto — inclusive repor cópias quando algo falha. Essa reconciliação contínua entre estado desejado e real é a ideia central. Declarar, aplicar, observar Tudo no Kubernetes é um objeto descrito em YAML (o manifesto) e operado pelo kubectl: apply é idempotente: aplicar o mesmo arquivo dez vezes dá no mesmo. Essa é a base do GitOps — o repositório vira a fonte da verdade da infraestrutura. Próximo passo: Pods na prática — criar, inspecionar e diagnosticar.",
+      "file": "content/devops/kubernetes/k8s-intro.md"
+    },
+    "k8s-pods": {
+      "id": "k8s-pods",
+      "category": "devops",
+      "course": "kubernetes",
+      "emoji": "📦",
+      "title": "Pods: onde o app mora",
+      "summary": "Criar Pods, ler status e logs, e entender por que Pods são descartáveis.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 2,
+      "symbol": "",
+      "objectives": [
+        "Descrever um Pod em YAML",
+        "Inspecionar status, eventos e logs",
+        "Diagnosticar os erros mais comuns"
+      ],
+      "takeaways": [
+        "Pod é efêmero: nunca guarde estado só nele",
+        "describe mostra eventos; logs mostra a saída do app",
+        "ImagePullBackOff e CrashLoopBackOff têm causas típicas"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O Pod está em CrashLoopBackOff. O que isso indica?",
+        "hint": "O nome diz: caiu, tentou de novo, caiu de novo.",
+        "choices": [
+          "A imagem não foi encontrada",
+          "O container inicia e falha repetidamente",
+          "O node está sem disco"
+        ],
+        "answer": "O container inicia e falha repetidamente",
+        "explanation": "CrashLoopBackOff = o processo do container morre logo após iniciar, o Kubernetes tenta de novo com espera crescente. Causa típica: erro no próprio app ou comando de inicialização errado."
+      },
+      "body": "## O manifesto mínimo\n\n```yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: site\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27\n      ports:\n        - containerPort: 80\n```\n\nQuatro campos contam a história: `apiVersion` + `kind` dizem **o que** é o objeto; `metadata` o identifica; `spec` descreve o **desejado** — aqui, um container `web` com a imagem nginx expondo a porta 80.\n\n## Observando\n\n```bash\nkubectl get pods\nkubectl describe pod site\nkubectl logs site\nkubectl logs site --previous\n```\n\n- `get` — o retrato rápido: nome, pronto?, status, reinícios, idade.\n- `describe` — o prontuário: eventos ordenados contam o que o cluster tentou fazer.\n- `logs` — a saída do app (stdout/stderr). Com `--previous`, a do container anterior — ouro quando o atual já morreu.\n\n## Diagnosticando os clássicos\n\n- **ImagePullBackOff** — não baixou a imagem: nome/tag errados, repositório privado sem credencial ou sem rede.\n- **CrashLoopBackOff** — baixou, iniciou, morreu, repetiu: bug no app, porta errada, variável de ambiente faltando.\n- **Pending** — nem saiu do lugar: sem recurso no node ou volume não montado.\n- **Evicted** — o node expulsou por falta de memória/disco: app estourando limite.\n\n## Pods são gado, não pets\n\nPods nascem com IP próprio, morrem e são substituídos com outro IP. Nunca aponte nada fixo para um Pod nem guarde dados só no disco dele — para identidade estável e armazenamento, existem Services, StatefulSets e Volumes, temas das próximas aulas e cursos.\n\n> Próximo passo: Deployments — réplicas, updates sem downtime e rollback.",
+      "text": "Pods: onde o app mora Criar Pods, ler status e logs, e entender por que Pods são descartáveis. O manifesto mínimo Quatro campos contam a história: apiVersion + kind dizem o que é o objeto; metadata o identifica; spec descreve o desejado — aqui, um container web com a imagem nginx expondo a porta 80. Observando - get — o retrato rápido: nome, pronto?, status, reinícios, idade. - describe — o prontuário: eventos ordenados contam o que o cluster tentou fazer. - logs — a saída do app (stdout/stderr). Com --previous, a do container anterior — ouro quando o atual já morreu. Diagnosticando os clássicos - ImagePullBackOff — não baixou a imagem: nome/tag errados, repositório privado sem credencial ou sem rede. - CrashLoopBackOff — baixou, iniciou, morreu, repetiu: bug no app, porta errada, variável de ambiente faltando. - Pending — nem saiu do lugar: sem recurso no node ou volume não montado. - Evicted — o node expulsou por falta de memória/disco: app estourando limite. Pods são gado, não pets Pods nascem com IP próprio, morrem e são substituídos com outro IP. Nunca aponte nada fixo para um Pod nem guarde dados só no disco dele — para identidade estável e armazenamento, existem Services, StatefulSets e Volumes, temas das próximas aulas e cursos. Próximo passo: Deployments — réplicas, updates sem downtime e rollback.",
+      "file": "content/devops/kubernetes/k8s-pods.md"
+    },
+    "k8s-servicos": {
+      "id": "k8s-servicos",
+      "category": "devops",
+      "course": "kubernetes",
+      "emoji": "🌐",
+      "title": "Services: endereço estável",
+      "summary": "Expor Pods com Services, entender ClusterIP/NodePort/LoadBalancer e checar com port-forward.",
+      "level": "intermediário",
+      "minutes": 12,
+      "order": 4,
+      "symbol": "",
+      "objectives": [
+        "Explicar por que Pods precisam de um Service na frente",
+        "Escolher entre ClusterIP, NodePort e LoadBalancer",
+        "Testar localmente com port-forward"
+      ],
+      "takeaways": [
+        "Service é o endereço fixo na frente de Pods que mudam",
+        "ClusterIP = interno; NodePort = porta do node; LoadBalancer = IP externo",
+        "port-forward testa sem expor nada"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Quando usar um Service do tipo LoadBalancer?",
+        "hint": "Pense em quem precisa alcançar o serviço.",
+        "choices": [
+          "Para tráfego só interno ao cluster",
+          "Para expor o serviço à internet com IP externo",
+          "Para guardar segredos"
+        ],
+        "answer": "Para expor o serviço à internet com IP externo",
+        "explanation": "O LoadBalancer provisiona um IP externo (via provedor de nuvem) que distribui para os Pods. Tráfego interno usa ClusterIP."
+      },
+      "body": "## O problema do endereço\n\nPods morrem e renascem com IPs diferentes. Nenhum cliente — nem outro serviço do cluster — deveria apontar para um IP de Pod. O **Service** resolve isso: um nome DNS e um IP virtual estáveis que distribuem o tráfego entre os Pods saudáveis do momento.\n\n```yaml\napiVersion: v1\nkind: Service\nmetadata:\n  name: site\nspec:\n  selector:\n    app: site\n  ports:\n    - port: 80\n      targetPort: 80\n```\n\nO `selector` casa com os rótulos dos Pods (os mesmos do Deployment). O Service observa quem está pronto e balanceia entre eles — Pod novo entra na rota, Pod morto sai.\n\n## Os três tipos\n\n- **ClusterIP** (padrão) — acessível **só de dentro** do cluster. É o tipo certo para comunicação entre serviços (API chamando banco, frontend chamando API interna).\n- **NodePort** — abre a mesma porta em **todos os nodes**. Útil para testes e clusters locais, raramente para produção.\n- **LoadBalancer** — pede ao provedor de nuvem um IP/balanceador **externo**. É a porta de entrada pública do serviço.\n\n## Testando sem expor\n\n```bash\nkubectl port-forward service/site 8080:80\n```\n\nO `port-forward` tunela `localhost:8080` até o Service, sem criar nada no cluster. Perfeito para conferir no navegador antes de decidir como expor de verdade.\n\n> Fim do curso. Para tráfego HTTP com roteamento por domínio e TLS, o próximo passo natural é o Ingress.",
+      "text": "Services: endereço estável Expor Pods com Services, entender ClusterIP/NodePort/LoadBalancer e checar com port-forward. O problema do endereço Pods morrem e renascem com IPs diferentes. Nenhum cliente — nem outro serviço do cluster — deveria apontar para um IP de Pod. O Service resolve isso: um nome DNS e um IP virtual estáveis que distribuem o tráfego entre os Pods saudáveis do momento. O selector casa com os rótulos dos Pods (os mesmos do Deployment). O Service observa quem está pronto e balanceia entre eles — Pod novo entra na rota, Pod morto sai. Os três tipos - ClusterIP (padrão) — acessível só de dentro do cluster. É o tipo certo para comunicação entre serviços (API chamando banco, frontend chamando API interna). - NodePort — abre a mesma porta em todos os nodes . Útil para testes e clusters locais, raramente para produção. - LoadBalancer — pede ao provedor de nuvem um IP/balanceador externo . É a porta de entrada pública do serviço. Testando sem expor O port-forward tunela localhost:8080 até o Service, sem criar nada no cluster. Perfeito para conferir no navegador antes de decidir como expor de verdade. Fim do curso. Para tráfego HTTP com roteamento por domínio e TLS, o próximo passo natural é o Ingress.",
+      "file": "content/devops/kubernetes/k8s-servicos.md"
+    },
+    "kotlin-colecoes": {
+      "id": "kotlin-colecoes",
+      "category": "java-e-jvm",
+      "course": "kotlin",
+      "emoji": "🧮",
+      "title": "Coleções funcionais",
+      "summary": "Listas, sets e mapas com filter, map e operações de agregação encadeadas.",
+      "level": "intermediário",
+      "minutes": 12,
+      "order": 4,
+      "symbol": "",
+      "objectives": [
+        "Diferenciar coleções mutáveis de imutáveis",
+        "Encadear filter, map e sorted",
+        "Agregar com sum, groupBy e associateBy"
+      ],
+      "takeaways": [
+        "listOf/mapOf são imutáveis; MutableList permite alterar",
+        "filter + map resolvem a maioria dos processamentos",
+        "groupBy e associateBy organizam coleções por chave"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O que `listOf(3, 1, 2).sorted().filter { it > 1 }` devolve?",
+        "hint": "Aplique na ordem: ordenar, depois filtrar.",
+        "choices": [
+          "[2, 3]",
+          "[3, 2]",
+          "[1, 2, 3]"
+        ],
+        "answer": "[2, 3]",
+        "explanation": "sorted() ordena para [1, 2, 3]; filter mantém os maiores que 1, resultando em [2, 3]."
+      },
+      "body": "## Mutável vs. imutável\n\n```kotlin\nval fixa = listOf(\"a\", \"b\")          // imutável\nval livre = mutableListOf(\"a\", \"b\")  // mutável\nlivre.add(\"c\")\n```\n\nPor padrão, prefira as imutáveis (`listOf`, `setOf`, `mapOf`): o código fica mais previsível e seguro para compartilhar entre threads. Mutáveis entram quando a construção é incremental.\n\n## O trio filter-map-sorted\n\n```kotlin\nval notas = listOf(7.5, 8.0, 6.5, 9.0, 5.0)\n\nval resultado = notas\n    .filter { it >= 7 }   // [7.5, 8.0, 9.0]\n    .sorted()             // [7.5, 8.0, 9.0]\n    .map { \"Nota $it\" }   // [\"Nota 7.5\", ...]\n```\n\nCada operação devolve uma coleção nova — nada é alterado no lugar. O `it` é o parâmetro implícito do lambda de um argumento. Leia a cadeia como frase: \"filtre as maiores que 7, ordene, formate\".\n\n## Organizando com groupBy\n\n```kotlin\nval palavras = listOf(\"ana\", \"beto\", \"bia\", \"carlos\")\npalavras.groupBy { it.first() }\n// {a=[ana], b=[beto, bia], c=[carlos]}\n```\n\n`groupBy` monta um mapa da chave para a lista de itens; `associateBy` monta chave para item único (quando a chave não repete). São as respostas prontas para \"agrupar por categoria\" e \"indexar por id\".\n\n## Agregando\n\n`sum()`, `average()`, `maxOrNull()`, `count { condição }` fecham a conta sem laço. E quando a cadeia cresce, extraia para uma função com nome — legibilidade antes de esperteza.\n\n> Fim do curso. Para backend na JVM, siga para Spring Boot; para sintaxe Java clássica, java-fundamentos.",
+      "text": "Coleções funcionais Listas, sets e mapas com filter, map e operações de agregação encadeadas. Mutável vs. imutável Por padrão, prefira as imutáveis (listOf, setOf, mapOf): o código fica mais previsível e seguro para compartilhar entre threads. Mutáveis entram quando a construção é incremental. O trio filter-map-sorted Cada operação devolve uma coleção nova — nada é alterado no lugar. O it é o parâmetro implícito do lambda de um argumento. Leia a cadeia como frase: \"filtre as maiores que 7, ordene, formate\". Organizando com groupBy groupBy monta um mapa da chave para a lista de itens; associateBy monta chave para item único (quando a chave não repete). São as respostas prontas para \"agrupar por categoria\" e \"indexar por id\". Agregando sum(), average(), maxOrNull(), count { condição } fecham a conta sem laço. E quando a cadeia cresce, extraia para uma função com nome — legibilidade antes de esperteza. Fim do curso. Para backend na JVM, siga para Spring Boot; para sintaxe Java clássica, java-fundamentos.",
+      "file": "content/java-e-jvm/kotlin/kotlin-colecoes.md"
+    },
+    "kotlin-data-classes": {
+      "id": "kotlin-data-classes",
+      "category": "java-e-jvm",
+      "course": "kotlin",
+      "emoji": "📦",
+      "title": "Data classes: valor sem boilerplate",
+      "summary": "Modelar dados com data class, copiar com copy() e desestruturar com componentN.",
+      "level": "iniciante",
+      "minutes": 10,
+      "order": 3,
+      "symbol": "",
+      "objectives": [
+        "Criar data classes com propriedades no construtor",
+        "Copiar com alterações via copy()",
+        "Desestruturar em variáveis"
+      ],
+      "takeaways": [
+        "data class gera equals, toString e copy de graça",
+        "copy() cria variação sem mutar o original",
+        "Desestruturação funciona com component1, component2…"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O que `usuario.copy(email = \"novo@ex.com\")` faz?",
+        "hint": "copy + argumento nomeado.",
+        "choices": [
+          "Altera o email do original",
+          "Cria um novo objeto igual, só com o email trocado",
+          "Apaga o objeto original"
+        ],
+        "answer": "Cria um novo objeto igual, só com o email trocado",
+        "explanation": "copy() clona com as alterações nomeadas; o original continua intacto — imutabilidade prática sem esforço."
+      },
+      "body": "## O fim do POJO gigante\n\nEm Java, uma classe de valor (usuário com nome e email) exige construtor, getters, `equals`, `hashCode` e `toString` — dezenas de linhas. Em Kotlin, uma:\n\n```kotlin\ndata class Usuario(val nome: String, val email: String)\n```\n\nO compilador gera `equals` (compara conteúdo, não referência), `hashCode`, `toString` legível e `copy`. Duas instâncias com os mesmos dados são **iguais** — o comportamento certo para valores.\n\n## Copiando com mudanças\n\n```kotlin\nval ana = Usuario(\"Ana\", \"ana@ex.com\")\nval anaNova = ana.copy(email = \"ana.nova@ex.com\")\n```\n\n`copy()` clona trocando só os campos nomeados. O original não muda — padrão ideal para estados imutáveis em UI e para atualizações seguras em concorrência.\n\n## Desestruturando\n\n```kotlin\nval (nome, email) = ana\nprintln(\"$nome <$email>\")\n```\n\nCada propriedade vira `componentN` (`component1`, `component2`…) e a desestruturação distribui em variáveis de uma vez. Funciona também em retornos de função e em `for` sobre mapas:\n\n```kotlin\nfor ((chave, valor) in mapOf(\"a\" to 1)) {\n    println(\"$chave = $valor\")\n}\n```\n\n> Próximo passo: coleções funcionais — filter, map e companhia.",
+      "text": "Data classes: valor sem boilerplate Modelar dados com data class, copiar com copy() e desestruturar com componentN. O fim do POJO gigante Em Java, uma classe de valor (usuário com nome e email) exige construtor, getters, equals, hashCode e toString — dezenas de linhas. Em Kotlin, uma: O compilador gera equals (compara conteúdo, não referência), hashCode, toString legível e copy. Duas instâncias com os mesmos dados são iguais — o comportamento certo para valores. Copiando com mudanças copy() clona trocando só os campos nomeados. O original não muda — padrão ideal para estados imutáveis em UI e para atualizações seguras em concorrência. Desestruturando Cada propriedade vira componentN (component1, component2…) e a desestruturação distribui em variáveis de uma vez. Funciona também em retornos de função e em for sobre mapas: Próximo passo: coleções funcionais — filter, map e companhia.",
+      "file": "content/java-e-jvm/kotlin/kotlin-data-classes.md"
+    },
+    "kotlin-intro": {
+      "id": "kotlin-intro",
+      "category": "java-e-jvm",
+      "course": "kotlin",
+      "emoji": "🟣",
+      "title": "Kotlin: Java sem a burocracia",
+      "summary": "Onde Kotlin roda, como compilar o primeiro programa e as diferenças de sintaxe que mais aliviam.",
+      "level": "iniciante",
+      "minutes": 10,
+      "order": 1,
+      "symbol": "",
+      "objectives": [
+        "Compilar e executar um programa Kotlin",
+        "Declarar variáveis com val e var",
+        "Usar string templates e when"
+      ],
+      "takeaways": [
+        "val é imutável; var permite reatribuição",
+        "String templates dispensam concatenação",
+        "when substitui switch com mais poder"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Qual a diferença entre val e var?",
+        "hint": "Pense em leitura versus escrita.",
+        "choices": [
+          "val é mais rápido",
+          "val cria referência imutável; var permite reatribuir",
+          "São sinônimos"
+        ],
+        "answer": "val cria referência imutável; var permite reatribuir",
+        "explanation": "val só recebe valor uma vez (como final do Java); var permite reatribuição. Prefira val por padrão."
+      },
+      "body": "## A mesma JVM, menos cerimônia\n\nKotlin compila para o mesmo bytecode do Java e roda nos mesmos lugares — inclusive misturado com Java no mesmo projeto. A diferença está na linguagem: menos boilerplate, nulos tratados pelo compilador e recursos modernos sem esperar a próxima versão do Java.\n\n```kotlin\nfun main() {\n    println(\"Olá, mundo!\")\n}\n```\n\nSem classe obrigatória, sem `public static void`: `fun` declara a função e `main` é a entrada. Para compilar e rodar (com o compilador instalado):\n\n```bash\nkotlinc ola.kt -include-runtime -d ola.jar\njava -jar ola.jar\n```\n\n## val, var e inferência\n\n```kotlin\nval nome = \"Ana\"   // imutável\nvar pontos = 0     // mutável\npontos += 1\n```\n\nO tipo é inferido — `nome` é `String`, `pontos` é `Int` — e a anotação explícita (`val idade: Int = 34`) aparece só quando ajuda a leitura. Regra prática: `val` sempre, `var` quando provado necessário.\n\n## Templates e when\n\n```kotlin\nprintln(\"Olá, $nome! Você tem $pontos pontos\")\n```\n\nString templates com `$` dispensam concatenação com `+`. E o primo do `switch`:\n\n```kotlin\nval nivel = when (pontos) {\n    0 -> \"iniciante\"\n    in 1..9 -> \"intermediário\"\n    else -> \"avançado\"\n}\n```\n\nO `when` compara valores, intervalos (`in 1..9`) e tipos — e, como expressão, devolve o resultado direto para a variável.\n\n> Próximo passo: null safety — o fim do NullPointerException.",
+      "text": "Kotlin: Java sem a burocracia Onde Kotlin roda, como compilar o primeiro programa e as diferenças de sintaxe que mais aliviam. A mesma JVM, menos cerimônia Kotlin compila para o mesmo bytecode do Java e roda nos mesmos lugares — inclusive misturado com Java no mesmo projeto. A diferença está na linguagem: menos boilerplate, nulos tratados pelo compilador e recursos modernos sem esperar a próxima versão do Java. Sem classe obrigatória, sem public static void: fun declara a função e main é a entrada. Para compilar e rodar (com o compilador instalado): val, var e inferência O tipo é inferido — nome é String, pontos é Int — e a anotação explícita (val idade: Int = 34) aparece só quando ajuda a leitura. Regra prática: val sempre, var quando provado necessário. Templates e when String templates com $ dispensam concatenação com +. E o primo do switch: O when compara valores, intervalos (in 1..9) e tipos — e, como expressão, devolve o resultado direto para a variável. Próximo passo: null safety — o fim do NullPointerException.",
+      "file": "content/java-e-jvm/kotlin/kotlin-intro.md"
+    },
+    "kotlin-null-safety": {
+      "id": "kotlin-null-safety",
+      "category": "java-e-jvm",
+      "course": "kotlin",
+      "emoji": "🛡️",
+      "title": "Null safety: nulos sob controle",
+      "summary": "Tipos anuláveis com ?, chamadas seguras, Elvis e o let para encadear operações.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 2,
+      "symbol": "",
+      "objectives": [
+        "Declarar tipos anuláveis com ?",
+        "Acessar com segurança via ?. e ?:",
+        "Encadear operações com let"
+      ],
+      "takeaways": [
+        "String não aceita null; String? aceita",
+        "?. só continua se não for nulo; ?: dá o plano B",
+        "!! existe, mas transfere o risco para você"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O que `nome?.length ?: 0` devolve quando nome é null?",
+        "hint": "?. para no null; ?: entra com o reserva.",
+        "choices": [
+          "null",
+          "0",
+          "Erro de compilação"
+        ],
+        "answer": "0",
+        "explanation": "Com nome nulo, ?. interrompe e devolve null; o Elvis ?: substitui pelo valor à direita, 0."
+      },
+      "body": "## O erro de um bilhão de dólares\n\nReferências nulas causam uma fatia enorme dos crashes em Java — o famoso `NullPointerException`. Kotlin resolve na raiz: **o tipo diz se null é permitido**. `String` nunca é nulo; `String?` pode ser. O compilador barra na compilação o que em Java só explodia em produção.\n\n```kotlin\nvar nome: String = \"Ana\"\n// nome = null  // NÃO compila\n\nvar apelido: String? = null  // ok: o ? permite\n```\n\n## Chamada segura e Elvis\n\nPara usar um anulável, prove que não é nulo — ou use os operadores:\n\n```kotlin\nprintln(apelido?.length)        // null, sem crash\nprintln(apelido?.length ?: 0)   // 0 — plano B\n```\n\nO `?.` (\"safe call\") só continua a cadeia se o valor não for nulo. O `?:` (\"Elvis\") devolve o lado direito quando o esquerdo é nulo. Juntos, eles substituem a maioria dos `if (x != null)` do Java.\n\n## Encadeando com let\n\n```kotlin\napelido?.let {\n    println(\"Apelido com ${it.length} letras\")\n}\n```\n\nO `let` executa o bloco só se o valor não for nulo, com `it` representando o valor já garantido. É o padrão para \"se existir, faça isso\" sem aninhar condicionais.\n\n## O !! e quando (não) usá-lo\n\n```kotlin\nval tamanho = apelido!!.length  // compila, mas pode explodir\n```\n\nO `!!` afirma \"eu garanto que não é nulo\" — e o compilador acredita, transferindo o risco para você. Use apenas com prova real (um `isNullOrEmpty` logo acima, por exemplo); no resto, prefira `?.`, `?:` e `let`.\n\n> Próximo passo: data classes — valor sem boilerplate.",
+      "text": "Null safety: nulos sob controle Tipos anuláveis com ?, chamadas seguras, Elvis e o let para encadear operações. O erro de um bilhão de dólares Referências nulas causam uma fatia enorme dos crashes em Java — o famoso NullPointerException. Kotlin resolve na raiz: o tipo diz se null é permitido . String nunca é nulo; String? pode ser. O compilador barra na compilação o que em Java só explodia em produção. Chamada segura e Elvis Para usar um anulável, prove que não é nulo — ou use os operadores: O ?. (\"safe call\") só continua a cadeia se o valor não for nulo. O ?: (\"Elvis\") devolve o lado direito quando o esquerdo é nulo. Juntos, eles substituem a maioria dos if (x != null) do Java. Encadeando com let O let executa o bloco só se o valor não for nulo, com it representando o valor já garantido. É o padrão para \"se existir, faça isso\" sem aninhar condicionais. O !! e quando (não) usá-lo O !! afirma \"eu garanto que não é nulo\" — e o compilador acredita, transferindo o risco para você. Use apenas com prova real (um isNullOrEmpty logo acima, por exemplo); no resto, prefira ?., ?: e let. Próximo passo: data classes — valor sem boilerplate.",
+      "file": "content/java-e-jvm/kotlin/kotlin-null-safety.md"
+    },
     "leitura-grafico": {
       "id": "leitura-grafico",
       "category": "investimentos",
@@ -5876,6 +6262,126 @@
       "text": "Usuários, permissões e backup Criar usuários com CREATE USER, dar acesso mínimo com GRANT e salvar o banco com mysqldump. O root não é para o aplicativo O usuário root pode tudo no servidor: criar e apagar bancos, gerenciar usuários, mudar configurações. É indispensável para administrar — e perigoso demais para o dia a dia do aplicativo. A regra é simples: cada aplicação ganha um usuário próprio , com acesso só ao próprio banco. A parte depois do @ diz de onde a conexão pode vir; 'localhost' limita ao próprio servidor. A senha deve ser longa e única — gerada, não inventada. O acesso mínimo com GRANT Em vez de liberar tudo, conceda só o necessário: loja. significa \"todas as tabelas do banco loja\" — o usuário não enxerga nem toca nos outros bancos. Se o aplicativo só lê relatórios, SELECT sozinho basta. Esse princípio tem nome: privilégio mínimo . Quando uma credencial vaza (e um dia vaza), o estrago fica contido no que ela alcançava. Para conferir o que foi concedido: SHOW GRANTS FOR 'loja app'@'localhost';. Backup: o mysqldump Banco sem backup é aposta. O mysqldump gera um arquivo SQL capaz de reconstruir o banco do zero: Restaurar é o caminho inverso: Três cuidados que separam backup de verdade de falsa segurança: rode todo dia de forma automática, guarde a cópia fora do servidor e, de tempos em tempos, restaure numa base de teste para provar que o arquivo funciona. Backup nunca testado é só esperança em forma de arquivo. Fim do curso. Para consultas avançadas, volte ao curso de SQL (JOINs e agregações).",
       "file": "content/banco-de-dados/mysql/mysql-usuarios.md"
     },
+    "numpy-analise": {
+      "id": "numpy-analise",
+      "category": "machine-learning",
+      "course": "python-para-dados",
+      "emoji": "📈",
+      "title": "Estatística descritiva com NumPy",
+      "summary": "Resumir dados com média, desvio e percentis, lidar com ausentes e ler uma distribuição.",
+      "level": "intermediário",
+      "minutes": 12,
+      "order": 6,
+      "symbol": "",
+      "objectives": [
+        "Resumir um vetor com média, mediana, desvio e percentis",
+        "Tratar valores ausentes com NaN e nanfunções",
+        "Normalizar dados com z-score"
+      ],
+      "takeaways": [
+        "Média resume, desvio conta o espalhamento, percentis mostram a forma",
+        "NaN contamina contas: use np.nanmean e filtros",
+        "z-score coloca variáveis diferentes na mesma escala"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Por que `np.mean([7.5, np.nan, 8.0])` devolve nan?",
+        "hint": "NaN representa ausência, não zero.",
+        "choices": [
+          "Porque a média excede o limite",
+          "Porque NaN se propaga por qualquer conta",
+          "Porque o array é curto demais"
+        ],
+        "answer": "Porque NaN se propaga por qualquer conta",
+        "explanation": "NaN (Not a Number) contamina operações: qualquer conta com NaN resulta em NaN. Use np.nanmean para ignorar os ausentes."
+      },
+      "body": "## O resumo em cinco números\n\nAntes de qualquer modelo, descreva os dados. Com um vetor de idades de clientes:\n\n```python\nidades = np.array([23, 35, 31, 42, 28, 35, 56, 23, 31, 29])\n\nprint(idades.mean())              # 33.3 — o centro\nprint(np.median(idades))          # 30.5 — o meio ordenado\nprint(idades.std())               # ~9.5 — o espalhamento\nprint(np.percentile(idades, 90))  # 90% têm até essa idade\n```\n\n- **Média** é sensível a extremos (um milionário na amostra distorce tudo).\n- **Mediana** resiste a eles — por isso renda se resume por mediana.\n- **Desvio padrão** diz o quanto os valores variam em torno da média.\n- **Percentis** mostram a forma: `percentile(x, 90)` é o valor abaixo do qual estão 90% dos dados.\n\n## O problema do ausente\n\nDados reais têm buracos, representados por `NaN`. O perigo: ele **contamina** qualquer conta:\n\n```python\nv = np.array([7.5, np.nan, 8.0])\nprint(v.mean())     # nan — inútil\nprint(np.nanmean(v))  # 7.75 — ignora os ausentes\n```\n\nAs `nanfunções` (`nanmean`, `nansum`, `nanstd`) ignoram os buracos. Alternativa: filtrar com máscara — `v[~np.isnan(v)]` — quando você precisa dos valores limpos para continuar.\n\n## Normalizando com z-score\n\nComparar altura (metros) com renda (reais) não faz sentido direto — escalas diferentes. O **z-score** mede a distância da média em desvios padrão, colocando tudo na mesma régua:\n\n```python\nz = (idades - idades.mean()) / idades.std()\n```\n\nValores perto de 0 são típicos; acima de 3 ou abaixo de −3, suspeitos — candidatos a outlier. Essa padronização também ajuda algoritmos de ML que sofrem com escalas desiguais.\n\n> Fim do bloco NumPy. Para tabelas rotuladas e limpeza, volte ao pandas; para o primeiro modelo, o sklearn.",
+      "text": "Estatística descritiva com NumPy Resumir dados com média, desvio e percentis, lidar com ausentes e ler uma distribuição. O resumo em cinco números Antes de qualquer modelo, descreva os dados. Com um vetor de idades de clientes: - Média é sensível a extremos (um milionário na amostra distorce tudo). - Mediana resiste a eles — por isso renda se resume por mediana. - Desvio padrão diz o quanto os valores variam em torno da média. - Percentis mostram a forma: percentile(x, 90) é o valor abaixo do qual estão 90% dos dados. O problema do ausente Dados reais têm buracos, representados por NaN. O perigo: ele contamina qualquer conta: As nanfunções (nanmean, nansum, nanstd) ignoram os buracos. Alternativa: filtrar com máscara — v[ np.isnan(v)] — quando você precisa dos valores limpos para continuar. Normalizando com z-score Comparar altura (metros) com renda (reais) não faz sentido direto — escalas diferentes. O z-score mede a distância da média em desvios padrão, colocando tudo na mesma régua: Valores perto de 0 são típicos; acima de 3 ou abaixo de −3, suspeitos — candidatos a outlier. Essa padronização também ajuda algoritmos de ML que sofrem com escalas desiguais. Fim do bloco NumPy. Para tabelas rotuladas e limpeza, volte ao pandas; para o primeiro modelo, o sklearn.",
+      "file": "content/machine-learning/python-para-dados/numpy-analise.md"
+    },
+    "numpy-intro": {
+      "id": "numpy-intro",
+      "category": "machine-learning",
+      "course": "python-para-dados",
+      "emoji": "🔢",
+      "title": "NumPy: arrays de verdade",
+      "summary": "Criar ndarrays, entender shape e dtype, e por que array vence lista em dados numéricos.",
+      "level": "intermediário",
+      "minutes": 12,
+      "order": 4,
+      "symbol": "",
+      "objectives": [
+        "Criar arrays com np.array e funções geradoras",
+        "Ler shape, dtype e ndim de qualquer array",
+        "Indexar e fatiar em uma e duas dimensões"
+      ],
+      "takeaways": [
+        "ndarray é homogêneo e contíguo: rápido e econômico",
+        "shape descreve as dimensões; dtype, o tipo dos elementos",
+        "Fatia de array é visão, não cópia"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O que `np.zeros((2, 3))` cria?",
+        "hint": "A tupla descreve as dimensões.",
+        "choices": [
+          "Um array 2x3 de zeros",
+          "Um array de 6 uns",
+          "Um erro, pois falta o dtype"
+        ],
+        "answer": "Um array 2x3 de zeros",
+        "explanation": "A tupla (2, 3) é o shape: 2 linhas e 3 colunas, preenchidas com zero. O dtype padrão é float64."
+      },
+      "body": "## Por que não usar listas?\n\nListas guardam ponteiros para objetos espalhados na memória — flexível, mas lento para milhões de números. O `ndarray` do NumPy guarda valores **homogêneos e contíguos**, o que permite operações em C, de uma vez, sem laço Python. É a base sobre a qual pandas e scikit-learn são construídos.\n\n```python\nimport numpy as np\n\na = np.array([1, 2, 3, 4])\nprint(a * 2)  # [2 4 6 8] — sem laço, sem list comprehension\n```\n\nMultiplicar a lista `[1, 2, 3, 4] * 2` repetiria os elementos; no array, multiplica cada um. Essa semântica elemento a elemento é o coração do NumPy.\n\n## Criando arrays\n\n```python\nnp.zeros((2, 3))          # 2 linhas x 3 colunas de 0.0\nnp.ones(5)                # [1. 1. 1. 1. 1.]\nnp.arange(0, 10, 2)       # [0 2 4 6 8], como um range em array\nnp.linspace(0, 1, 5)      # 5 valores igualmente espaçados\n```\n\n## Anatomia: shape, ndim, dtype\n\n```python\nm = np.array([[1, 2, 3], [4, 5, 6]])\nprint(m.shape)  # (2, 3) — 2 linhas, 3 colunas\nprint(m.ndim)   # 2 dimensões\nprint(m.dtype)  # int64\n```\n\nO `dtype` fixo é o segredo do desempenho — e a armadilha clássica: misturar `int` e `float` promove tudo para `float`; misturar número e texto vira tudo texto.\n\n## Indexação e fatiamento\n\n```python\nm = np.array([[1, 2, 3], [4, 5, 6]])\nprint(m[0, 2])    # 3 — linha 0, coluna 2\nprint(m[:, 1])    # [2 5] — todas as linhas, coluna 1\nprint(m[1, :2])   # [4 5] — linha 1, colunas 0 e 1\n```\n\nAtenção: a fatia é uma **visão** do original, não uma cópia — alterar a fatia altera o array. Para independência, use `.copy()`.\n\n> Próximo passo: operações vetorizadas e broadcasting.",
+      "text": "NumPy: arrays de verdade Criar ndarrays, entender shape e dtype, e por que array vence lista em dados numéricos. Por que não usar listas? Listas guardam ponteiros para objetos espalhados na memória — flexível, mas lento para milhões de números. O ndarray do NumPy guarda valores homogêneos e contíguos , o que permite operações em C, de uma vez, sem laço Python. É a base sobre a qual pandas e scikit-learn são construídos. Multiplicar a lista [1, 2, 3, 4] 2 repetiria os elementos; no array, multiplica cada um. Essa semântica elemento a elemento é o coração do NumPy. Criando arrays Anatomia: shape, ndim, dtype O dtype fixo é o segredo do desempenho — e a armadilha clássica: misturar int e float promove tudo para float; misturar número e texto vira tudo texto. Indexação e fatiamento Atenção: a fatia é uma visão do original, não uma cópia — alterar a fatia altera o array. Para independência, use .copy(). Próximo passo: operações vetorizadas e broadcasting.",
+      "file": "content/machine-learning/python-para-dados/numpy-intro.md"
+    },
+    "numpy-operacoes": {
+      "id": "numpy-operacoes",
+      "category": "machine-learning",
+      "course": "python-para-dados",
+      "emoji": "⚡",
+      "title": "Vetorização e broadcasting",
+      "summary": "Operar arrays inteiros sem laço, entender broadcasting e agregar com eixo.",
+      "level": "intermediário",
+      "minutes": 12,
+      "order": 5,
+      "symbol": "",
+      "objectives": [
+        "Aplicar operações elemento a elemento e funções universais",
+        "Prever o resultado de um broadcasting",
+        "Agregar por eixo com axis"
+      ],
+      "takeaways": [
+        "Vetorize: opere o array inteiro, nunca item a item",
+        "Broadcasting estica dimensões de tamanho 1 automaticamente",
+        "axis=0 agrega por coluna; axis=1, por linha"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Dado `a = np.array([1, 2, 3])`, o que vale `a + 10`?",
+        "hint": "O escalar se espalha por todos os elementos.",
+        "choices": [
+          "[11, 12, 13]",
+          "[1, 2, 13]",
+          "Erro de dimensões"
+        ],
+        "answer": "[11, 12, 13]",
+        "explanation": "Broadcasting: o escalar 10 é esticado para o shape do array e somado elemento a elemento."
+      },
+      "body": "## Diga adeus ao laço\n\nA regra de ouro do NumPy: se você escreveu `for` para percorrer um array, quase sempre há um jeito vetorizado — mais curto e dezenas de vezes mais rápido:\n\n```python\nnotas = np.array([7.5, 8.0, 6.5, 9.0])\n\n# lento e verboso\naprovados = [n >= 7 for n in notas]\n\n# vetorizado\naprovados = notas >= 7  # array([ True,  True, False,  True])\n```\n\nComparações, aritmética e funções matemáticas (`np.sqrt`, `np.exp`, `np.log`) funcionam no array inteiro de uma vez. São as chamadas **ufuncs**.\n\n## Broadcasting: o esticamento automático\n\nQuando os shapes diferem, o NumPy tenta **esticar** a dimensão de tamanho 1 para combinar:\n\n```python\nm = np.array([[1, 2, 3], [4, 5, 6]])\nprint(m + np.array([10, 20, 30]))\n# [[11 22 33]\n#  [14 25 36]]\n```\n\nA linha `[10, 20, 30]` foi \"esticada\" para as duas linhas. A regra, da direita para a esquerda: dimensões iguais ou 1 combinam; qualquer outra diferença gera erro. Quando o erro aparece, imprima os `.shape` dos dois lados — o diagnóstico fica óbvio.\n\n## Agregando com axis\n\n```python\nm = np.array([[1, 2, 3], [4, 5, 6]])\nprint(m.sum())          # 21 — tudo\nprint(m.sum(axis=0))    # [5 7 9] — por coluna\nprint(m.sum(axis=1))    # [ 6 15] — por linha\nprint(m.mean(axis=0))   # média por coluna\n```\n\n`axis` diz qual dimensão **colapsa**: `axis=0` desce pelas linhas (resultado por coluna), `axis=1` atravessa as colunas (resultado por linha). Vale para `sum`, `mean`, `max`, `std` e companhia.\n\n## Máscaras booleanas\n\n```python\nnotas = np.array([7.5, 8.0, 6.5, 9.0])\naltas = notas[notas >= 8]  # [8.0 9.0]\n```\n\nUm array booleano como índice seleciona só os `True` — filtro e seleção numa linha, sem `if` dentro de laço.\n\n> Próximo passo: do array à análise — estatísticas descritivas na prática.",
+      "text": "Vetorização e broadcasting Operar arrays inteiros sem laço, entender broadcasting e agregar com eixo. Diga adeus ao laço A regra de ouro do NumPy: se você escreveu for para percorrer um array, quase sempre há um jeito vetorizado — mais curto e dezenas de vezes mais rápido: Comparações, aritmética e funções matemáticas (np.sqrt, np.exp, np.log) funcionam no array inteiro de uma vez. São as chamadas ufuncs . Broadcasting: o esticamento automático Quando os shapes diferem, o NumPy tenta esticar a dimensão de tamanho 1 para combinar: A linha [10, 20, 30] foi \"esticada\" para as duas linhas. A regra, da direita para a esquerda: dimensões iguais ou 1 combinam; qualquer outra diferença gera erro. Quando o erro aparece, imprima os .shape dos dois lados — o diagnóstico fica óbvio. Agregando com axis axis diz qual dimensão colapsa : axis=0 desce pelas linhas (resultado por coluna), axis=1 atravessa as colunas (resultado por linha). Vale para sum, mean, max, std e companhia. Máscaras booleanas Um array booleano como índice seleciona só os True — filtro e seleção numa linha, sem if dentro de laço. Próximo passo: do array à análise — estatísticas descritivas na prática.",
+      "file": "content/machine-learning/python-para-dados/numpy-operacoes.md"
+    },
     "pandas-intro": {
       "id": "pandas-intro",
       "category": "machine-learning",
@@ -6603,6 +7109,166 @@
       "body": "## Variáveis\n\nUma variável é um **nome** que aponta para um valor. Em Python você não declara o tipo: ele é inferido na atribuição.\n\n```python\nnome = \"Ana\"\nidade = 28\naltura = 1.68\nestudando = True\n```\n\nReatribuir troca o valor apontado. O nome continua o mesmo; o valor anterior deixa de ser referenciado (e o Python cuida da memória por você).\n\n## Os quatro tipos básicos\n\n- **int** — inteiros: `0`, `42`, `-7`\n- **float** — decimais: `3.14`, `0.5`\n- **str** — texto: `\"olá\"`, `'linha'`\n- **bool** — verdadeiro/falso: `True`, `False`\n\nO tipo importa porque define o que dá para fazer. `\"2\" + \"3\"` concatena e vira `\"23\"`; `2 + 3` soma e vira `5`. Misturar sem converter gera `TypeError`.\n\n## f-strings\n\nA forma mais legível de juntar texto e valores é a f-string:\n\n```python\nnome = \"Ana\"\nidade = 28\nprint(f\"{nome} tem {idade} anos\")\n```\n\nTudo dentro de `{}` é avaliado e inserido no texto. Dá para formatar números: `f\"{altura:.2f}\"` mostra duas casas decimais.\n\n## Convertendo tipos\n\n`int(\"42\")` vira o número 42; `str(42)` vira o texto `\"42\"`; `float(\"1.5\")` vira 1.5. Converta **antes** de operar quando o dado vem de fora (teclado, arquivo, API), porque esses dados chegam como texto.",
       "text": "Variáveis e tipos Guardar valores, reconhecer os tipos básicos e formatar texto. Variáveis Uma variável é um nome que aponta para um valor. Em Python você não declara o tipo: ele é inferido na atribuição. Reatribuir troca o valor apontado. O nome continua o mesmo; o valor anterior deixa de ser referenciado (e o Python cuida da memória por você). Os quatro tipos básicos - int — inteiros: 0, 42, -7 - float — decimais: 3.14, 0.5 - str — texto: \"olá\", 'linha' - bool — verdadeiro/falso: True, False O tipo importa porque define o que dá para fazer. \"2\" + \"3\" concatena e vira \"23\"; 2 + 3 soma e vira 5. Misturar sem converter gera TypeError. f-strings A forma mais legível de juntar texto e valores é a f-string: Tudo dentro de {} é avaliado e inserido no texto. Dá para formatar números: f\"{altura:.2f}\" mostra duas casas decimais. Convertendo tipos int(\"42\") vira o número 42; str(42) vira o texto \"42\"; float(\"1.5\") vira 1.5. Converta antes de operar quando o dado vem de fora (teclado, arquivo, API), porque esses dados chegam como texto.",
       "file": "content/programacao/python/py-variaveis.md"
+    },
+    "react-efeitos": {
+      "id": "react-efeitos",
+      "category": "web",
+      "course": "react",
+      "emoji": "🌐",
+      "title": "Efeitos: buscando dados",
+      "summary": "Sincronizar com o mundo externo via useEffect: buscar API, array de dependências e limpeza.",
+      "level": "intermediário",
+      "minutes": 12,
+      "order": 3,
+      "symbol": "",
+      "objectives": [
+        "Buscar dados quando o componente monta",
+        "Controlar reexecuções com o array de dependências",
+        "Evitar loops e vazamentos com limpeza"
+      ],
+      "takeaways": [
+        "useEffect roda depois da renderização",
+        "Array vazio = roda uma vez; sem array = roda sempre",
+        "Toda inscrição/intervalo precisa de limpeza no retorno"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O que acontece com useEffect sem array de dependências?",
+        "hint": "Ele roda após cada renderização — e buscar dados muda o estado.",
+        "choices": [
+          "Roda uma vez só",
+          "Roda após cada renderização, podendo gerar loop",
+          "Nunca roda"
+        ],
+        "answer": "Roda após cada renderização, podendo gerar loop",
+        "explanation": "Sem o array, o efeito executa depois de toda renderização; se ele atualiza estado, dispara outra renderização — e o ciclo se repete."
+      },
+      "body": "## O componente e o mundo lá fora\n\nEstado e props vivem dentro do React. Mas buscar uma API, ligar um timer ou subscrever um evento são ações **externas** — efeitos colaterais. O lugar delas é o `useEffect`, que roda **depois** da renderização:\n\n```jsx\nimport { useEffect, useState } from \"react\";\n\nfunction Usuarios() {\n  const [usuarios, setUsuarios] = useState([]);\n  const [carregando, setCarregando] = useState(true);\n\n  useEffect(() => {\n    fetch(\"https://api.exemplo.com/usuarios\")\n      .then((res) => res.json())\n      .then((dados) => {\n        setUsuarios(dados);\n        setCarregando(false);\n      });\n  }, []);\n\n  if (carregando) return <p>Carregando…</p>;\n  return (\n    <ul>\n      {usuarios.map((u) => (\n        <li key={u.id}>{u.nome}</li>\n      ))}\n    </ul>\n  );\n}\n```\n\nNote os três estados da tela: carregando, lista e (num app real) erro. Tratar os três é o que separa um exemplo de um componente de verdade.\n\n## O array de dependências\n\nO segundo argumento do `useEffect` diz **quando** reexecutar:\n\n- `[]` (vazio) — roda **uma vez**, na montagem. Ideal para a busca inicial.\n- `[busca]` — roda na montagem **e** sempre que `busca` mudar. Ideal para refazer a busca quando o filtro muda.\n- ausente — roda **após cada renderização**. Quase nunca é o que você quer.\n\n## Limpeza: o return do efeito\n\nSe o efeito cria algo que sobrevive à renderização — intervalo, inscrição, conexão — ele deve desfazer na saída, devolvendo uma função:\n\n```jsx\nuseEffect(() => {\n  const timer = setInterval(atualizarHora, 1000);\n  return () => clearInterval(timer);\n}, []);\n```\n\nSem a limpeza, cada remontagem empilha um timer novo: a página fica lenta e responde várias vezes ao mesmo evento. Efeito que aloca, limpa.\n\n> Próximo passo: formulários controlados — inputs ligados ao estado.",
+      "text": "Efeitos: buscando dados Sincronizar com o mundo externo via useEffect: buscar API, array de dependências e limpeza. O componente e o mundo lá fora Estado e props vivem dentro do React. Mas buscar uma API, ligar um timer ou subscrever um evento são ações externas — efeitos colaterais. O lugar delas é o useEffect, que roda depois da renderização: Note os três estados da tela: carregando, lista e (num app real) erro. Tratar os três é o que separa um exemplo de um componente de verdade. O array de dependências O segundo argumento do useEffect diz quando reexecutar: - [] (vazio) — roda uma vez , na montagem. Ideal para a busca inicial. - [busca] — roda na montagem e sempre que busca mudar. Ideal para refazer a busca quando o filtro muda. - ausente — roda após cada renderização . Quase nunca é o que você quer. Limpeza: o return do efeito Se o efeito cria algo que sobrevive à renderização — intervalo, inscrição, conexão — ele deve desfazer na saída, devolvendo uma função: Sem a limpeza, cada remontagem empilha um timer novo: a página fica lenta e responde várias vezes ao mesmo evento. Efeito que aloca, limpa. Próximo passo: formulários controlados — inputs ligados ao estado.",
+      "file": "content/web/react/react-efeitos.md"
+    },
+    "react-estado": {
+      "id": "react-estado",
+      "category": "web",
+      "course": "react",
+      "emoji": "🔢",
+      "title": "Estado: telas que reagem",
+      "summary": "Guardar valores com useState, atualizar sem mutação direta e responder a eventos.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 2,
+      "symbol": "",
+      "objectives": [
+        "Declarar estado com useState",
+        "Atualizar estado a partir de eventos",
+        "Renderizar listas com key"
+      ],
+      "takeaways": [
+        "Mudar estado redesenha o componente",
+        "Nunca altere o estado diretamente; use a função de atualização",
+        "Listas precisam de key estável em cada item"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Por que `contador++` não atualiza a tela, mas `setContador(contador + 1)` sim?",
+        "hint": "Quem avisa o React que algo mudou?",
+        "choices": [
+          "Porque ++ é proibido",
+          "Porque só a função de atualização agenda nova renderização",
+          "Porque o valor é o mesmo"
+        ],
+        "answer": "Porque só a função de atualização agenda nova renderização",
+        "explanation": "Mudar a variável direto não avisa ninguém; setContador registra o novo valor e agenda a redesenho do componente com ele."
+      },
+      "body": "## Memória do componente\n\nProps vêm de fora e não mudam. Mas um contador, um texto digitado, um item expandido — esses valores **mudam** e pertencem ao componente. É para isso que existe o **estado**:\n\n```jsx\nimport { useState } from \"react\";\n\nfunction Contador() {\n  const [valor, setValor] = useState(0);\n\n  return (\n    <div>\n      <p>Cliques: {valor}</p>\n      <button onClick={() => setValor(valor + 1)}>Somar</button>\n    </div>\n  );\n}\n```\n\n`useState(0)` declara o estado com valor inicial `0` e devolve o par: o valor atual e a função que o atualiza. Cada clique chama `setValor`, o React redesenha e o parágrafo mostra o novo número.\n\n## A regra de ouro: não mute\n\nÉ tentador fazer `valor = valor + 1` ou `lista.push(item)` — mas mutação direta **não redesenha**. O estado deve ser tratado como imutável: crie o novo valor e entregue à função de atualização:\n\n```jsx\n// errado: muta e não redesenha\nitens.push(novo);\n\n// certo: cria um array novo\nsetItens([...itens, novo]);\n```\n\nO `...` espalha os itens antigos num array novo com o acréscimo. O React compara referências: array novo, renderização nova.\n\n## Listas e a key\n\n```jsx\nfunction Lista({ itens }) {\n  return (\n    <ul>\n      {itens.map((item) => (\n        <li key={item.id}>{item.nome}</li>\n      ))}\n    </ul>\n  );\n}\n```\n\nAo renderizar listas, cada item precisa de uma `key` **estável e única** (o `id`, nunca o índice da posição). A `key` diz ao React qual item é qual quando a lista muda — sem ela, remoções e reordenações bagunçam o estado interno dos itens.\n\n> Próximo passo: efeitos com `useEffect` — buscar dados quando a tela abre.",
+      "text": "Estado: telas que reagem Guardar valores com useState, atualizar sem mutação direta e responder a eventos. Memória do componente Props vêm de fora e não mudam. Mas um contador, um texto digitado, um item expandido — esses valores mudam e pertencem ao componente. É para isso que existe o estado : useState(0) declara o estado com valor inicial 0 e devolve o par: o valor atual e a função que o atualiza. Cada clique chama setValor, o React redesenha e o parágrafo mostra o novo número. A regra de ouro: não mute É tentador fazer valor = valor + 1 ou lista.push(item) — mas mutação direta não redesenha . O estado deve ser tratado como imutável: crie o novo valor e entregue à função de atualização: O ... espalha os itens antigos num array novo com o acréscimo. O React compara referências: array novo, renderização nova. Listas e a key Ao renderizar listas, cada item precisa de uma key estável e única (o id, nunca o índice da posição). A key diz ao React qual item é qual quando a lista muda — sem ela, remoções e reordenações bagunçam o estado interno dos itens. Próximo passo: efeitos com useEffect — buscar dados quando a tela abre.",
+      "file": "content/web/react/react-estado.md"
+    },
+    "react-formularios": {
+      "id": "react-formularios",
+      "category": "web",
+      "course": "react",
+      "emoji": "📝",
+      "title": "Formulários controlados",
+      "summary": "Ligar inputs ao estado, validar na digitação e enviar sem recarregar a página.",
+      "level": "intermediário",
+      "minutes": 12,
+      "order": 4,
+      "symbol": "",
+      "objectives": [
+        "Criar inputs controlados com value e onChange",
+        "Validar e exibir erros por campo",
+        "Tratar o submit com preventDefault"
+      ],
+      "takeaways": [
+        "Input controlado: o estado é a fonte da verdade",
+        "Valide ao digitar; mostre o erro junto do campo",
+        "onSubmit + preventDefault evita o recarregamento"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O que torna um input “controlado” no React?",
+        "hint": "Quem manda no valor exibido?",
+        "choices": [
+          "Ter um id único",
+          "Ter value ligado ao estado e onChange atualizando",
+          "Estar dentro de um form"
+        ],
+        "answer": "Ter value ligado ao estado e onChange atualizando",
+        "explanation": "No input controlado, o value vem do estado e cada tecla chama onChange para atualizá-lo — o estado é a fonte da verdade, não o DOM."
+      },
+      "body": "## Quem manda no valor?\n\nNum formulário HTML puro, o valor mora no próprio input (o DOM). No React, invertemos: o valor mora no **estado**, e o input só o exibe. É o chamado **input controlado**:\n\n```jsx\nfunction Cadastro() {\n  const [nome, setNome] = useState(\"\");\n\n  return (\n    <input\n      value={nome}\n      onChange={(e) => setNome(e.target.value)}\n      placeholder=\"Seu nome\"\n    />\n  );\n}\n```\n\nCada tecla dispara `onChange`, que atualiza o estado, que redesenha o input com o novo valor. Parece volta extra, mas compra superpoderes: validar na hora, formatar enquanto digita, desabilitar o botão até tudo estar válido.\n\n## Validando por campo\n\n```jsx\nfunction Cadastro() {\n  const [email, setEmail] = useState(\"\");\n  const erro = email && !email.includes(\"@\") ? \"E-mail inválido\" : \"\";\n\n  return (\n    <div>\n      <input\n        value={email}\n        onChange={(e) => setEmail(e.target.value)}\n        placeholder=\"voce@exemplo.com\"\n      />\n      {erro && <p className=\"erro\">{erro}</p>}\n    </div>\n  );\n}\n```\n\nO erro é **derivado** do estado — calculado a cada renderização, sem estado extra para ele. Só mostre depois que o usuário digitou algo (`email && ...`), para não acusar erro num campo ainda vazio.\n\n## Enviando sem recarregar\n\n```jsx\nfunction Cadastro() {\n  const [nome, setNome] = useState(\"\");\n\n  function enviar(e) {\n    e.preventDefault();\n    if (!nome.trim()) return;\n    salvar({ nome });\n    setNome(\"\");\n  }\n\n  return (\n    <form onSubmit={enviar}>\n      <input value={nome} onChange={(e) => setNome(e.target.value)} />\n      <button type=\"submit\">Salvar</button>\n    </form>\n  );\n}\n```\n\nO `submit` nativo recarrega a página; `e.preventDefault()` cancela isso e deixa o React cuidar do envio. Depois de salvar, limpar o estado (`setNome(\"\")`) limpa o formulário de graça — outra vantagem de o estado mandar.\n\n> Fim do curso. Para tipar props e estado, veja TypeScript; para estilo, o curso de CSS.",
+      "text": "Formulários controlados Ligar inputs ao estado, validar na digitação e enviar sem recarregar a página. Quem manda no valor? Num formulário HTML puro, o valor mora no próprio input (o DOM). No React, invertemos: o valor mora no estado , e o input só o exibe. É o chamado input controlado : Cada tecla dispara onChange, que atualiza o estado, que redesenha o input com o novo valor. Parece volta extra, mas compra superpoderes: validar na hora, formatar enquanto digita, desabilitar o botão até tudo estar válido. Validando por campo O erro é derivado do estado — calculado a cada renderização, sem estado extra para ele. Só mostre depois que o usuário digitou algo (email && ...), para não acusar erro num campo ainda vazio. Enviando sem recarregar O submit nativo recarrega a página; e.preventDefault() cancela isso e deixa o React cuidar do envio. Depois de salvar, limpar o estado (setNome(\"\")) limpa o formulário de graça — outra vantagem de o estado mandar. Fim do curso. Para tipar props e estado, veja TypeScript; para estilo, o curso de CSS.",
+      "file": "content/web/react/react-formularios.md"
+    },
+    "react-intro": {
+      "id": "react-intro",
+      "category": "web",
+      "course": "react",
+      "emoji": "⚛️",
+      "title": "React: UI como componentes",
+      "summary": "O que é um componente, como montar a primeira tela e como o JSX mistura marcação e código.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 1,
+      "symbol": "",
+      "objectives": [
+        "Explicar a ideia de componente",
+        "Criar e aninhar componentes com JSX",
+        "Passar dados com props"
+      ],
+      "takeaways": [
+        "Componente é função que devolve UI",
+        "JSX parece HTML, mas é JavaScript",
+        "Props entram de cima para baixo, do pai para o filho"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O que um componente React devolve?",
+        "hint": "Pense no que aparece na tela.",
+        "choices": [
+          "Uma tabela do banco",
+          "A descrição da UI em JSX",
+          "Um arquivo CSS"
+        ],
+        "answer": "A descrição da UI em JSX",
+        "explanation": "O componente é uma função que devolve JSX — a descrição do que deve aparecer na tela; o React converte isso em DOM de verdade."
+      },
+      "body": "## A página vira peças\n\nNuma página tradicional, o HTML é um documento gigante. No React, a tela é montada de **peças** chamadas componentes: o cabeçalho é um, o cartão de produto é outro, a lista é outro. Cada peça cuida da própria aparência e recebe o que precisa de fora.\n\n## O primeiro componente\n\n```jsx\nfunction Saudacao() {\n  return <h1>Olá, mundo!</h1>;\n}\n```\n\nUm componente é uma função cujo nome começa com maiúscula e que devolve marcação. O `Saudacao` acima renderiza um título. Para usá-lo dentro de outro, escreva como se fosse uma tag:\n\n```jsx\nfunction App() {\n  return (\n    <div>\n      <Saudacao />\n      <p>Bem-vindo ao curso.</p>\n    </div>\n  );\n}\n```\n\n## JSX: marcação com superpoderes\n\nO `<h1>` dentro do JavaScript se chama **JSX**. Parece HTML, mas permite expressões entre chaves:\n\n```jsx\nfunction Saudacao({ nome }) {\n  return <h1>Olá, {nome}!</h1>;\n}\n\n<Saudacao nome=\"Ana\" />\n```\n\nAs chaves executam JavaScript: `{nome}` mostra o valor recebido. E `nome=\"Ana\"` é uma **prop** — o jeito de o componente pai passar dados para o filho. Props só descem: filho não muda a prop que recebeu, apenas usa.\n\n## Regras rápidas do JSX\n\n- Um componente devolve **um** elemento raiz (agrupe com `<div>` ou fragmento `<>`).\n- Atributos usam camelCase: `className` em vez de `class`, `onClick` em vez de `onclick`.\n- Toda tag precisa fechar, inclusive as sem conteúdo: `<img />`, `<br />`.\n\n> Próximo passo: estado com `useState` — telas que reagem a cliques.",
+      "text": "React: UI como componentes O que é um componente, como montar a primeira tela e como o JSX mistura marcação e código. A página vira peças Numa página tradicional, o HTML é um documento gigante. No React, a tela é montada de peças chamadas componentes: o cabeçalho é um, o cartão de produto é outro, a lista é outro. Cada peça cuida da própria aparência e recebe o que precisa de fora. O primeiro componente Um componente é uma função cujo nome começa com maiúscula e que devolve marcação. O Saudacao acima renderiza um título. Para usá-lo dentro de outro, escreva como se fosse uma tag: JSX: marcação com superpoderes O <h1 dentro do JavaScript se chama JSX . Parece HTML, mas permite expressões entre chaves: As chaves executam JavaScript: {nome} mostra o valor recebido. E nome=\"Ana\" é uma prop — o jeito de o componente pai passar dados para o filho. Props só descem: filho não muda a prop que recebeu, apenas usa. Regras rápidas do JSX - Um componente devolve um elemento raiz (agrupe com <div ou fragmento < ). - Atributos usam camelCase: className em vez de class, onClick em vez de onclick. - Toda tag precisa fechar, inclusive as sem conteúdo: <img / , <br / . Próximo passo: estado com useState — telas que reagem a cliques.",
+      "file": "content/web/react/react-intro.md"
     },
     "rf-cdb-lci": {
       "id": "rf-cdb-lci",
