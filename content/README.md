@@ -34,7 +34,7 @@ aulas ou se uma aula não estiver no catálogo — é a validação que evita co
 ## Licença e atribuição
 
 O acervo-semente é **autoral**. Conteúdo de terceiros só entra com licença compatível e
-atribuição no campo `sources` (ex.: CC-BY-SA). Textos de sites como TutorialsPoint, W3Schools e
-GeeksforGeeks são copyright e não podem ser copiados.
+atribuição no campo `sources` (ex.: CC-BY-SA). Textos de sites de tutoriais de terceiros
+são protegidos por direitos autorais e não podem ser copiados — aqui a redação é original.
 
 Guia completo: [`docs/16-acervo.md`](../docs/16-acervo.md).

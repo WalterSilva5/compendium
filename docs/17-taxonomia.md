@@ -1,43 +1,44 @@
-# 17 — Taxonomia de grupos (referência TutorialsPoint)
+# 17 — Taxonomia de grupos (planejamento interno)
 
-> **Importante:** o conteúdo do TutorialsPoint é **copyright** ("All Rights Reserved").
-> Não copiamos os tutoriais. O que este documento faz é mapear os **grupos** (nomes de
-> categorias não são protegidos) e registrar, para cada um, o status no Compendium e a
-> **estratégia de conteúdo legal** (autoral ou licença aberta com atribuição).
+> **Importante:** tutoriais de terceiros são protegidos por direitos autorais.
+> Não copiamos textos, exemplos ou código de outros sites. Este documento mapeia
+> **áreas de conhecimento** (nomes genéricos de áreas não são protegidos) e registra,
+> para cada uma, o status no Compendium e a **estratégia de conteúdo legal**
+> (autoral ou licença aberta com atribuição).
 
 ## Status por grupo
 
-| Grupo no TutorialsPoint | Status no Compendium | Categorias/cursos |
+| Grupo de referência | Status no Compendium | Categorias/cursos |
 |---|---|---|
-| Python Technologies | ✅ implementado | `programacao/python` |
-| Databases | ✅ implementado | `banco-de-dados/sql`, `postgres`, `modelagem` |
-| Computer Programming | ✅ implementado | `programacao/python`, `c`, `go`, `rust` |
-| Web Development | ✅ implementado | `web/html`, `css`, `javascript`, `typescript` |
-| Java Technologies | ✅ implementado | `java-e-jvm/java-fundamentos`, `spring-boot` |
-| Computer Science | ✅ implementado | `ciencia-da-computacao/estruturas-de-dados` |
-| Mobile Development | ✅ implementado | `mobile/flutter` |
+| Python | ✅ implementado | `programacao/python` |
+| Bancos de dados | ✅ implementado | `banco-de-dados/sql`, `postgres`, `modelagem` |
+| Programação geral | ✅ implementado | `programacao/python`, `c`, `go`, `rust` |
+| Desenvolvimento web | ✅ implementado | `web/html`, `css`, `javascript`, `typescript` |
+| Java | ✅ implementado | `java-e-jvm/java-fundamentos`, `spring-boot` |
+| Ciência da computação | ✅ implementado | `ciencia-da-computacao/estruturas-de-dados` |
+| Mobile | ✅ implementado | `mobile/flutter` |
 | DevOps | ✅ implementado | `devops/git`, `docker` |
-| Machine Learning | ✅ implementado | `machine-learning/fundamentos`, `python-para-dados` |
-| Software Quality | ✅ implementado | `qualidade/testes` |
-| Big Data & Analytics | ✅ implementado | `big-data/hadoop`, `spark`, `power-bi` |
-| Latest Technologies | ✅ implementado | `latest-tech/blockchain`, `iot` |
-| Script Programming | ✅ implementado | `script/bash`, `powershell` |
-| Microsoft Technologies | ✅ implementado | `microsoft/csharp-dotnet`, `azure` |
-| SAP Tutorials | ✅ implementado | `sap/abap` |
-| Engineering Tutorials | ✅ implementado | `engenharia/sistemas-controle`, `eletronica` |
-| Management | ✅ implementado | `gestao/gestao-projetos` |
-| Digital Marketing | ✅ implementado | `marketing-digital/seo` |
-| Mathematics | ✅ implementado | `matematica/algebra`, `estatistica` |
-| Soft Skills | ✅ implementado | `soft-skills/comunicacao` |
-| XML Technologies | ✅ implementado | `xml/xml`, `xslt` |
-| MainFrame Development | ✅ implementado | `mainframe/cobol`, `jcl` |
+| Machine learning | ✅ implementado | `machine-learning/fundamentos`, `python-para-dados` |
+| Qualidade de software | ✅ implementado | `qualidade/testes` |
+| Big data & analytics | ✅ implementado | `big-data/hadoop`, `spark`, `power-bi` |
+| Tecnologias emergentes | ✅ implementado | `latest-tech/blockchain`, `iot` |
+| Scripts | ✅ implementado | `script/bash`, `powershell` |
+| Microsoft | ✅ implementado | `microsoft/csharp-dotnet`, `azure` |
+| SAP | ✅ implementado | `sap/abap` |
+| Engenharia | ✅ implementado | `engenharia/sistemas-controle`, `eletronica` |
+| Gestão | ✅ implementado | `gestao/gestao-projetos` |
+| Marketing digital | ✅ implementado | `marketing-digital/seo` |
+| Matemática | ✅ implementado | `matematica/algebra`, `estatistica` |
+| Soft skills | ✅ implementado | `soft-skills/comunicacao` |
+| XML | ✅ implementado | `xml/xml`, `xslt` |
+| Mainframe | ✅ implementado | `mainframe/cobol`, `jcl` |
 | Telecom | ✅ implementado | `telecom/5g`, `lte` |
-| Selected Reading | 🟡 parcial | `docs/` + `developers_best_practices` no app |
-| Academic | ⏳ planejado | — |
-| Sports Tutorials | ⛔ fora de escopo | produto é técnico/profissional |
-| UPSC IAS Exams | ⛔ fora de escopo | concurso indiano |
-| Famous Monuments | ⛔ fora de escopo | conteúdo enciclopédico |
-| Misc Tutorials | ⏳ planejado | utilitários |
+| Leitura selecionada | 🟡 parcial | `docs/` + `developers_best_practices` no app |
+| Acadêmico | ⏳ planejado | — |
+| Esportes | ⛔ fora de escopo | produto é técnico/profissional |
+| Concursos internacionais | ⛔ fora de escopo | fora do público do produto |
+| Enciclopédico | ⛔ fora de escopo | conteúdo enciclopédico |
+| Miscelânea | ⏳ planejado | utilitários |
 
 ## Fontes legais por curso
 
@@ -60,7 +61,7 @@
 
 ## Regra editorial
 
-1. **Nunca copiar texto literal** de TutorialsPoint, W3Schools, GeeksforGeeks, JavaTPoint etc.
+1. **Nunca copiar texto literal** de sites de tutoriais de terceiros.
 2. Fatos e APIs não são protegidos; a **redação** é original e didática.
 3. Toda aula cita a fonte em `sources` (nome + licença), mesmo quando o texto é autoral.
 4. Conteúdo CC-BY-SA exige atribuição e share-alike; o campo `sources` registra isso.

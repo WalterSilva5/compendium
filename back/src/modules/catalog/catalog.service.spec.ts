@@ -110,9 +110,9 @@ describe('acervo e catálogo', () => {
     const service = new CatalogService(prisma, loader);
     const goals = await service.goals('tenant-1');
     expect(goals).toHaveLength(1);
-    // Python tem 3 aulas-semente; 1 concluída = 33%.
-    expect(goals[0].current).toBe(33);
-    expect(goals[0].percent).toBe(33);
+    // Python tem 6 aulas-semente; 1 concluída = 17% (arredondado).
+    expect(goals[0].current).toBe(17);
+    expect(goals[0].percent).toBe(17);
     expect(goals[0].done).toBe(false);
   });
 });

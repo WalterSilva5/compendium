@@ -14,7 +14,7 @@ de IA**, **diagramas Mermaid** e **vínculo com o Obsidian**.
 ### Acervo e estudo
 
 - **Sem usuário/senha:** o app abre direto no acervo e usa o banco local.
-- **Acervo versionado:** `content/**/*.md` — **23 categorias, 54 cursos e 157 aulas**.
+- **Acervo versionado:** `content/**/*.md` — **23 categorias, 54 cursos e 160 aulas**.
 - **Catálogo** por categoria → curso → aula, com progresso e “continuar de onde parou”.
 - **Busca offline** em título, resumo, objetivos e corpo das aulas.
 - **Leitor de aula** em Markdown, com objetivos, seções, exercício corrigido e navegação.

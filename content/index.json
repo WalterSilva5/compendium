@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T18:20:03.041Z",
+  "generatedAt": "2026-11-30T14:15:58.544Z",
   "totals": {
     "categories": 23,
     "courses": 54,
-    "lessons": 157,
-    "minutes": 1619
+    "lessons": 160,
+    "minutes": 1655
   },
   "categories": [
     {
@@ -269,8 +269,8 @@
       "emoji": "💻",
       "description": "Linguagens e fundamentos de código, do primeiro programa à automação.",
       "order": 2,
-      "total": 11,
-      "minutesTotal": 120,
+      "total": 14,
+      "minutesTotal": 156,
       "courses": [
         {
           "id": "python",
@@ -284,12 +284,15 @@
             "Controlar fluxo com condições e laços"
           ],
           "order": 1,
-          "total": 3,
-          "minutesTotal": 30,
+          "total": 6,
+          "minutesTotal": 66,
           "lessonIds": [
             "py-intro",
             "py-variaveis",
-            "py-controle"
+            "py-controle",
+            "py-funcoes",
+            "py-listas",
+            "py-dicts"
           ]
         },
         {
@@ -6037,6 +6040,86 @@
       "text": "Condições e laços Tomar decisões com if/elif/else e repetir tarefas com for e while. Decidir com if A indentação (4 espaços) define o bloco. Em Python ela não é estilo: é sintaxe. As condições são avaliadas de cima para baixo e só o primeiro if/elif verdadeiro executa. Repetir com for O for percorre uma sequência: range(início, fim) gera números do início até antes do fim. Repetir com while Use while quando não sabe quantas voltas serão necessárias: Cuidado com laços infinitos: alguma coisa dentro do laço precisa mudar a condição. break e continue - break encerra o laço imediatamente. - continue pula o resto da iteração atual e vai para a próxima.",
       "file": "content/programacao/python/py-controle.md"
     },
+    "py-dicts": {
+      "id": "py-dicts",
+      "category": "programacao",
+      "course": "python",
+      "emoji": "🗂️",
+      "title": "Dicionários: buscar por chave",
+      "summary": "Guardar pares chave-valor, consultar com get, atualizar entradas e percorrer com items.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 6,
+      "symbol": "",
+      "objectives": [
+        "Criar dicionários com pares chave-valor",
+        "Consultar valores com segurança usando get",
+        "Atualizar, adicionar e percorrer entradas"
+      ],
+      "takeaways": [
+        "Chaves identificam; valores guardam o conteúdo",
+        "get evita erro quando a chave não existe",
+        "items() percorre chave e valor juntos"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O que `idades.get('Ana', 0)` devolve se 'Ana' não está no dicionário?",
+        "hint": "O segundo argumento de get é o valor de reserva.",
+        "choices": [
+          "Gera KeyError",
+          "Devolve 0",
+          "Devolve None"
+        ],
+        "answer": "Devolve 0",
+        "explanation": "get(chave, padrão) devolve o padrão quando a chave não existe, em vez de gerar erro."
+      },
+      "body": "## Quando a posição não basta\n\nA lista organiza por **posição**: o item 0, o item 1. Mas muitas informações têm um identificador natural: o aluno tem matrícula, o produto tem código, o contato tem nome. Nessas horas, procurar pela posição é incômodo — você quer perguntar \"qual é a nota **da Ana**?\", não \"qual é a nota do item 2?\".\n\nO **dicionário** resolve isso guardando pares de **chave** e **valor** entre chaves:\n\n```python\nnotas = {\"Ana\": 8.5, \"Beto\": 7.0, \"Carla\": 9.2}\nprint(notas[\"Ana\"])  # 8.5\n```\n\nA chave identifica (geralmente um texto) e o valor guarda o conteúdo (qualquer coisa: número, texto, lista, até outro dicionário).\n\n## Consultando sem quebrar\n\nAcessar uma chave que não existe com colchetes gera `KeyError` e interrompe o programa. Para consultas incertas, existe o `get`:\n\n```python\nprint(notas.get(\"Duda\"))       # None — não quebrou\nprint(notas.get(\"Duda\", 0.0))  # 0.0 — valor de reserva\n```\n\nO segundo argumento do `get` é o **valor de reserva**, devolvido quando a chave falta. É o jeito padrão de lidar com dados que podem estar incompletos, como respostas de um formulário ou de uma API.\n\n## Adicionando e atualizando\n\nAtribuir a uma chave nova **cria** a entrada; atribuir a uma chave existente **atualiza**:\n\n```python\nnotas[\"Duda\"] = 6.8   # cria\nnotas[\"Ana\"] = 9.0    # atualiza: 8.5 vira 9.0\n```\n\nPara remover, `del` apaga pela chave e `pop` apaga **e devolve** o valor — o mesmo padrão das listas:\n\n```python\ndel notas[\"Beto\"]\n```\n\n## Percorrendo o dicionário\n\nUm `for` direto no dicionário percorre as **chaves**:\n\n```python\nfor nome in notas:\n    print(nome, notas[nome])\n```\n\nMas o mais legível costuma ser `items()`, que entrega chave e valor juntos:\n\n```python\nfor nome, nota in notas.items():\n    print(f\"{nome}: {nota}\")\n```\n\nExistem ainda `keys()` (só as chaves) e `values()` (só os valores), para quando você precisa de apenas um lado.\n\n## Lista ou dicionário?\n\n- Use **lista** quando a ordem importa e os itens são do mesmo tipo: notas de uma turma, tarefas do dia.\n- Use **dicionário** quando cada item tem um identificador: nota **por** aluno, preço **por** produto.\n\nOs dois se combinam o tempo todo: uma lista de dicionários representa, por exemplo, vários alunos cada um com nome e nota. É assim que dados em formato JSON costumam chegar nos programas reais.\n\n> Próximo passo: pratique misturando funções, listas e dicionários num mini-projeto de cadastro.",
+      "text": "Dicionários: buscar por chave Guardar pares chave-valor, consultar com get, atualizar entradas e percorrer com items. Quando a posição não basta A lista organiza por posição : o item 0, o item 1. Mas muitas informações têm um identificador natural: o aluno tem matrícula, o produto tem código, o contato tem nome. Nessas horas, procurar pela posição é incômodo — você quer perguntar \"qual é a nota da Ana ?\", não \"qual é a nota do item 2?\". O dicionário resolve isso guardando pares de chave e valor entre chaves: A chave identifica (geralmente um texto) e o valor guarda o conteúdo (qualquer coisa: número, texto, lista, até outro dicionário). Consultando sem quebrar Acessar uma chave que não existe com colchetes gera KeyError e interrompe o programa. Para consultas incertas, existe o get: O segundo argumento do get é o valor de reserva , devolvido quando a chave falta. É o jeito padrão de lidar com dados que podem estar incompletos, como respostas de um formulário ou de uma API. Adicionando e atualizando Atribuir a uma chave nova cria a entrada; atribuir a uma chave existente atualiza : Para remover, del apaga pela chave e pop apaga e devolve o valor — o mesmo padrão das listas: Percorrendo o dicionário Um for direto no dicionário percorre as chaves : Mas o mais legível costuma ser items(), que entrega chave e valor juntos: Existem ainda keys() (só as chaves) e values() (só os valores), para quando você precisa de apenas um lado. Lista ou dicionário? - Use lista quando a ordem importa e os itens são do mesmo tipo: notas de uma turma, tarefas do dia. - Use dicionário quando cada item tem um identificador: nota por aluno, preço por produto. Os dois se combinam o tempo todo: uma lista de dicionários representa, por exemplo, vários alunos cada um com nome e nota. É assim que dados em formato JSON costumam chegar nos programas reais. Próximo passo: pratique misturando funções, listas e dicionários num mini-projeto de cadastro.",
+      "file": "content/programacao/python/py-dicts.md"
+    },
+    "py-funcoes": {
+      "id": "py-funcoes",
+      "category": "programacao",
+      "course": "python",
+      "emoji": "🧩",
+      "title": "Funções: organizar o código",
+      "summary": "Criar funções com def, passar parâmetros, devolver valores com return e reaproveitar código.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 4,
+      "symbol": "",
+      "objectives": [
+        "Definir funções com def e parâmetros",
+        "Devolver valores com return",
+        "Reaproveitar código em vez de repetir"
+      ],
+      "takeaways": [
+        "def cria uma função; o corpo fica indentado",
+        "return devolve um valor para quem chamou",
+        "Função boa tem um nome claro e faz uma coisa só"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O que a palavra return faz dentro de uma função?",
+        "hint": "Pense em quem chamou a função.",
+        "choices": [
+          "Repete a função",
+          "Devolve um valor para quem chamou",
+          "Apaga a função"
+        ],
+        "answer": "Devolve um valor para quem chamou",
+        "explanation": "return encerra a função e entrega o valor de volta para o ponto onde ela foi chamada."
+      },
+      "body": "## Por que funções existem\n\nQuando um programa cresce, o mesmo trecho de código começa a se repetir em vários lugares. Copiar e colar funciona no começo, mas vira um problema: cada correção precisa ser feita em todos os lugares copiados, e é fácil esquecer um deles.\n\nA função resolve isso dando um **nome** a um trecho de código. Em vez de repetir o trecho, você chama o nome. A correção passa a ser feita num lugar só.\n\n## Definindo a primeira função\n\n```python\ndef saudar(nome):\n    print(f\"Olá, {nome}!\")\n\nsaudar(\"Ana\")\nsaudar(\"Beto\")\n```\n\n`def` avisa que uma função está nascendo. Depois vem o nome (`saudar`) e, entre parênteses, os **parâmetros** — os valores que a função recebe de fora. O corpo fica indentado, como nos blocos de `if` e `for`.\n\nChamar a função é escrever o nome seguido dos **argumentos**, os valores concretos passados na hora: `saudar(\"Ana\")` entrega `\"Ana\"` para o parâmetro `nome`.\n\n## Devolvendo valores com return\n\n`print` mostra algo na tela, mas não entrega nada de volta para o programa. Quando você precisa do resultado para continuar calculando, usa `return`:\n\n```python\ndef dobrar(numero):\n    return numero * 2\n\nresultado = dobrar(21)\nprint(resultado)  # 42\n```\n\nSem `return`, a função devolve automaticamente o valor especial `None`. Isso é uma fonte comum de confusão: a função \"funciona\" (imprime certo), mas quem chamou recebe `None` porque nada foi devolvido.\n\n```python\ndef somar(a, b):\n    print(a + b)  # mostra, mas não devolve\n\ntotal = somar(2, 3)\nprint(total)  # None — cuidado!\n```\n\n## Parâmetros com valor padrão\n\nUm parâmetro pode ter um valor de reserva, usado quando quem chama não passa nada:\n\n```python\ndef saudar(nome, cumprimento=\"Olá\"):\n    print(f\"{cumprimento}, {nome}!\")\n\nsaudar(\"Ana\")              # Olá, Ana!\nsaudar(\"Beto\", \"Bom dia\")  # Bom dia, Beto!\n```\n\nParâmetros com padrão ficam **depois** dos sem padrão. O Python exige essa ordem para não confundir qual valor vai para qual parâmetro.\n\n## Um nome, uma tarefa\n\nFunções boas são curtas e têm nome de verbo: `calcular_media`, `validar_email`, `salvar_nota`. Se você precisa de \"e\" para descrever o que a função faz (\"busca o usuário e envia o e-mail e gera o relatório\"), é sinal de que ali cabem três funções.\n\n> Próximo passo: guardar coleções de valores com listas no exercício da aula.",
+      "text": "Funções: organizar o código Criar funções com def, passar parâmetros, devolver valores com return e reaproveitar código. Por que funções existem Quando um programa cresce, o mesmo trecho de código começa a se repetir em vários lugares. Copiar e colar funciona no começo, mas vira um problema: cada correção precisa ser feita em todos os lugares copiados, e é fácil esquecer um deles. A função resolve isso dando um nome a um trecho de código. Em vez de repetir o trecho, você chama o nome. A correção passa a ser feita num lugar só. Definindo a primeira função def avisa que uma função está nascendo. Depois vem o nome (saudar) e, entre parênteses, os parâmetros — os valores que a função recebe de fora. O corpo fica indentado, como nos blocos de if e for. Chamar a função é escrever o nome seguido dos argumentos , os valores concretos passados na hora: saudar(\"Ana\") entrega \"Ana\" para o parâmetro nome. Devolvendo valores com return print mostra algo na tela, mas não entrega nada de volta para o programa. Quando você precisa do resultado para continuar calculando, usa return: Sem return, a função devolve automaticamente o valor especial None. Isso é uma fonte comum de confusão: a função \"funciona\" (imprime certo), mas quem chamou recebe None porque nada foi devolvido. Parâmetros com valor padrão Um parâmetro pode ter um valor de reserva, usado quando quem chama não passa nada: Parâmetros com padrão ficam depois dos sem padrão. O Python exige essa ordem para não confundir qual valor vai para qual parâmetro. Um nome, uma tarefa Funções boas são curtas e têm nome de verbo: calcular media, validar email, salvar nota. Se você precisa de \"e\" para descrever o que a função faz (\"busca o usuário e envia o e-mail e gera o relatório\"), é sinal de que ali cabem três funções. Próximo passo: guardar coleções de valores com listas no exercício da aula.",
+      "file": "content/programacao/python/py-funcoes.md"
+    },
     "py-intro": {
       "id": "py-intro",
       "category": "programacao",
@@ -6076,6 +6159,46 @@
       "body": "## O que é Python\n\nPython é uma linguagem interpretada: um programa chamado **interpretador** lê o seu código e executa instrução por instrução, de cima para baixo. Não existe a etapa separada de compilação que você vê em C ou Java — o ciclo é escrever, salvar e rodar.\n\n## O primeiro programa\n\nCrie um arquivo chamado `ola.py` com uma linha:\n\n```python\nprint(\"Olá, mundo!\")\n```\n\nNo terminal, execute `python3 ola.py`. A função `print` escreve o texto na saída padrão (o terminal). Tudo que está entre aspas é uma **string**, e os parênteses delimitam os argumentos da função.\n\n## REPL vs script\n\nSe você digitar só `python3` no terminal, entra no **REPL** (Read-Eval-Print Loop): cada linha é executada na hora e o resultado aparece. É ótimo para testar ideias pequenas. Já o **script** (arquivo `.py`) é o que você versiona, compartilha e executa de novo — use o REPL para explorar e o script para construir.\n\n## Erros fazem parte\n\nSe aparecer `SyntaxError`, o Python não conseguiu nem começar a executar: quase sempre falta um parêntese, aspas ou dois-pontos. Se aparecer `NameError`, o código rodou mas usou um nome que não existe. Ler a **última linha** da mensagem de erro costuma apontar o problema.",
       "text": "Seu primeiro programa em Python Como executar código, o que é o interpretador e o primeiro print. O que é Python Python é uma linguagem interpretada: um programa chamado interpretador lê o seu código e executa instrução por instrução, de cima para baixo. Não existe a etapa separada de compilação que você vê em C ou Java — o ciclo é escrever, salvar e rodar. O primeiro programa Crie um arquivo chamado ola.py com uma linha: No terminal, execute python3 ola.py. A função print escreve o texto na saída padrão (o terminal). Tudo que está entre aspas é uma string , e os parênteses delimitam os argumentos da função. REPL vs script Se você digitar só python3 no terminal, entra no REPL (Read-Eval-Print Loop): cada linha é executada na hora e o resultado aparece. É ótimo para testar ideias pequenas. Já o script (arquivo .py) é o que você versiona, compartilha e executa de novo — use o REPL para explorar e o script para construir. Erros fazem parte Se aparecer SyntaxError, o Python não conseguiu nem começar a executar: quase sempre falta um parêntese, aspas ou dois-pontos. Se aparecer NameError, o código rodou mas usou um nome que não existe. Ler a última linha da mensagem de erro costuma apontar o problema.",
       "file": "content/programacao/python/py-intro.md"
+    },
+    "py-listas": {
+      "id": "py-listas",
+      "category": "programacao",
+      "course": "python",
+      "emoji": "📚",
+      "title": "Listas: guardar vários valores",
+      "summary": "Criar listas, acessar por posição, adicionar e remover itens e percorrer com for.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 5,
+      "symbol": "",
+      "objectives": [
+        "Criar e acessar itens de uma lista por posição",
+        "Adicionar e remover itens com append, pop e remove",
+        "Percorrer listas com for e fatiar intervalos"
+      ],
+      "takeaways": [
+        "Índices começam em 0; -1 é o último item",
+        "append adiciona no fim; pop retira e devolve",
+        "Fatiar com [início:fim] cria uma lista nova, sem alterar a original"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Dada a lista `frutas = ['maçã', 'banana', 'uva']`, o que `frutas[1]` devolve?",
+        "hint": "O primeiro índice é 0, não 1.",
+        "choices": [
+          "'maçã'",
+          "'banana'",
+          "'uva'"
+        ],
+        "answer": "'banana'",
+        "explanation": "Índices começam em 0: 0 é 'maçã', 1 é 'banana' e 2 é 'uva'."
+      },
+      "body": "## Uma variável, vários valores\n\nAté aqui, cada variável guardava um valor só. Mas uma turma tem vários alunos, um carrinho tem vários produtos. Para isso existe a **lista**: uma sequência ordenada de valores entre colchetes, separados por vírgula.\n\n```python\nnotas = [7.5, 8.0, 6.5, 9.0]\nnomes = [\"Ana\", \"Beto\", \"Carla\"]\n```\n\nA lista pode misturar tipos, mas na prática quase sempre guardamos coisas do mesmo tipo — fica mais fácil de entender e de processar.\n\n## Acessando por posição\n\nCada item tem um **índice**, e a contagem começa em **0**:\n\n```python\nnomes = [\"Ana\", \"Beto\", \"Carla\"]\nprint(nomes[0])   # Ana\nprint(nomes[2])   # Carla\n```\n\nÍndice negativo conta de trás para frente: `-1` é o último item, `-2` o penúltimo. É um atalho prático para pegar o fim da lista sem saber o tamanho dela.\n\n```python\nprint(nomes[-1])  # Carla\n```\n\nTentar um índice que não existe gera `IndexError`. Antes de acessar uma posição calculada, vale conferir o tamanho com `len()`.\n\n## Adicionando e removendo\n\nListas crescem e encolhem durante o programa:\n\n```python\ntarefas = [\"estudar\"]\ntarefas.append(\"treinar\")   # [\"estudar\", \"treinar\"]\ntarefas.append(\"ler\")       # [\"estudar\", \"treinar\", \"ler\"]\n\nfeita = tarefas.pop()       # retira \"ler\" e devolve\nprint(feita)                # ler\nprint(tarefas)              # [\"estudar\", \"treinar\"]\n```\n\n- `append(item)` coloca no **fim**.\n- `pop()` retira do fim **e devolve** o valor — útil quando você precisa usar o que saiu.\n- `pop(0)` retira do começo (mais lento em listas grandes).\n- `remove(item)` retira pela **primeira ocorrência do valor**.\n\n## Percorrendo com for\n\nO `for` e a lista foram feitos um para o outro:\n\n```python\nfor nome in nomes:\n    print(f\"Bom dia, {nome}!\")\n```\n\nSe você precisa da posição junto, `enumerate` entrega os dois:\n\n```python\nfor posicao, nome in enumerate(nomes):\n    print(f\"{posicao}: {nome}\")\n```\n\n## Fatiando intervalos\n\nColchetes com dois-pontos recortam um pedaço da lista — `[início:fim]`, onde o fim **não entra** no resultado:\n\n```python\nletras = [\"a\", \"b\", \"c\", \"d\", \"e\"]\nprint(letras[1:4])  # [\"b\", \"c\", \"d\"]\nprint(letras[:2])   # [\"a\", \"b\"] — do começo até 2\nprint(letras[3:])   # [\"d\", \"e\"] — de 3 até o fim\n```\n\nA fatia cria uma lista **nova**; a original continua intacta. Isso é útil para processar parte dos dados sem medo de estragar o resto.\n\n> Próximo passo: associar chaves a valores com dicionários no exercício da aula.",
+      "text": "Listas: guardar vários valores Criar listas, acessar por posição, adicionar e remover itens e percorrer com for. Uma variável, vários valores Até aqui, cada variável guardava um valor só. Mas uma turma tem vários alunos, um carrinho tem vários produtos. Para isso existe a lista : uma sequência ordenada de valores entre colchetes, separados por vírgula. A lista pode misturar tipos, mas na prática quase sempre guardamos coisas do mesmo tipo — fica mais fácil de entender e de processar. Acessando por posição Cada item tem um índice , e a contagem começa em 0 : Índice negativo conta de trás para frente: -1 é o último item, -2 o penúltimo. É um atalho prático para pegar o fim da lista sem saber o tamanho dela. Tentar um índice que não existe gera IndexError. Antes de acessar uma posição calculada, vale conferir o tamanho com len(). Adicionando e removendo Listas crescem e encolhem durante o programa: - append(item) coloca no fim . - pop() retira do fim e devolve o valor — útil quando você precisa usar o que saiu. - pop(0) retira do começo (mais lento em listas grandes). - remove(item) retira pela primeira ocorrência do valor . Percorrendo com for O for e a lista foram feitos um para o outro: Se você precisa da posição junto, enumerate entrega os dois: Fatiando intervalos Colchetes com dois-pontos recortam um pedaço da lista — [início:fim], onde o fim não entra no resultado: A fatia cria uma lista nova ; a original continua intacta. Isso é útil para processar parte dos dados sem medo de estragar o resto. Próximo passo: associar chaves a valores com dicionários no exercício da aula.",
+      "file": "content/programacao/python/py-listas.md"
     },
     "py-variaveis": {
       "id": "py-variaveis",

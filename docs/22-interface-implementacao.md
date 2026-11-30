@@ -303,7 +303,7 @@ derivado duplicado.
   da OpenAI e `pdf-parse` **sob demanda**.
 - Dados em `~/.config/Compendium/`; `template.db` copiado no 1º boot.
 - Instância única via plugin; tray atrás da feature `tray` (requer `libayatana-appindicator3`).
-- Validação: `cargo check` + `tauri dev` (sidecar health 200, UI servida, 157 aulas).
+- Validação: `cargo check` + `tauri dev` (sidecar health 200, UI servida, 160 aulas).
 
 ### Medição (dev)
 
@@ -350,7 +350,7 @@ node scripts/build-tree.mjs        # content/TREE.md
   erros; validação no navegador: acervo (catálogo → aula com markdown/highlight), progresso
   (ECharts lazy), notas (prévia Mermaid), tutor (provedor) e Obsidian (sync) — zero erros de
   console.
-- **Acervo:** 23 categorias / 54 cursos / 157 aulas válidos (`build-content --check`).
+- **Acervo:** 23 categorias / 54 cursos / 160 aulas válidos (`build-content --check`).
 - **Navegador:** catálogo, curso, aula, quiz, árvore, progresso, objetivos, notas, tutor e backup
   validados; highlight (`hljs language-python`) e Mermaid (SVG) funcionando; zero erros de
   console.
@@ -364,7 +364,7 @@ node scripts/build-tree.mjs        # content/TREE.md
   acento (`variaveis`, `programacao`) e layout mobile em 390px sem overflow; breadcrumb global com
   voltar por nível (aula → curso → categoria → raiz) e “Continuar estudando” priorizando o curso
   com progresso.
-- **Desktop:** `cargo check` + `tauri dev` (sidecar lite health 200, UI servida, 157 aulas).
+- **Desktop:** `cargo check` + `tauri dev` (sidecar lite health 200, UI servida, 160 aulas).
 
 ## 14. Decisões e trade-offs
 

@@ -169,7 +169,9 @@
           "goals": [
             "Escrever e executar os primeiros programas",
             "Dominar variáveis e tipos",
-            "Controlar fluxo com condições e laços"
+            "Controlar fluxo com condições e laços",
+            "Organizar código em funções",
+            "Guardar coleções em listas e dicionários"
           ],
           "order": 1
         },

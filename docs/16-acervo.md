@@ -134,7 +134,8 @@ API não depender de leitura de disco a cada requisição.
 4. Suba de novo (`./scripts/up.sh`) — a API recarrega o índice no boot.
 
 > Conteúdo de terceiros só entra com licença compatível e atribuição no campo `sources`
-> (ex.: CC-BY-SA). O acervo do TutorialsPoint é copyright e **não** deve ser copiado.
+> (ex.: CC-BY-SA). Textos de sites de tutoriais de terceiros são protegidos por direitos
+> autorais e **não** devem ser copiados — o acervo do Compendium é redigido do zero.
 
 ## Limitações conhecidas
 
