@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Instalação fácil do Compendium: dependências, banco, seed e build.
-# Uso: ./scripts/install.sh [--seed]   (idempotente — pode rodar de novo)
+# Instalação fácil do Compendium: dependências, acervo, banco e backend lite.
+# Uso: ./scripts/install.sh   (idempotente — pode rodar de novo)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -21,7 +21,7 @@ fi
 if [ ! -f "$ROOT/back/.env" ]; then
   cp "$ROOT/back/.env.example" "$ROOT/back/.env"
   echo "==> back/.env criado a partir do .env.example"
-  echo "    Configure sua OPENCODE_API_KEY (ou outro provedor de IA) antes de usar o chat."
+  echo "    Configure sua OPENCODE_API_KEY (ou outro provedor de IA) para usar o tutor."
 else
   echo "==> back/.env já existe — mantido."
 fi
@@ -42,15 +42,9 @@ echo "==> Sincronizando banco (prisma db push)..."
 (cd "$ROOT/back" && npx prisma db push --skip-generate >/dev/null)
 (cd "$ROOT/back" && npx prisma generate >/dev/null)
 
-# 6) Seed (usuários demo) — opcional, padrão sim
-if [ "${1:-}" != "--no-seed" ]; then
-  echo "==> Seed (admin@compendium.local / demo@compendium.local)..."
-  (cd "$ROOT/back" && npm run seed >/dev/null) || echo "    seed falhou ou já aplicado — seguindo."
-fi
-
-# 7) Build do back
-echo "==> Compilando o back..."
-(cd "$ROOT/back" && npm run build --silent >/dev/null)
+# 6) Build do backend educacional (lite: acervo, notas, tutor, Obsidian e backup)
+echo "==> Compilando o backend lite..."
+(cd "$ROOT/back" && npm run build:lite --silent >/dev/null)
 
 echo
 echo "✅ Instalação concluída."

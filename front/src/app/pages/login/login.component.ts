@@ -12,7 +12,7 @@ import { AuthService } from '../../core/auth.service';
         <div class="brand">Compendium</div>
         <h1>{{ mode() === 'login' ? 'Entrar' : 'Criar conta' }}</h1>
         <p class="muted small">
-          Assistente de investimentos — análise, carteira e renda fixa.
+          Aprendizado offline com catálogo, notas, diagramas e tutor de IA.
         </p>
 
         <form (ngSubmit)="submit()" autocomplete="on" novalidate>
@@ -99,7 +99,7 @@ import { AuthService } from '../../core/auth.service';
         }
 
         <p class="small muted" style="margin-top:18px">
-          Ferramenta educacional e analítica. Não é recomendação de investimento.
+          Plataforma de aprendizado. O acervo fica no seu computador e funciona sem internet.
         </p>
       </div>
     </div>
@@ -166,7 +166,7 @@ export class LoginComponent {
   constructor() {
     // Modo local: pula o login e vai direto ao app.
     effect(() => {
-      if (this.auth.openMode()) this.router.navigate(['/app/overview']);
+      if (this.auth.openMode()) this.router.navigate(['/app/catalog']);
     });
   }
 
@@ -202,7 +202,7 @@ export class LoginComponent {
         : this.auth.register(email, this.password, this.name.trim() || undefined);
 
     request.subscribe({
-      next: () => this.router.navigate(['/app/overview']),
+      next: () => this.router.navigate(['/app/catalog']),
       error: (err) => {
         this.error.set(err?.error?.message || 'Não foi possível entrar. Tente novamente.');
         this.loading.set(false);

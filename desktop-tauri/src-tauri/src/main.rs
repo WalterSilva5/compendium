@@ -62,7 +62,7 @@ fn main() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("falha ao construir o Compendium")
+        .expect("falha ao construir a janela do Compendium")
         .run(|app, event| {
             if let RunEvent::Exit = event {
                 if let Some(state) = app.try_state::<SidecarState>() {

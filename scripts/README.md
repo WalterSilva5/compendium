@@ -1,6 +1,7 @@
 # Scripts
 
-- `up.sh` — sobe a API (porta 3000, em background) e o frontend (porta 4200) no ambiente local.
+- `install.sh` — dependências, `.env`, acervo, banco e build do backend **lite**.
+- `up.sh` — sobe a API **lite** (porta 3000, em background) e o frontend (porta 4200) no ambiente local.
 - `build-desktop.sh` — **descontinuado** (Electron removido): aponta para o caminho nativo `build-tauri.sh`.
 - `build-tauri.sh` — prepara o app Tauri (principal): acervo, Angular, NestJS **lite**, template do SQLite, CLI e ícones.
 - `compendium-desktop.sh` — lançador do app Tauri (atalho KDE); resolve release/debug e valida `dist-lite`, UI e `template.db`.

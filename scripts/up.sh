@@ -9,9 +9,9 @@ node "$ROOT/scripts/build-content.mjs" >/dev/null
 
 echo "▶ banco SQLite (back/prisma/dev.db) — sem servidor externo"
 
-echo "▶ API (porta 3000, em background → /tmp/compendium-api.log)"
+echo "▶ API lite (porta 3000, em background → /tmp/compendium-api.log)"
 cd back
-nohup node dist/main > /tmp/compendium-api.log 2>&1 &
+PORT=3000 nohup node dist-lite/main-lite.js > /tmp/compendium-api.log 2>&1 &
 cd "$ROOT"
 
 echo "▶ frontend (porta 4200)"

@@ -15,8 +15,8 @@
   "bundle": {
     "active": true,
     "targets": ["appimage", "deb"],
-    "shortDescription": "Compendium — acervo de estudo offline",
-    "longDescription": "Compendium — acervo de estudo offline: UI Angular servida pelo backend NestJS lite (sidecar) na mesma origem, com banco SQLite e conteúdo no diretório do usuário.",
+    "shortDescription": "Compendium — plataforma de aprendizado offline com tutor de IA",
+    "longDescription": "Compendium — plataforma de aprendizado offline: catálogo de aulas, progresso, objetivos, notas com diagramas e tutor de IA. UI Angular servida pelo backend NestJS lite (sidecar) na mesma origem, com banco SQLite e conteúdo no diretório do usuário.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

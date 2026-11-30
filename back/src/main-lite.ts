@@ -48,7 +48,7 @@ async function bootstrap() {
 
   const config = new DocumentBuilder()
     .setTitle('Compendium')
-    .setDescription('Assistente de investimentos — API (lite: catálogo, progresso, backup)')
+    .setDescription('Plataforma de aprendizado — API (catálogo, progresso, notas, tutor, Obsidian e backup)')
     .setVersion('0.1.0')
     .addBearerAuth()
     .build();
@@ -58,7 +58,7 @@ async function bootstrap() {
   // bootstrap segue o main.ts.
   const port = Number(process.env.PORT || 9778);
 
-  // Em produção/Electron o próprio NestJS serve o build do Angular na mesma
+  // No desktop Tauri o próprio NestJS serve o build do Angular na mesma
   // origem (API + UI na mesma porta). Em dev o `ng serve` usa proxy para
   // /api; se o build não existir, o site segue só API.
   const uiDir = process.env.UI_DIR

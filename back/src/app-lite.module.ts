@@ -14,21 +14,18 @@ import { ObsidianModule } from './modules/obsidian/obsidian.module';
 import { TutorModule } from './modules/tutor/tutor.module';
 
 /**
- * Variante enxuta do AppModule para o desktop: serve o Compendium
- * (catálogo, progresso, metas, métricas), backup e health, sem carregar
- * os módulos de investimento (ai, market, insights, paper, scheduler,
- * banking, finance, ...).
+ * Módulos do produto educacional: acervo, notas, tutor, Obsidian e backup.
+ * Nenhum módulo de investimento é carregado neste processo.
  *
  * Reproduz a infra global do AppModule: env via ConfigModule, cron do
  * agendador (o BackupScheduler registra o `@Cron` horário do backup,
  * que se auto-respeita ENABLE_CRON/backup.enabled), rate limit global
  * via ThrottlerGuard e Prisma/Common como módulos globais.
  *
- * Sem AuthModule: em modo local (AUTH_ENABLED=false, padrão) o
- * JwtAuthGuard libera a requisição antes de acionar o passport, sem
- * estratégia JWT registrada, e o TenantGuard/LocalModeService
- * garantem o usuário/tenant `local`. O modo com contas
- * (AUTH_ENABLED=true) segue pelo AppModule completo.
+ * Sem AuthModule: o produto roda em modo local (AUTH_ENABLED=false,
+ * padrão), o JwtAuthGuard libera a requisição antes de acionar o passport
+ * e o TenantGuard/LocalModeService garantem o usuário/tenant `local`.
+ * O backend completo (`dist/main`) é legado e mantém o AuthModule.
  */
 @Module({
   imports: [

@@ -86,7 +86,7 @@ back_test() {
 }
 
 back_build() {
-  (cd "$WORKTREE/back" && npm run build) >"$LOG_DIR/back-build.log" 2>&1
+  (cd "$WORKTREE/back" && npm run build:lite) >"$LOG_DIR/back-build.log" 2>&1
 }
 
 front_deps() {
@@ -129,7 +129,7 @@ if [ "$BACK_STATUS" = "ok" ]; then
 fi
 
 if [ "$BACK_STATUS" = "ok" ]; then
-  echo "▶ back: npm run build"
+  echo "▶ back: npm run build:lite"
   if ! back_build; then
     BACK_STATUS="falha no build"
     echo "  ✖ build do back falhou"
@@ -183,7 +183,7 @@ Regras RÍGIDAS (obrigatórias):
 - PROIBIDO alterar package.json para "consertar" dependências downgradeando/upgradando sem motivo claro.
 - PROIBIDO apagar testes para fazer passarem; se o teste estiver certo, o código é que deve mudar.
 - Não inicie servidores (npm start / ng serve).
-Após corrigir, rode: cd back && npm test && npm run build, e depois cd ../front && npm run build.
+Após corrigir, rode: cd back && npm test && npm run build:lite, e depois cd ../front && npm run build.
 Reporte ao final: causa raiz, arquivos alterados e resultado dos comandos.
 EOF
 )"
