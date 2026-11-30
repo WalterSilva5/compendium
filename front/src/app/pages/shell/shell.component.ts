@@ -1,8 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { DrawerModule } from 'primeng/drawer';
+import { filter } from 'rxjs';
+import { CatalogContextService } from '../../core/catalog-context.service';
+import { TreeResponse } from '../../core/catalog.types';
 
 interface NavItem {
   path: string;
@@ -15,9 +18,16 @@ interface NavGroup {
   items: NavItem[];
 }
 
+interface Breadcrumb {
+  label: string;
+  link: string;
+  queryParams?: Record<string, string>;
+}
+
 /**
  * Shell do produto educacional. O menu cobre apenas o acervo e o backup;
  * workspace, notificações e conta não fazem parte do Compendium local-first.
+ * O breadcrumb do topo mostra a posição atual na árvore do acervo.
  */
 @Component({
   selector: 'app-shell',
@@ -44,6 +54,30 @@ interface NavGroup {
       </aside>
 
       <main class="content">
+        @if (showContext()) {
+          <nav class="context-bar" aria-label="Navegação por posição na árvore">
+            @if (parentLink(); as parent) {
+              <a
+                class="context-back"
+                [routerLink]="parent.link"
+                [queryParams]="parent.queryParams"
+                aria-label="Voltar um nível"
+              >
+                <i class="pi pi-arrow-left" aria-hidden="true"></i>
+              </a>
+            }
+            <div class="context-crumbs">
+              @for (crumb of breadcrumbs(); track crumb.label; let last = $last) {
+                @if (!last) {
+                  <a [routerLink]="crumb.link" [queryParams]="crumb.queryParams">{{ crumb.label }}</a>
+                  <i class="pi pi-angle-right context-sep" aria-hidden="true"></i>
+                } @else {
+                  <span class="context-current" aria-current="page">{{ crumb.label }}</span>
+                }
+              }
+            </div>
+          </nav>
+        }
         <router-outlet />
       </main>
     </div>
@@ -84,8 +118,21 @@ interface NavGroup {
   `,
 })
 export class ShellComponent {
+  private readonly router = inject(Router);
+  private readonly catalog = inject(CatalogContextService);
+
   readonly drawer = signal(false);
   readonly dark = signal(localStorage.getItem('compendium.theme') !== 'light');
+  private readonly currentUrl = signal(this.router.url);
+
+  readonly breadcrumbs = computed(() =>
+    this.buildBreadcrumbs(this.currentUrl(), this.catalog.tree()),
+  );
+  readonly showContext = computed(() => this.breadcrumbs().length > 1);
+  readonly parentLink = computed<Breadcrumb | null>(() => {
+    const crumbs = this.breadcrumbs();
+    return crumbs.length > 1 ? crumbs[crumbs.length - 2] : null;
+  });
 
   readonly navGroups: NavGroup[] = [
     {
@@ -107,6 +154,10 @@ export class ShellComponent {
 
   constructor() {
     this.applyTheme();
+    this.catalog.load();
+    this.router.events
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .subscribe((event) => this.currentUrl.set(event.urlAfterRedirects));
   }
 
   toggleDark() {
@@ -117,5 +168,73 @@ export class ShellComponent {
 
   private applyTheme() {
     document.documentElement.classList.toggle('app-dark', this.dark());
+  }
+
+  private buildBreadcrumbs(url: string, tree: TreeResponse | null): Breadcrumb[] {
+    const parsed = this.router.parseUrl(url);
+    const segments = parsed.root.children['primary']?.segments.map((segment) => segment.path) ?? [];
+    if (segments[0] !== 'app') return [];
+
+    const query = parsed.queryParams;
+    const categoryId = typeof query['category'] === 'string' ? query['category'] : null;
+    const courseId = typeof query['course'] === 'string' ? query['course'] : null;
+
+    if (segments[1] === 'tree') {
+      const crumbs: Breadcrumb[] = [{ label: 'Árvore de conteúdos', link: '/app/tree' }];
+      const category = tree?.categories.find((item) => item.id === categoryId) ?? null;
+      if (categoryId) {
+        crumbs.push({
+          label: category?.label ?? this.titleize(categoryId),
+          link: '/app/tree',
+          queryParams: { category: categoryId },
+        });
+      }
+      if (categoryId && courseId) {
+        const course = category?.courses.find((item) => item.id === courseId) ?? null;
+        crumbs.push({
+          label: course?.label ?? this.titleize(courseId),
+          link: '/app/tree',
+          queryParams: { category: categoryId, course: courseId },
+        });
+      }
+      return crumbs;
+    }
+
+    if (segments[1] !== 'catalog') return [];
+
+    const categoryKey = segments[2] || null;
+    const courseKey = segments[3] || null;
+    const lessonKey = segments[4] || null;
+    const category = tree?.categories.find((item) => item.id === categoryKey) ?? null;
+    const course = category?.courses.find((item) => item.id === courseKey) ?? null;
+    const lesson = course?.lessons.find((item) => item.id === lessonKey) ?? null;
+
+    const crumbs: Breadcrumb[] = [{ label: 'Aprender', link: '/app/catalog' }];
+    if (categoryKey) {
+      crumbs.push({
+        label: category?.label ?? this.titleize(categoryKey),
+        link: '/app/tree',
+        queryParams: { category: categoryKey },
+      });
+    }
+    if (categoryKey && courseKey) {
+      crumbs.push({
+        label: course?.label ?? this.titleize(courseKey),
+        link: `/app/catalog/${categoryKey}/${courseKey}`,
+      });
+    }
+    if (categoryKey && courseKey && lessonKey) {
+      crumbs.push({
+        label: lesson?.title ?? this.titleize(lessonKey),
+        link: `/app/catalog/${categoryKey}/${courseKey}/${lessonKey}`,
+      });
+    }
+    return crumbs;
+  }
+
+  private titleize(value: string): string {
+    return value
+      .replace(/[-_]+/g, ' ')
+      .replace(/\b\w/g, (letter) => letter.toUpperCase());
   }
 }

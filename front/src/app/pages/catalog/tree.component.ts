@@ -1,8 +1,8 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
-import { ApiService } from '../../core/api.service';
-import { TreeCategory, TreeCourse, TreeLesson, TreeResponse } from '../../core/catalog.types';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { CatalogContextService } from '../../core/catalog-context.service';
+import { TreeCategory, TreeCourse, TreeLesson } from '../../core/catalog.types';
 
 type TreeMode = 'categories' | 'courses' | 'lessons';
 type ResultKind = 'category' | 'course' | 'lesson';
@@ -30,15 +30,17 @@ function matches(value: string, term: string): boolean {
 
 /**
  * Navegador do acervo em três níveis (categoria → curso → aula).
- * A árvore completa não é despejada de uma vez: cada nível mostra apenas os
- * itens daquele contexto, com busca global e breadcrumb para voltar.
+ *
+ * A coluna esquerda é a árvore persistente; a direita mostra o nível atual.
+ * A posição fica nos query params (`?category=...&course=...`), o que mantém
+ * o breadcrumb global, o botão voltar e o histórico do navegador em sincronia.
  */
 @Component({
   selector: 'app-tree',
   imports: [FormsModule, RouterLink],
   template: `
     <h1 class="page-title">Árvore de conteúdos</h1>
-    <p class="page-sub">Navegue por categoria, curso e aula — um nível de cada vez.</p>
+    <p class="page-sub">Navegue pela árvore ao lado ou use a busca. Cada nível mostra apenas o que importa.</p>
 
     @if (data(); as tree) {
       <div class="tree-search">
@@ -57,181 +59,247 @@ function matches(value: string, term: string): boolean {
         }
       </div>
 
-      @if (filter().trim()) {
-        <section class="tree-results" aria-label="Resultados da busca">
-          <div class="tree-results-head">
-            <h2>Resultados</h2>
-            <span class="muted small">{{ resultsTotal() }} item(ns)</span>
+      <div class="tree-browser">
+        <aside class="tree-nav" aria-label="Árvore de navegação">
+          <div class="tree-nav-head">
+            <strong>Navegar</strong>
+            <span class="muted small">{{ tree.categories.length }} categorias</span>
           </div>
 
-          @for (
-            result of visibleResults();
-            track result.kind + '-' + result.category.id + '-' + (result.course?.id || '') + '-' + (result.lesson?.id || '')
-          ) {
-            <button type="button" class="tree-result" (click)="openResult(result)">
-              <span class="tree-emoji">{{ result.emoji }}</span>
-              <span class="tree-result-body">
-                <span class="tree-result-title">{{ result.label }}</span>
-                <span class="muted small">{{ result.meta }}</span>
-              </span>
-              <span class="tree-type">
-                {{ result.kind === 'category' ? 'categoria' : result.kind === 'course' ? 'curso' : 'aula' }}
-              </span>
-              <i class="pi pi-arrow-right" aria-hidden="true"></i>
-            </button>
-          } @empty {
-            <div class="tree-empty">
-              <i class="pi pi-search" aria-hidden="true"></i>
-              <strong>Nenhum resultado para “{{ query }}”</strong>
-              <span class="muted small">Tente outro termo ou limpe a busca para navegar pelas categorias.</span>
-              <button type="button" class="btn secondary" (click)="clearSearch()">Limpar busca</button>
-            </div>
-          }
+          <button
+            type="button"
+            class="tree-nav-root"
+            [class.active]="!categoryId()"
+            (click)="backToCategories()"
+          >
+            <i class="pi pi-th-large" aria-hidden="true"></i> Todas as categorias
+          </button>
 
-          @if (resultsTotal() > visibleResults().length) {
-            <p class="muted small">
-              Mostrando {{ visibleResults().length }} de {{ resultsTotal() }}. Refine a busca para ver menos itens.
-            </p>
-          }
-        </section>
-      } @else {
-        @switch (mode()) {
-          @case ('categories') {
-            <div class="tree-stats">
-              <span><strong>{{ tree.categories.length }}</strong> categorias</span>
-              <span><strong>{{ courseCount() }}</strong> cursos</span>
-              <span><strong>{{ tree.totals.total }}</strong> aulas</span>
-              <span><strong>{{ tree.totals.completed }}</strong> concluídas · {{ tree.totals.percent }}%</span>
-              <span>~{{ tree.totals.minutesTotal }} min</span>
+          @for (cat of tree.categories; track cat.id) {
+            <div class="tree-nav-row">
+              <button
+                type="button"
+                class="tree-nav-toggle"
+                (click)="toggleCategory(cat)"
+                [attr.aria-expanded]="expanded().has(cat.id)"
+                [attr.aria-label]="'Expandir ' + cat.label"
+              >
+                <i
+                  class="pi"
+                  [class.pi-chevron-right]="!expanded().has(cat.id)"
+                  [class.pi-chevron-down]="expanded().has(cat.id)"
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <button
+                type="button"
+                class="tree-nav-label"
+                [class.active]="categoryId() === cat.id"
+                (click)="selectCategory(cat)"
+              >
+                <span class="tree-emoji">{{ cat.emoji }}</span>
+                <span class="tree-nav-text">{{ cat.label }}</span>
+                <span class="tree-nav-count">{{ cat.courses.length }}</span>
+              </button>
             </div>
 
-            @if (continueLesson(); as next) {
-              <div class="tree-continue">
-                <div>
-                  <span class="muted small">Continuar estudando</span>
-                  <strong>{{ next.lesson.title }}</strong>
-                  <span class="muted small">{{ next.category.label }} · {{ next.course.label }}</span>
-                </div>
-                <a class="btn" [routerLink]="['/app/catalog', next.category.id, next.course.id, next.lesson.id]">
-                  <i class="pi pi-play" aria-hidden="true"></i> Continuar
-                </a>
-              </div>
-            }
-
-            <div class="tree-grid">
-              @for (category of categoryCards(); track category.id) {
+            @if (expanded().has(cat.id)) {
+              @for (course of cat.courses; track course.id) {
                 <button
                   type="button"
-                  class="tree-card"
-                  (click)="selectCategory(category)"
-                  [attr.aria-label]="'Abrir categoria ' + category.label"
+                  class="tree-nav-course"
+                  [class.active]="courseId() === course.id"
+                  (click)="selectCourse(cat, course)"
                 >
-                  <span class="tree-card-top">
-                    <span class="tree-emoji">{{ category.emoji }}</span>
-                    <span class="tree-card-count">{{ category.courses.length }} cursos</span>
-                  </span>
-                  <strong>{{ category.label }}</strong>
-                  <span class="tree-card-desc">{{ category.description }}</span>
-                  <span class="tree-card-meta">
-                    {{ category.completed }}/{{ category.total }} aulas · {{ category.percent }}% · ~{{ category.minutesTotal }} min
-                  </span>
-                  <span class="progress">
-                    <span class="progress-fill" [style.width.%]="category.percent"></span>
-                  </span>
+                  <span class="tree-emoji">{{ course.emoji }}</span>
+                  <span class="tree-nav-text">{{ course.label }}</span>
+                  @if (course.completed > 0) {
+                    <span class="tree-nav-count">{{ course.percent }}%</span>
+                  }
                 </button>
               }
-            </div>
-          }
-
-          @case ('courses') {
-            @if (category(); as cat) {
-              <button type="button" class="tree-back" (click)="backToCategories()">
-                <i class="pi pi-arrow-left" aria-hidden="true"></i> Categorias
-              </button>
-
-              <div class="tree-head">
-                <span class="tree-emoji">{{ cat.emoji }}</span>
-                <div>
-                  <h2>{{ cat.label }}</h2>
-                  <p class="muted small">{{ cat.description }}</p>
-                  <span class="tree-card-meta">
-                    {{ cat.courses.length }} cursos · {{ cat.completed }}/{{ cat.total }} aulas · {{ cat.percent }}%
-                  </span>
-                </div>
-              </div>
-
-              <div class="tree-grid">
-                @for (course of courseCards(); track course.id) {
-                  <button
-                    type="button"
-                    class="tree-card"
-                    (click)="selectCourse(course)"
-                    [attr.aria-label]="'Abrir curso ' + course.label"
-                  >
-                    <span class="tree-card-top">
-                      <span class="tree-emoji">{{ course.emoji }}</span>
-                      <span class="tree-card-count">{{ course.total }} aulas</span>
-                    </span>
-                    <strong>{{ course.label }}</strong>
-                    <span class="tree-card-desc">{{ course.tagline }}</span>
-                    <span class="tree-card-meta">
-                      {{ course.completed }}/{{ course.total }} · {{ course.percent }}% · ~{{ course.minutesTotal }} min
-                    </span>
-                    <span class="progress">
-                      <span class="progress-fill" [style.width.%]="course.percent"></span>
-                    </span>
-                  </button>
-                }
-              </div>
             }
           }
+        </aside>
 
-          @case ('lessons') {
-            @if (course(); as co) {
-              @if (category(); as cat) {
-                <button type="button" class="tree-back" (click)="backToCourses()">
-                  <i class="pi pi-arrow-left" aria-hidden="true"></i> {{ cat.label }}
+        <section class="tree-main">
+          @if (filter().trim()) {
+            <section class="tree-results" aria-label="Resultados da busca">
+              <div class="tree-results-head">
+                <h2>Resultados</h2>
+                <span class="muted small">{{ resultsTotal() }} item(ns)</span>
+              </div>
+
+              @for (
+                result of visibleResults();
+                track result.kind + '-' + result.category.id + '-' + (result.course?.id || '') + '-' + (result.lesson?.id || '')
+              ) {
+                <button type="button" class="tree-result" (click)="openResult(result)">
+                  <span class="tree-emoji">{{ result.emoji }}</span>
+                  <span class="tree-result-body">
+                    <span class="tree-result-title">{{ result.label }}</span>
+                    <span class="muted small">{{ result.meta }}</span>
+                  </span>
+                  <span class="tree-type">
+                    {{ result.kind === 'category' ? 'categoria' : result.kind === 'course' ? 'curso' : 'aula' }}
+                  </span>
+                  <i class="pi pi-arrow-right" aria-hidden="true"></i>
                 </button>
+              } @empty {
+                <div class="tree-empty">
+                  <i class="pi pi-search" aria-hidden="true"></i>
+                  <strong>Nenhum resultado para “{{ query }}”</strong>
+                  <span class="muted small">Tente outro termo ou limpe a busca para navegar pela árvore.</span>
+                  <button type="button" class="btn secondary" (click)="clearSearch()">Limpar busca</button>
+                </div>
+              }
 
-                <div class="tree-head">
-                  <span class="tree-emoji">{{ co.emoji }}</span>
-                  <div>
-                    <h2>{{ co.label }}</h2>
-                    <p class="muted small">{{ co.tagline }}</p>
-                    <span class="tree-card-meta">
-                      {{ co.completed }}/{{ co.total }} aulas · {{ co.percent }}% · ~{{ co.minutesTotal }} min
-                    </span>
-                  </div>
-                  @if (nextInCourse(); as next) {
-                    <a class="btn" [routerLink]="lessonLink(next)">
+              @if (resultsTotal() > visibleResults().length) {
+                <p class="muted small">
+                  Mostrando {{ visibleResults().length }} de {{ resultsTotal() }}. Refine a busca para ver menos itens.
+                </p>
+              }
+            </section>
+          } @else {
+            @switch (mode()) {
+              @case ('categories') {
+                <div class="tree-stats">
+                  <span><strong>{{ tree.categories.length }}</strong> categorias</span>
+                  <span><strong>{{ courseCount() }}</strong> cursos</span>
+                  <span><strong>{{ tree.totals.total }}</strong> aulas</span>
+                  <span><strong>{{ tree.totals.completed }}</strong> concluídas · {{ tree.totals.percent }}%</span>
+                  <span>~{{ tree.totals.minutesTotal }} min</span>
+                </div>
+
+                @if (continueLesson(); as next) {
+                  <div class="tree-continue">
+                    <div>
+                      <span class="muted small">Continuar estudando</span>
+                      <strong>{{ next.lesson.title }}</strong>
+                      <span class="muted small">{{ next.category.label }} · {{ next.course.label }}</span>
+                    </div>
+                    <a class="btn" [routerLink]="['/app/catalog', next.category.id, next.course.id, next.lesson.id]">
                       <i class="pi pi-play" aria-hidden="true"></i> Continuar
                     </a>
+                  </div>
+                }
+
+                <div class="tree-grid">
+                  @for (category of categoryCards(); track category.id) {
+                    <button
+                      type="button"
+                      class="tree-card"
+                      (click)="selectCategory(category)"
+                      [attr.aria-label]="'Abrir categoria ' + category.label"
+                    >
+                      <span class="tree-card-top">
+                        <span class="tree-emoji">{{ category.emoji }}</span>
+                        <span class="tree-card-count">{{ category.courses.length }} cursos</span>
+                      </span>
+                      <strong>{{ category.label }}</strong>
+                      <span class="tree-card-desc">{{ category.description }}</span>
+                      <span class="tree-card-meta">
+                        {{ category.completed }}/{{ category.total }} aulas · {{ category.percent }}% · ~{{ category.minutesTotal }} min
+                      </span>
+                      <span class="progress">
+                        <span class="progress-fill" [style.width.%]="category.percent"></span>
+                      </span>
+                    </button>
                   }
                 </div>
+              }
 
-                <ol class="tree-lessons">
-                  @for (lesson of co.lessons; track lesson.id; let i = $index) {
-                    <li>
-                      <a [routerLink]="lessonLink(lesson)">
-                        <span class="tree-lesson-index">{{ i + 1 }}</span>
-                        <span class="tree-emoji">{{ lesson.emoji }}</span>
-                        <span class="tree-lesson-body">
-                          <strong>{{ lesson.title }}</strong>
-                          <span class="muted small">{{ lesson.level }} · {{ lesson.minutes }} min</span>
+              @case ('courses') {
+                @if (category(); as cat) {
+                  <button type="button" class="tree-back" (click)="backToCategories()">
+                    <i class="pi pi-arrow-left" aria-hidden="true"></i> Categorias
+                  </button>
+
+                  <div class="tree-head">
+                    <span class="tree-emoji">{{ cat.emoji }}</span>
+                    <div>
+                      <h2>{{ cat.label }}</h2>
+                      <p class="muted small">{{ cat.description }}</p>
+                      <span class="tree-card-meta">
+                        {{ cat.courses.length }} cursos · {{ cat.completed }}/{{ cat.total }} aulas · {{ cat.percent }}%
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="tree-grid">
+                    @for (course of courseCards(); track course.id) {
+                      <button
+                        type="button"
+                        class="tree-card"
+                        (click)="selectCourse(cat, course)"
+                        [attr.aria-label]="'Abrir curso ' + course.label"
+                      >
+                        <span class="tree-card-top">
+                          <span class="tree-emoji">{{ course.emoji }}</span>
+                          <span class="tree-card-count">{{ course.total }} aulas</span>
                         </span>
-                        @if (lesson.completed) {
-                          <span class="badge ok">concluída</span>
-                        }
-                        <i class="pi pi-arrow-right tree-lesson-arrow" aria-hidden="true"></i>
-                      </a>
-                    </li>
+                        <strong>{{ course.label }}</strong>
+                        <span class="tree-card-desc">{{ course.tagline }}</span>
+                        <span class="tree-card-meta">
+                          {{ course.completed }}/{{ course.total }} · {{ course.percent }}% · ~{{ course.minutesTotal }} min
+                        </span>
+                        <span class="progress">
+                          <span class="progress-fill" [style.width.%]="course.percent"></span>
+                        </span>
+                      </button>
+                    }
+                  </div>
+                }
+              }
+
+              @case ('lessons') {
+                @if (course(); as co) {
+                  @if (category(); as cat) {
+                    <button type="button" class="tree-back" (click)="backToCourses()">
+                      <i class="pi pi-arrow-left" aria-hidden="true"></i> {{ cat.label }}
+                    </button>
+
+                    <div class="tree-head">
+                      <span class="tree-emoji">{{ co.emoji }}</span>
+                      <div>
+                        <h2>{{ co.label }}</h2>
+                        <p class="muted small">{{ co.tagline }}</p>
+                        <span class="tree-card-meta">
+                          {{ co.completed }}/{{ co.total }} aulas · {{ co.percent }}% · ~{{ co.minutesTotal }} min
+                        </span>
+                      </div>
+                      @if (nextInCourse(); as next) {
+                        <a class="btn" [routerLink]="lessonLink(next)">
+                          <i class="pi pi-play" aria-hidden="true"></i> Continuar
+                        </a>
+                      }
+                    </div>
+
+                    <ol class="tree-lessons">
+                      @for (lesson of co.lessons; track lesson.id; let i = $index) {
+                        <li>
+                          <a [routerLink]="lessonLink(lesson)">
+                            <span class="tree-lesson-index">{{ i + 1 }}</span>
+                            <span class="tree-emoji">{{ lesson.emoji }}</span>
+                            <span class="tree-lesson-body">
+                              <strong>{{ lesson.title }}</strong>
+                              <span class="muted small">{{ lesson.level }} · {{ lesson.minutes }} min</span>
+                            </span>
+                            @if (lesson.completed) {
+                              <span class="badge ok">concluída</span>
+                            }
+                            <i class="pi pi-arrow-right tree-lesson-arrow" aria-hidden="true"></i>
+                          </a>
+                        </li>
+                      }
+                    </ol>
                   }
-                </ol>
+                }
               }
             }
           }
-        }
-      }
+        </section>
+      </div>
     } @else if (error()) {
       <div class="tree-empty">
         <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
@@ -248,29 +316,24 @@ function matches(value: string, term: string): boolean {
   `,
 })
 export class TreeComponent {
-  private readonly api = inject(ApiService);
+  private readonly context = inject(CatalogContextService);
+  private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
-  readonly data = signal<TreeResponse | null>(null);
-  readonly error = signal<string | null>(null);
+  readonly data = this.context.tree;
+  readonly error = this.context.error;
   readonly filter = signal('');
-  readonly mode = signal<TreeMode>('categories');
-  readonly selectedCategoryId = signal<string | null>(null);
-  readonly selectedCourseId = signal<string | null>(null);
+  readonly expanded = signal<Set<string>>(new Set());
+  readonly categoryId = signal<string | null>(null);
+  readonly courseId = signal<string | null>(null);
 
   query = '';
 
-  readonly category = computed<TreeCategory | null>(() => {
-    const id = this.selectedCategoryId();
-    if (!id) return null;
-    return this.data()?.categories.find((category) => category.id === id) ?? null;
-  });
-
-  readonly course = computed<TreeCourse | null>(() => {
-    const id = this.selectedCourseId();
-    if (!id) return null;
-    return this.category()?.courses.find((course) => course.id === id) ?? null;
-  });
+  readonly category = computed(() => this.context.category(this.categoryId()));
+  readonly course = computed(() => this.context.course(this.categoryId(), this.courseId()));
+  readonly mode = computed<TreeMode>(() =>
+    this.course() ? 'lessons' : this.category() ? 'courses' : 'categories',
+  );
 
   readonly courseCount = computed(() =>
     (this.data()?.categories ?? []).reduce((total, category) => total + category.courses.length, 0),
@@ -386,42 +449,62 @@ export class TreeComponent {
   readonly visibleResults = computed(() => this.results().slice(0, 60));
 
   constructor() {
-    this.load();
+    this.context.load();
+    this.route.queryParamMap.subscribe((params) => {
+      const categoryId = params.get('category');
+      const courseId = params.get('course');
+      this.categoryId.set(categoryId);
+      this.courseId.set(categoryId ? courseId : null);
+      if (categoryId) {
+        this.expanded.update((current) => new Set(current).add(categoryId));
+      }
+    });
   }
 
   load() {
-    this.error.set(null);
-    this.api.get<TreeResponse>('/catalog/tree').subscribe({
-      next: (response) => this.data.set(response),
-      error: () => this.error.set('Não foi possível carregar a árvore de conteúdos.'),
+    this.context.load(true);
+  }
+
+  toggleCategory(category: TreeCategory) {
+    this.expanded.update((current) => {
+      const next = new Set(current);
+      if (next.has(category.id)) next.delete(category.id);
+      else next.add(category.id);
+      return next;
     });
   }
 
   selectCategory(category: TreeCategory) {
-    this.selectedCategoryId.set(category.id);
-    this.selectedCourseId.set(null);
-    this.mode.set('courses');
+    this.expanded.update((current) => new Set(current).add(category.id));
     this.clearSearch();
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { category: category.id },
+    });
     this.scrollTop();
   }
 
-  selectCourse(course: TreeCourse) {
-    this.selectedCourseId.set(course.id);
-    this.mode.set('lessons');
+  selectCourse(category: TreeCategory, course: TreeCourse) {
+    this.expanded.update((current) => new Set(current).add(category.id));
     this.clearSearch();
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { category: category.id, course: course.id },
+    });
     this.scrollTop();
   }
 
   backToCategories() {
-    this.selectedCategoryId.set(null);
-    this.selectedCourseId.set(null);
-    this.mode.set('categories');
+    void this.router.navigate([], { relativeTo: this.route, queryParams: {} });
     this.scrollTop();
   }
 
   backToCourses() {
-    this.selectedCourseId.set(null);
-    this.mode.set('courses');
+    const categoryId = this.categoryId();
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: categoryId ? { category: categoryId } : {},
+    });
     this.scrollTop();
   }
 
@@ -431,8 +514,8 @@ export class TreeComponent {
   }
 
   openResult(result: SearchResult) {
-    this.clearSearch();
     if (result.kind === 'lesson' && result.course && result.lesson) {
+      this.clearSearch();
       void this.router.navigate([
         '/app/catalog',
         result.category.id,
@@ -442,15 +525,12 @@ export class TreeComponent {
       return;
     }
 
-    this.selectedCategoryId.set(result.category.id);
     if (result.kind === 'course' && result.course) {
-      this.selectedCourseId.set(result.course.id);
-      this.mode.set('lessons');
-    } else {
-      this.selectedCourseId.set(null);
-      this.mode.set('courses');
+      this.selectCourse(result.category, result.course);
+      return;
     }
-    this.scrollTop();
+
+    this.selectCategory(result.category);
   }
 
   lessonLink(lesson: TreeLesson): string[] {

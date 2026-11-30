@@ -162,7 +162,11 @@ A navegação de aprendizado ficou assim:
 ### 5.4 Árvore — `/app/tree`
 
 - Navegação em **drill-down**: categoria → curso → aula, um nível de cada vez.
-- Cards de categoria/curso com descrição, progresso e atalho; breadcrumb e botão de voltar.
+- **Coluna esquerda persistente** com a árvore de categorias/cursos, expansão e item ativo.
+- Estado nos **query params** (`?category=programacao&course=python`): deep link, histórico do
+  navegador e breadcrumb global em sincronia.
+- **Breadcrumb global no topo do shell** (Acervo → categoria → curso → aula) com **botão de
+  voltar para o nível anterior**: aula → curso → categoria → raiz.
 - Busca global por categoria, curso ou aula, sem acento (ex.: `programacao` acha “Programação”),
   com resultados em lista e tipo do item.
 - “Continuar estudando” retoma o curso com maior progresso que ainda tenha aula pendente.
@@ -356,8 +360,9 @@ node scripts/build-tree.mjs        # content/TREE.md
   (`/api/health` → `authEnabled:false`) e `/app/login` cai direto no catálogo.
 - **Tema desk:** dark e light verificados em Chrome headless; botão primário verde com texto
   `#04110a`, cards `#0e1622`, marcador de título verde e gráficos escuros.
-- **Árvore de conteúdos:** drill-down categoria → curso → aula, busca sem acento (`variaveis`,
-  `programacao`) e layout mobile em 390px sem overflow; “Continuar estudando” prioriza o curso
+- **Árvore de conteúdos:** drill-down categoria → curso → aula, coluna de navegação, busca sem
+  acento (`variaveis`, `programacao`) e layout mobile em 390px sem overflow; breadcrumb global com
+  voltar por nível (aula → curso → categoria → raiz) e “Continuar estudando” priorizando o curso
   com progresso.
 - **Desktop:** `cargo check` + `tauri dev` (sidecar lite health 200, UI servida, 157 aulas).
 
