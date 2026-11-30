@@ -25,7 +25,7 @@ interface NavGroup {
   template: `
     <header class="topbar">
       <p-button icon="pi pi-bars" [text]="true" (onClick)="drawer.set(true)" ariaLabel="Abrir menu" />
-      <div class="logo">Compendium</div>
+      <div class="logo">Comp<span>endium</span></div>
       <div class="grow"></div>
       <p-button
         [icon]="dark() ? 'pi pi-sun' : 'pi pi-moon'"
@@ -37,7 +37,7 @@ interface NavGroup {
 
     <div class="layout">
       <aside class="sidebar desktop">
-        <div class="logo">Compendium</div>
+        <div class="logo">Comp<span>endium</span></div>
         <ng-container *ngTemplateOutlet="navBlock" />
         <div class="spacer"></div>
         <div class="who">Aprendizado offline</div>
@@ -55,7 +55,7 @@ interface NavGroup {
       styleClass="mobile-drawer"
     >
       <aside class="sidebar" style="height:100%">
-        <div class="logo">Compendium</div>
+        <div class="logo">Comp<span>endium</span></div>
         <ng-container *ngTemplateOutlet="navBlock" />
         <div class="spacer"></div>
         <div class="who">Aprendizado offline</div>
@@ -85,7 +85,7 @@ interface NavGroup {
 })
 export class ShellComponent {
   readonly drawer = signal(false);
-  readonly dark = signal(localStorage.getItem('compendium.theme') === 'dark');
+  readonly dark = signal(localStorage.getItem('compendium.theme') !== 'light');
 
   readonly navGroups: NavGroup[] = [
     {

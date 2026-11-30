@@ -51,13 +51,13 @@ export function chartPalette(): ChartPalette {
   if (isDarkTheme()) {
     return {
       dark: true,
-      text: '#cbd5e1',
-      muted: '#93a1b8',
-      axisLine: '#24314d',
-      splitLine: 'rgba(148, 163, 184, 0.12)',
-      primary: '#5b9bff',
-      areaTop: 'rgba(91, 155, 255, 0.22)',
-      areaBottom: 'rgba(91, 155, 255, 0.01)',
+      text: '#e6edf7',
+      muted: '#8ba0b8',
+      axisLine: '#223047',
+      splitLine: '#1a2638',
+      primary: '#22c55e',
+      areaTop: 'rgba(34, 197, 94, 0.22)',
+      areaBottom: 'rgba(34, 197, 94, 0.01)',
     };
   }
   return {
@@ -75,12 +75,12 @@ export function chartPalette(): ChartPalette {
 /** Tooltip escuro elegante e arredondado, padrão de todos os gráficos. */
 export function tooltipStyle(extra: Record<string, unknown> = {}): Record<string, unknown> {
   return {
-    backgroundColor: 'rgba(15, 23, 42, 0.92)',
-    borderColor: 'rgba(148, 163, 184, 0.22)',
+    backgroundColor: '#0e1622',
+    borderColor: '#223047',
     borderWidth: 1,
-    borderRadius: 10,
+    borderRadius: 7,
     padding: [10, 14],
-    textStyle: { color: '#e2e8f0', fontSize: 12 },
+    textStyle: { color: '#e6edf7', fontSize: 12 },
     // Não deixa o tooltip vazar do card em telas estreitas.
     confine: true,
     ...extra,
@@ -94,8 +94,8 @@ export function crossPointer(palette: ChartPalette): Record<string, unknown> {
     crossStyle: { color: palette.muted, width: 1, type: 'dashed' },
     lineStyle: { color: palette.muted, width: 1, type: 'dashed' },
     label: {
-      backgroundColor: '#1e293b',
-      color: '#e2e8f0',
+      backgroundColor: '#0e1622',
+      color: '#e6edf7',
       fontSize: 11,
       padding: [3, 6],
       formatter: ({ value }: { value: unknown }) =>
@@ -121,14 +121,14 @@ export function areaGradient(palette: ChartPalette): Record<string, unknown> {
 
 /** Paleta fixa legível nos dois temas (donuts e barras). */
 export const SERIES_COLORS = [
-  '#2563eb',
-  '#0ea5e9',
-  '#14b8a6',
-  '#f59e0b',
-  '#f97316',
-  '#8b5cf6',
-  '#ec4899',
   '#22c55e',
-  '#64748b',
+  '#38bdf8',
+  '#f59e0b',
   '#ef4444',
+  '#a78bfa',
+  '#2dd4bf',
+  '#25e08a',
+  '#4dd8ff',
+  '#ffb020',
+  '#b79cff',
 ];

@@ -5,11 +5,22 @@
   <title>Compendium — Plataforma de aprendizado</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1f6feb">
+  <meta name="theme-color" content="#070b12">
   <meta name="description" content="Plataforma de aprendizado offline: catálogo de aulas, notas, diagramas, tutor de IA e acompanhamento de progresso.">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="icons/icon-192x192.png">
   <link rel="manifest" href="manifest.webmanifest">
+  <script>
+    // Aplica o tema antes da primeira pintura (desk é o padrão).
+    (function () {
+      try {
+        var theme = localStorage.getItem('compendium.theme') || 'dark';
+        document.documentElement.classList.toggle('app-dark', theme !== 'light');
+      } catch (e) {
+        document.documentElement.classList.add('app-dark');
+      }
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

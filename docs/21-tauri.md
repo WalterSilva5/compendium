@@ -27,6 +27,8 @@ de recursos e histórico: [23-migracao-nativa.md](23-migracao-nativa.md).
 - **NestJS** (`back/`): serve API + UI na mesma origem (`UI_DIR`), com SQLite, acervo e backup.
 - **Dados**: `~/.config/Compendium/compendium.db`, backups em `~/.config/Compendium/backups`,
   log em `~/.config/Compendium/tauri-sidecar.log`.
+- **Fundo da janela**: `#070b12` no `WebviewWindowBuilder`, alinhado ao tema desk e sem flash
+  branco antes da primeira pintura.
 - **Dev**: Tauri usa o `node` do sistema (ou `COMPENDIUM_NODE`) e prefere a UI/backend do
   repositório (`front/dist`, `back/dist-lite`), evitando cópias stale em `target/debug`; no
   pacote, os resources mandam.

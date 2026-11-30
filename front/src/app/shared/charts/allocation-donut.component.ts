@@ -53,7 +53,7 @@ export class AllocationDonutComponent {
           avoidLabelOverlap: true,
           // Borda na cor do card separa as fatias com leve chanfro.
           itemStyle: {
-            borderColor: palette.dark ? '#111a2e' : '#ffffff',
+            borderColor: palette.dark ? '#0e1622' : '#ffffff',
             borderWidth: 2,
             borderRadius: 4,
           },

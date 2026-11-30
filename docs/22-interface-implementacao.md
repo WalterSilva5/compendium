@@ -24,8 +24,8 @@ versionado no repositório; o estado do aluno (progresso/objetivos) e as configu
 
 | Métrica | Antes | Depois |
 |---|---|---|
-| Bundle inicial (raw) | 3,06 MB | **627 KB** (−80%) |
-| Transfer inicial (gzip) | 699 KB | **149 KB** |
+| Bundle inicial (raw) | 3,06 MB | **637 KB** (−80%) |
+| Transfer inicial (gzip) | 699 KB | **151 KB** |
 | ECharts (1,14 MB) | no boot | dynamic import no 1º gráfico |
 | marked + highlight.js (247 KB) | no boot | lazy (aula/notas) |
 | Bootstrap do acervo | tudo eager | shell + PrimeNG essencial |
@@ -49,7 +49,7 @@ Como foi feito:
 
 | Decisão | Por quê |
 |---|---|
-| **Rotas lazy (loadComponent)** | bundle inicial 627 KB: cada tela é um chunk sob demanda |
+| **Rotas lazy (loadComponent)** | bundle inicial 637 KB: cada tela é um chunk sob demanda |
 | **ECharts via dynamic import** | 1,14 MB fora do boot; só o primeiro gráfico baixa a lib |
 | **API relativa (`/api`)** | mesma origem no desktop/PWA, sem CORS, service worker consegue cachear |
 | **NestJS serve a UI** | um único processo/porta no desktop; simplifica o shell e o PWA |
@@ -68,6 +68,7 @@ front/src/app/
 │   ├── api.service.ts          # get/post/patch/put/delete/blob
 │   ├── api.config.ts           # API_BASE_URL = '/api'
 │   ├── catalog.types.ts        # contratos do acervo/progresso/objetivos/árvore
+│   ├── desk-preset.ts          # tema PrimeNG (Polymarket Desk)
 │   └── auth.service.ts         # legado de contas (o produto não usa login)
 ├── shared/
 │   ├── markdown.pipe.ts        # marked + marked-highlight + DOMPurify
@@ -83,7 +84,7 @@ front/src/app/
 │   └── ...                     # telas legadas da base (fora do roteamento)
 ├── app.routes.ts
 ├── app.config.ts               # providers, PrimeNG, ECharts, service worker
-└── styles.scss                 # design system + estilos das telas
+└── styles.scss                 # design system + tema desk + telas
 ```
 
 ## 4. Layout e design system
@@ -98,6 +99,20 @@ O shell (`pages/shell/shell.component.ts`) mantém:
 - **Componentes visuais**: `.card`, `.cards`, `.page-title`, `.page-sub`, `.progress`,
   `.track-head`, `.table-wrap`, `.alert`, `.badge`.
 - **Responsivo**: grid de cards `auto-fit/minmax`, sidebar fixa no desktop e drawer no mobile.
+
+### 4.1 Tema desk (Polymarket Desk)
+
+O produto usa a linguagem visual do guia `estilo-polymarket-desk-guia`:
+
+- **Escuro por padrão**, com toggle para o claro. O `index.html` aplica `.app-dark` antes da
+  primeira pintura para não piscar branco; a preferência fica em `compendium.theme`.
+- Tokens `--desk-*` em `styles.scss` (`#070b12`, `#0e1622`, `#223047`, verde `#22c55e`) e
+  `DeskPreset` (`core/desk-preset.ts`) sobre o Aura do PrimeNG.
+- Título de página com marcador verde, rótulos de seção em caixa alta, números em mono com
+  `tabular-nums`, cards com borda 1px e gradiente sutil.
+- Gráficos ECharts com eixos/grid/tooltip escuros e séries na paleta do desk; Mermaid com
+  `themeVariables` escuras.
+- O tema claro continua funcional; o contraste do botão verde usa texto `#04110a`.
 
 A navegação de aprendizado ficou assim:
 
@@ -337,6 +352,8 @@ node scripts/build-tree.mjs        # content/TREE.md
   removidas e `/api/prediction/*` responde 404 no lite (verificado em Chrome headless).
 - **Sem login:** mesmo com `AUTH_ENABLED=true` no ambiente, o lite sobe em modo local
   (`/api/health` → `authEnabled:false`) e `/app/login` cai direto no catálogo.
+- **Tema desk:** dark e light verificados em Chrome headless; botão primário verde com texto
+  `#04110a`, cards `#0e1622`, marcador de título verde e gráficos escuros.
 - **Desktop:** `cargo check` + `tauri dev` (sidecar lite health 200, UI servida, 157 aulas).
 
 ## 14. Decisões e trade-offs

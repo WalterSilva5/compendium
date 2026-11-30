@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
 import { NgxEchartsDirective } from 'ngx-echarts';
 import type { EChartsCoreOption } from 'echarts/core';
 import { ButtonModule } from 'primeng/button';
@@ -110,14 +110,26 @@ import { chartPalette, tooltipStyle } from '../../shared/charts/chart-theme';
     }
   `,
 })
-export class ProgressComponent {
+export class ProgressComponent implements OnDestroy {
   private readonly api = inject(ApiService);
   private readonly router = inject(Router);
 
   readonly data = signal<MetricsResponse | null>(null);
 
+  /** Recalcula os gráficos quando o tema claro/escuro muda. */
+  private readonly themeTick = signal(0);
+  private readonly themeObserver?: MutationObserver;
+
   constructor() {
     this.load();
+    if (typeof MutationObserver !== 'undefined') {
+      this.themeObserver = new MutationObserver(() => this.themeTick.update((v) => v + 1));
+      this.themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  ngOnDestroy() {
+    this.themeObserver?.disconnect();
   }
 
   load() {
@@ -129,6 +141,7 @@ export class ProgressComponent {
   }
 
   readonly categoryOptions = computed<EChartsCoreOption>(() => {
+    this.themeTick();
     const view = this.data();
     const palette = chartPalette();
     const categories = view?.byCategory || [];
@@ -166,6 +179,7 @@ export class ProgressComponent {
   });
 
   readonly recentOptions = computed<EChartsCoreOption>(() => {
+    this.themeTick();
     const view = this.data();
     const palette = chartPalette();
     const recent = view?.recent || [];

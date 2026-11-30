@@ -48,6 +48,7 @@ fn main() {
                 .map_err(|error| io::Error::new(io::ErrorKind::Other, format!("URL inválida: {error}")))?;
             let window = WebviewWindowBuilder::new(app, "main", WebviewUrl::External(parsed))
                 .title("Compendium")
+                .background_color(tauri::webview::Color(7, 11, 18, 255))
                 .inner_size(1280.0, 860.0)
                 .min_inner_size(900.0, 600.0)
                 .build()?;

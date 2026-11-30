@@ -9,7 +9,7 @@ import { provideRouter } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { providePrimeNG } from 'primeng/config';
-import Aura from '@primeng/themes/aura';
+import { DeskPreset } from './core/desk-preset';
 import { NGX_ECHARTS_CONFIG } from 'ngx-echarts';
 
 import { routes } from './app.routes';
@@ -48,7 +48,7 @@ export const appConfig: ApplicationConfig = {
     provideAnimationsAsync(),
     providePrimeNG({
       theme: {
-        preset: Aura,
+        preset: DeskPreset,
         options: { darkModeSelector: '.app-dark' },
       },
     }),

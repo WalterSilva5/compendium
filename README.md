@@ -41,6 +41,8 @@ de IA**, **diagramas Mermaid** e **vínculo com o Obsidian**.
   `compendium`).
 - **PWA:** manifest e service worker para o app web; no desktop o service worker é desativado
   para nunca servir uma UI antiga.
+- **Tema desk:** azul-preto, verde de ação, números em mono e painéis densos; escuro por padrão,
+  com toggle para o claro.
 
 ## Prints
 

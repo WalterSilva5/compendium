@@ -16,10 +16,29 @@ function loadMermaid(): Promise<MermaidApi> {
   if (!mermaidPromise) {
     mermaidPromise = import('mermaid').then((module) => {
       const api = (module as unknown as { default: MermaidApi }).default;
+      const dark = document.documentElement.classList.contains('app-dark');
       api.initialize({
         startOnLoad: false,
         securityLevel: 'strict',
-        theme: document.documentElement.classList.contains('app-dark') ? 'dark' : 'default',
+        theme: dark ? 'base' : 'default',
+        themeVariables: dark
+          ? {
+              background: '#0e1622',
+              primaryColor: '#0b2b1b',
+              primaryTextColor: '#e6edf7',
+              primaryBorderColor: '#22c55e',
+              lineColor: '#8ba0b8',
+              secondaryColor: '#121c2b',
+              tertiaryColor: '#0b131f',
+              mainBkg: '#0e1622',
+              nodeBorder: '#223047',
+              clusterBkg: '#0e1622',
+              clusterBorder: '#223047',
+              edgeLabelBackground: '#0e1622',
+              textColor: '#e6edf7',
+              fontFamily: 'Inter, system-ui, sans-serif',
+            }
+          : undefined,
         fontFamily: 'Inter, system-ui, sans-serif',
       });
       return api;
