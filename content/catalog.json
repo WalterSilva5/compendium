@@ -335,6 +335,19 @@
             "Gerenciar usuários e fazer backup"
           ],
           "order": 4
+        },
+        {
+          "id": "mongodb",
+          "label": "MongoDB",
+          "emoji": "🍃",
+          "tagline": "Documentos flexíveis em escala",
+          "description": "Bancos de documentos: coleções, CRUD, modelagem por agregação e pipeline de agregação.",
+          "goals": [
+            "Criar bancos, coleções e documentos",
+            "Fazer CRUD com filtros",
+            "Modelar por agregação e agregar dados"
+          ],
+          "order": 5
         }
       ]
     },

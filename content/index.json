@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T16:50:51.322Z",
+  "generatedAt": "2026-11-30T17:54:40.212Z",
   "totals": {
     "categories": 23,
-    "courses": 55,
-    "lessons": 164,
-    "minutes": 1701
+    "courses": 56,
+    "lessons": 168,
+    "minutes": 1747
   },
   "categories": [
     {
@@ -453,8 +453,8 @@
       "emoji": "🗄️",
       "description": "Consultar e combinar dados com SQL, a linguagem universal dos bancos relacionais.",
       "order": 4,
-      "total": 12,
-      "minutesTotal": 137,
+      "total": 16,
+      "minutesTotal": 183,
       "courses": [
         {
           "id": "sql",
@@ -534,6 +534,27 @@
             "mysql-tabelas",
             "mysql-escritas",
             "mysql-usuarios"
+          ]
+        },
+        {
+          "id": "mongodb",
+          "label": "MongoDB",
+          "emoji": "🍃",
+          "tagline": "Documentos flexíveis em escala",
+          "description": "Bancos de documentos: coleções, CRUD, modelagem por agregação e pipeline de agregação.",
+          "goals": [
+            "Criar bancos, coleções e documentos",
+            "Fazer CRUD com filtros",
+            "Modelar por agregação e agregar dados"
+          ],
+          "order": 5,
+          "total": 4,
+          "minutesTotal": 46,
+          "lessonIds": [
+            "mongo-intro",
+            "mongo-crud",
+            "mongo-modelagem",
+            "mongo-agregacao"
           ]
         }
       ]
@@ -5534,6 +5555,166 @@
       "body": "## O que o RSI mede\n\nRSI (14) compara a força das altas contra as baixas dos últimos 14 pregões, numa escala 0–100. Acima de 70 = SOBRECOMPRA (subiu rápido demais, pode esfriar). Abaixo de 30 = SOBREVENDA (caiu rápido demais, pode repicar). 45–65 é zona neutra.\n\n## O erro que quebra iniciante\n\nSobrevenda NÃO é sinal de compra. Em papel com notícia ruim ou queda estrutural, o RSI pode ficar \"pregado\" abaixo de 30 por semanas — e continua caindo. Sobrevenda diz VELOCIDADE, não fundo. O app usa RSI como CONTEXTO (junto de suporte e tendência), nunca sozinho.\n\n## Como usar bem\n\nCombinação útil: RSI baixo + preço ENCOSTADO em suporte + papel que você já conhece = cenário a observar. RSI alto + preço esticado acima das médias = momento de NÃO aumentar posição. O Radar contrário do app cruza exatamente esses sinais (RSI, suporte, ganho/risco) — use-o como treino.\n\n## Exemplo guiado no app (passo a passo)\n\nAbra o Tracking em BTC: 1) anote tendência, RSI e MM20/MM50 do card; 2) localize S1 e R1 no gráfico e calcule ganho/risco na hora; 3) compare com a mesma leitura de 1 mês atrás (mude a janela) e escreva em 2 linhas o que mudou. Repita em 3 papéis diferentes na mesma semana — o padrão de leitura vira hábito quando o gesto é idêntico.\n\n## Erros comuns e checklist\n\nErro 1: concluir pela janela errada (zoom de 1 mês para tese de 1 ano). Erro 2: usar um indicador sozinho como gatilho. Erro 3: confundir explicação com previsão (\"entendi, então vai subir\"). Checklist antes de fechar a aula: consigo explicar em voz alta em 30 segundos? anotei 1 exemplo real? sei qual é o próximo passo no app (Tracking, Radar ou Diário)? Se algum for não, releia só aquela seção.",
       "text": "Momentum e RSI O termômetro 0–100 e por que sobrevenda não é \"sinal de compra\". O que o RSI mede RSI (14) compara a força das altas contra as baixas dos últimos 14 pregões, numa escala 0–100. Acima de 70 = SOBRECOMPRA (subiu rápido demais, pode esfriar). Abaixo de 30 = SOBREVENDA (caiu rápido demais, pode repicar). 45–65 é zona neutra. O erro que quebra iniciante Sobrevenda NÃO é sinal de compra. Em papel com notícia ruim ou queda estrutural, o RSI pode ficar \"pregado\" abaixo de 30 por semanas — e continua caindo. Sobrevenda diz VELOCIDADE, não fundo. O app usa RSI como CONTEXTO (junto de suporte e tendência), nunca sozinho. Como usar bem Combinação útil: RSI baixo + preço ENCOSTADO em suporte + papel que você já conhece = cenário a observar. RSI alto + preço esticado acima das médias = momento de NÃO aumentar posição. O Radar contrário do app cruza exatamente esses sinais (RSI, suporte, ganho/risco) — use-o como treino. Exemplo guiado no app (passo a passo) Abra o Tracking em BTC: 1) anote tendência, RSI e MM20/MM50 do card; 2) localize S1 e R1 no gráfico e calcule ganho/risco na hora; 3) compare com a mesma leitura de 1 mês atrás (mude a janela) e escreva em 2 linhas o que mudou. Repita em 3 papéis diferentes na mesma semana — o padrão de leitura vira hábito quando o gesto é idêntico. Erros comuns e checklist Erro 1: concluir pela janela errada (zoom de 1 mês para tese de 1 ano). Erro 2: usar um indicador sozinho como gatilho. Erro 3: confundir explicação com previsão (\"entendi, então vai subir\"). Checklist antes de fechar a aula: consigo explicar em voz alta em 30 segundos? anotei 1 exemplo real? sei qual é o próximo passo no app (Tracking, Radar ou Diário)? Se algum for não, releia só aquela seção.",
       "file": "content/investimentos/fundamentos/momentum-rsi.md"
+    },
+    "mongo-agregacao": {
+      "id": "mongo-agregacao",
+      "category": "banco-de-dados",
+      "course": "mongodb",
+      "emoji": "📊",
+      "title": "Agregação: totais sem sair do banco",
+      "summary": "Pipeline com $match, $group e $sort para responder perguntas de negócio direto no servidor.",
+      "level": "intermediário",
+      "minutes": 12,
+      "order": 4,
+      "symbol": "",
+      "objectives": [
+        "Montar um pipeline de agregação em estágios",
+        "Agrupar com $group e acumuladores como $sum",
+        "Filtrar e ordenar o resultado no próprio banco"
+      ],
+      "takeaways": [
+        "Pipeline é uma esteira: cada estágio transforma e passa adiante",
+        "$group agrupa por _id e calcula com acumuladores",
+        "Filtrar cedo com $match deixa o pipeline mais rápido"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "No pipeline, por que colocar $match antes de $group?",
+        "hint": "Pense na quantidade de documentos que cada estágio processa.",
+        "choices": [
+          "Porque a sintaxe exige",
+          "Para reduzir os documentos antes de agrupar",
+          "Para ordenar o resultado"
+        ],
+        "answer": "Para reduzir os documentos antes de agrupar",
+        "explanation": "$match filtra primeiro, então o $group processa menos documentos — menos trabalho, resposta mais rápida. Filtrar cedo é a otimização mais simples do pipeline."
+      },
+      "body": "## Perguntas que o find não responde\n\n\"Qual o faturamento por categoria?\" exige agrupar, somar e ordenar — o `find` só filtra e devolve. O **pipeline de agregação** resolve isso em estágios encadeados, cada um transformando a saída do anterior:\n\n```js\ndb.vendas.aggregate([\n  { $match: { ano: 2026 } },\n  { $group: { _id: \"$categoria\", total: { $sum: \"$valor\" } } },\n  { $sort: { total: -1 } }\n])\n```\n\n## Lendo estágio por estágio\n\n1. **`$match`** — filtra, como o `find`. Aqui, só vendas de 2026 seguem adiante.\n2. **`$group`** — agrupa pelo campo `_id` (aqui, a categoria) e calcula acumuladores: `$sum` soma, `$avg` tira média, `$count` conta. O `$` antes do nome indica \"valor do campo\".\n3. **`$sort`** — ordena: `-1` decrescente, `1` crescente. Aqui, maior faturamento primeiro.\n\nO resultado sai pronto para o relatório, sem trazer milhares de documentos para a aplicação somar em memória.\n\n## Quando usar\n\nSempre que a pergunta envolver **resumo**: totais por período, médias por grupo, top-N rankings. É o equivalente do `GROUP BY` do SQL, com a vantagem de encadear transformações — dá para filtrar, agrupar, reagrupar e formatar numa tacada só.\n\n> Fim do curso. Para modelagem relacional clássica, veja `modelagem de dados`; para consultas SQL, o curso de SQL.",
+      "text": "Agregação: totais sem sair do banco Pipeline com $match, $group e $sort para responder perguntas de negócio direto no servidor. Perguntas que o find não responde \"Qual o faturamento por categoria?\" exige agrupar, somar e ordenar — o find só filtra e devolve. O pipeline de agregação resolve isso em estágios encadeados, cada um transformando a saída do anterior: Lendo estágio por estágio 1. $match — filtra, como o find. Aqui, só vendas de 2026 seguem adiante. 2. $group — agrupa pelo campo id (aqui, a categoria) e calcula acumuladores: $sum soma, $avg tira média, $count conta. O $ antes do nome indica \"valor do campo\". 3. $sort — ordena: -1 decrescente, 1 crescente. Aqui, maior faturamento primeiro. O resultado sai pronto para o relatório, sem trazer milhares de documentos para a aplicação somar em memória. Quando usar Sempre que a pergunta envolver resumo : totais por período, médias por grupo, top-N rankings. É o equivalente do GROUP BY do SQL, com a vantagem de encadear transformações — dá para filtrar, agrupar, reagrupar e formatar numa tacada só. Fim do curso. Para modelagem relacional clássica, veja modelagem de dados; para consultas SQL, o curso de SQL.",
+      "file": "content/banco-de-dados/mongodb/mongo-agregacao.md"
+    },
+    "mongo-crud": {
+      "id": "mongo-crud",
+      "category": "banco-de-dados",
+      "course": "mongodb",
+      "emoji": "🔄",
+      "title": "CRUD: criar, ler, atualizar e apagar",
+      "summary": "Operações de escrita e leitura com filtros, múltiplos documentos e o cuidado com updates.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 2,
+      "symbol": "",
+      "objectives": [
+        "Inserir um ou vários documentos",
+        "Filtrar leituras com operadores de comparação",
+        "Atualizar e apagar com filtro preciso"
+      ],
+      "takeaways": [
+        "insertMany grava vários documentos de uma vez",
+        "Filtros usam operadores como $gt; update exige $set",
+        "Sem filtro, update e delete atingem a coleção inteira"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O que `db.produtos.updateMany({}, { $set: { ativo: true } })` faz?",
+        "hint": "O filtro vazio casa com tudo.",
+        "choices": [
+          "Atualiza só o primeiro produto",
+          "Ativa todos os produtos da coleção",
+          "Gera erro por filtro ausente"
+        ],
+        "answer": "Ativa todos os produtos da coleção",
+        "explanation": "Filtro vazio seleciona todos os documentos; sem um critério restritivo, o update atinge a coleção inteira — o equivalente ao UPDATE sem WHERE."
+      },
+      "body": "## Inserindo\n\n```js\ndb.produtos.insertOne({ nome: \"Caderno\", preco: 18.5, estoque: 40 })\ndb.produtos.insertMany([\n  { nome: \"Caneta\", preco: 3.2, estoque: 200 },\n  { nome: \"Lápis\", preco: 1.8, estoque: 350 }\n])\n```\n\nCada documento ganha automaticamente um campo `_id` único, que funciona como chave primária. Você pode definir o seu próprio `_id`, mas o gerado pelo servidor já resolve quase todos os casos.\n\n## Lendo com filtros\n\nO segundo argumento do `find` é o filtro — um documento que descreve as condições:\n\n```js\ndb.produtos.find({ preco: { $gt: 5 } })\ndb.produtos.find({ estoque: { $gte: 100 }, preco: { $lt: 10 } })\n```\n\nOs operadores começam com `$`: `$gt` (maior), `$gte` (maior ou igual), `$lt`, `$lte`, `$ne` (diferente). Condições no mesmo objeto se somam como E lógico.\n\n## Atualizando\n\nAtualizar exige o operador `$set` — sem ele, o documento seria **substituído** pelo novo conteúdo:\n\n```js\ndb.produtos.updateOne(\n  { nome: \"Caderno\" },\n  { $set: { preco: 19.9 } }\n)\n```\n\n`updateOne` mexe no primeiro que casar; `updateMany` mexe em todos os que casarem. E vale o mesmo alerta do SQL: filtro vazio ou ausente de critério atinge a coleção inteira. O hábito SELECT-antes-de-escrever continua valendo — confira com `find` antes de atualizar.\n\n## Apagando\n\n```js\ndb.produtos.deleteOne({ nome: \"Lápis\" })\ndb.produtos.deleteMany({ estoque: 0 })\n```\n\nSem arrependimento possível sem backup: apagou, sumiu. Em produção, prefira marcar como inativo (`$set: { ativo: false }`) a apagar de verdade, a menos que a remoção seja a intenção.\n\n> Próximo passo: modelar documentos — embutir ou referenciar?",
+      "text": "CRUD: criar, ler, atualizar e apagar Operações de escrita e leitura com filtros, múltiplos documentos e o cuidado com updates. Inserindo Cada documento ganha automaticamente um campo id único, que funciona como chave primária. Você pode definir o seu próprio id, mas o gerado pelo servidor já resolve quase todos os casos. Lendo com filtros O segundo argumento do find é o filtro — um documento que descreve as condições: Os operadores começam com $: $gt (maior), $gte (maior ou igual), $lt, $lte, $ne (diferente). Condições no mesmo objeto se somam como E lógico. Atualizando Atualizar exige o operador $set — sem ele, o documento seria substituído pelo novo conteúdo: updateOne mexe no primeiro que casar; updateMany mexe em todos os que casarem. E vale o mesmo alerta do SQL: filtro vazio ou ausente de critério atinge a coleção inteira. O hábito SELECT-antes-de-escrever continua valendo — confira com find antes de atualizar. Apagando Sem arrependimento possível sem backup: apagou, sumiu. Em produção, prefira marcar como inativo ($set: { ativo: false }) a apagar de verdade, a menos que a remoção seja a intenção. Próximo passo: modelar documentos — embutir ou referenciar?",
+      "file": "content/banco-de-dados/mongodb/mongo-crud.md"
+    },
+    "mongo-intro": {
+      "id": "mongo-intro",
+      "category": "banco-de-dados",
+      "course": "mongodb",
+      "emoji": "🍃",
+      "title": "MongoDB: bancos de documentos",
+      "summary": "O que muda do relacional para documentos, como instalar e como criar o primeiro banco.",
+      "level": "iniciante",
+      "minutes": 10,
+      "order": 1,
+      "symbol": "",
+      "objectives": [
+        "Diferenciar bancos relacionais de bancos de documentos",
+        "Criar banco e coleção e inserir o primeiro documento",
+        "Consultar documentos no mongosh"
+      ],
+      "takeaways": [
+        "Documento é um objeto JSON; coleção é o grupo de documentos",
+        "Sem esquema fixo: cada documento pode ter campos diferentes",
+        "use alterna o banco ativo, como no MySQL"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Qual a diferença central entre uma tabela relacional e uma coleção MongoDB?",
+        "hint": "Pense em esquema fixo versus flexível.",
+        "choices": [
+          "A coleção exige esquema fixo",
+          "A coleção aceita documentos com campos diferentes",
+          "A coleção só guarda números"
+        ],
+        "answer": "A coleção aceita documentos com campos diferentes",
+        "explanation": "Coleções não exigem esquema fixo: cada documento pode ter seus próprios campos, enquanto a tabela exige as mesmas colunas em todas as linhas."
+      },
+      "body": "## Tabelas viram documentos\n\nNo modelo relacional, os dados moram em tabelas de colunas fixas. No MongoDB, moram em **documentos** — objetos no formato JSON — agrupados em **coleções**. Um cliente pode ser assim:\n\n```json\n{\n  \"nome\": \"Ana\",\n  \"email\": \"ana@exemplo.com\",\n  \"pedidos\": [1012, 1019]\n}\n```\n\nRepare que a lista de pedidos vive **dentro** do documento do cliente. No relacional, isso seria outra tabela com chave estrangeira. Essa é a troca central: menos tabelas e junções, mais dados agrupados onde são usados.\n\n## Conectando e criando\n\nCom o servidor rodando, o cliente `mongosh` é a porta de entrada:\n\n```bash\nmongosh\n```\n\nDentro dele, `use` escolhe (ou cria, ao primeiro uso) o banco ativo:\n\n```js\nuse loja\ndb.clientes.insertOne({ nome: \"Ana\", email: \"ana@exemplo.com\" })\n```\n\n`db` é o banco ativo e `clientes` a coleção — criada automaticamente na primeira inserção. Não há `CREATE TABLE` prévio: a estrutura nasce com os dados.\n\n## Lendo de volta\n\n```js\ndb.clientes.find()\ndb.clientes.find({ nome: \"Ana\" })\n```\n\nO primeiro lista tudo; o segundo filtra por campo, como um `WHERE` simplificado. O resultado vem em JSON, pronto para o programa consumir sem conversão de linhas para objetos.\n\n> Próximo passo: o CRUD completo — inserir, ler, atualizar e apagar.",
+      "text": "MongoDB: bancos de documentos O que muda do relacional para documentos, como instalar e como criar o primeiro banco. Tabelas viram documentos No modelo relacional, os dados moram em tabelas de colunas fixas. No MongoDB, moram em documentos — objetos no formato JSON — agrupados em coleções . Um cliente pode ser assim: Repare que a lista de pedidos vive dentro do documento do cliente. No relacional, isso seria outra tabela com chave estrangeira. Essa é a troca central: menos tabelas e junções, mais dados agrupados onde são usados. Conectando e criando Com o servidor rodando, o cliente mongosh é a porta de entrada: Dentro dele, use escolhe (ou cria, ao primeiro uso) o banco ativo: db é o banco ativo e clientes a coleção — criada automaticamente na primeira inserção. Não há CREATE TABLE prévio: a estrutura nasce com os dados. Lendo de volta O primeiro lista tudo; o segundo filtra por campo, como um WHERE simplificado. O resultado vem em JSON, pronto para o programa consumir sem conversão de linhas para objetos. Próximo passo: o CRUD completo — inserir, ler, atualizar e apagar.",
+      "file": "content/banco-de-dados/mongodb/mongo-intro.md"
+    },
+    "mongo-modelagem": {
+      "id": "mongo-modelagem",
+      "category": "banco-de-dados",
+      "course": "mongodb",
+      "emoji": "🧩",
+      "title": "Modelagem: embutir ou referenciar",
+      "summary": "Decidir quando aninhar dados no documento e quando separar em coleções ligadas por _id.",
+      "level": "intermediário",
+      "minutes": 12,
+      "order": 3,
+      "symbol": "",
+      "objectives": [
+        "Aplicar a regra do uso conjunto para embutir dados",
+        "Usar referência por _id quando há crescimento ilimitado",
+        "Reconhecer os limites do documento (16 MB, aninhamento)"
+      ],
+      "takeaways": [
+        "Dados usados juntos vivem juntos no mesmo documento",
+        "Listas que crescem sem fim pedem coleção separada",
+        "Referência é um _id guardado; a junção acontece na aplicação"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Um blog tem posts com milhares de comentários cada. Onde guardar os comentários?",
+        "hint": "Pense no que acontece com o tamanho do documento do post.",
+        "choices": [
+          "Embutidos no documento do post",
+          "Em coleção própria com o _id do post",
+          "Duplicados nos dois lugares"
+        ],
+        "answer": "Em coleção própria com o _id do post",
+        "explanation": "Comentários crescem sem limite e estourariam o documento do post; em coleção separada com referência ao post, cada lado cresce de forma independente."
+      },
+      "body": "## A pergunta da modelagem\n\nNo relacional, a resposta é quase sempre normalizar: separar em tabelas e ligar com chaves. Em documentos, a pergunta muda para **\"esses dados são usados juntos?\"**. Se sim, embuta; se crescem de forma independente, separe.\n\n## Embutir: o padrão\n\nEndereço do cliente, itens do pedido, telefones de contato — dados que só fazem sentido junto do dono e têm tamanho limitado:\n\n```json\n{\n  \"nome\": \"Ana\",\n  \"endereco\": { \"rua\": \"Rua A, 10\", \"cidade\": \"São Paulo\" },\n  \"telefones\": [\"11-9999-0001\", \"11-9999-0002\"]\n}\n```\n\nUma leitura traz tudo de uma vez, sem junções. É o motivo número um para escolher documentos.\n\n## Referenciar: a exceção\n\nQuando um lado cresce sem fim — comentários de um post, leituras de um sensor — embutir estoura o documento (limite de 16 MB) e deixa cada leitura pesada. A saída é guardar o `_id` do outro lado:\n\n```json\n{ \"postId\": ObjectId(\"...\"), \"autor\": \"Beto\", \"texto\": \"Ótimo artigo!\" }\n```\n\nA \"junção\" acontece na aplicação: busque o post, depois os comentários com aquele `postId`. Menos mágico que o `JOIN`, mas explícito e escalável.\n\n## Guia rápido de decisão\n\n- **Embuta** quando os dados andam juntos, têm tamanho limitado e raramente mudam sozinhos.\n- **Referencie** quando há crescimento ilimitado, muitos-para-muitos ou necessidade de consultar o dado isolado.\n\n> Próximo passo: agregar dados com o pipeline — contagens e totais sem trazer tudo para a aplicação.",
+      "text": "Modelagem: embutir ou referenciar Decidir quando aninhar dados no documento e quando separar em coleções ligadas por id. A pergunta da modelagem No relacional, a resposta é quase sempre normalizar: separar em tabelas e ligar com chaves. Em documentos, a pergunta muda para \"esses dados são usados juntos?\" . Se sim, embuta; se crescem de forma independente, separe. Embutir: o padrão Endereço do cliente, itens do pedido, telefones de contato — dados que só fazem sentido junto do dono e têm tamanho limitado: Uma leitura traz tudo de uma vez, sem junções. É o motivo número um para escolher documentos. Referenciar: a exceção Quando um lado cresce sem fim — comentários de um post, leituras de um sensor — embutir estoura o documento (limite de 16 MB) e deixa cada leitura pesada. A saída é guardar o id do outro lado: A \"junção\" acontece na aplicação: busque o post, depois os comentários com aquele postId. Menos mágico que o JOIN, mas explícito e escalável. Guia rápido de decisão - Embuta quando os dados andam juntos, têm tamanho limitado e raramente mudam sozinhos. - Referencie quando há crescimento ilimitado, muitos-para-muitos ou necessidade de consultar o dado isolado. Próximo passo: agregar dados com o pipeline — contagens e totais sem trazer tudo para a aplicação.",
+      "file": "content/banco-de-dados/mongodb/mongo-modelagem.md"
     },
     "mysql-escritas": {
       "id": "mysql-escritas",
