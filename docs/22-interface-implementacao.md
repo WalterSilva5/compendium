@@ -14,9 +14,9 @@ versionado no repositório; o estado do aluno (progresso/objetivos) e as configu
 ```
 ┌──────────────────────────────┐        HTTP /api         ┌──────────────────────────────┐
 │  Angular (SPA)               │  �──────────────────────>  │  NestJS                      │
-│  catálogo · aula · métricas  │  <──────────────────────  │  catalog · backup · auth     │
-│  objetivos · árvore · backup │                           │  Prisma + SQLite             │
-│  (investimentos: lazy)      │                           │  content/index.json          │
+│  catálogo · aula · métricas  │  <──────────────────────  │  catalog · documents         │
+│  objetivos · notas · tutor   │                           │  tutor · obsidian · backup   │
+│  árvore · backup             │                           │  Prisma + SQLite             │
 └──────────────────────────────┘                           └──────────────────────────────┘
 ```
 
@@ -24,21 +24,20 @@ versionado no repositório; o estado do aluno (progresso/objetivos) e as configu
 
 | Métrica | Antes | Depois |
 |---|---|---|
-| Bundle inicial (raw) | 3,06 MB | **914 KB** (−70%) |
-| Transfer inicial (gzip) | 699 KB | **216 KB** |
+| Bundle inicial (raw) | 3,06 MB | **627 KB** (−80%) |
+| Transfer inicial (gzip) | 699 KB | **149 KB** |
 | ECharts (1,14 MB) | no boot | dynamic import no 1º gráfico |
-| marked + highlight.js (247 KB) | no boot | lazy (aula/chat) |
+| marked + highlight.js (247 KB) | no boot | lazy (aula/notas) |
 | Bootstrap do acervo | tudo eager | shell + PrimeNG essencial |
 
 Como foi feito:
 1. **Rotas 100% lazy** (`loadComponent`): cada tela é um chunk próprio — acervo
-   (catalog/course/lesson/progress/goals/tree/backup) e investimentos (chat, tracking,
-   carteira, rotina diária…) carregam sob demanda.
+   (catalog/course/lesson/progress/goals/tree), notas, tutor e backup carregam sob demanda.
 2. **ECharts por `NGX_ECHARTS_CONFIG` com dynamic import** (`echarts: () => import('echarts')`)
    no lugar de `provideEchartsCore` com a lib inteira no `app.config` — a lib só baixa quando
    o primeiro gráfico aparece.
-3. **Shell enxuto**: o widget flutuante de chat saiu do shell (a página `/app/chat` continua
-   existindo, lazy); o sino de notificações ficou, mas atrasado via `@defer (on idle)`.
+3. **Shell enxuto**: menu apenas com Aprendizado + Backup, sem workspace, notificações ou
+   seletor de conta — o produto é local-first e abre direto no acervo.
 4. Redirect raiz passou a `/app/catalog` (o Compendium abre no acervo, não no overview).
 5. Budget corrigido (`950kB` warning / `1,2MB` error) e warnings NG8113 zerados.
 
@@ -50,7 +49,7 @@ Como foi feito:
 
 | Decisão | Por quê |
 |---|---|
-| **Rotas lazy (loadComponent)** | bundle inicial 914 KB: cada tela é um chunk sob demanda |
+| **Rotas lazy (loadComponent)** | bundle inicial 627 KB: cada tela é um chunk sob demanda |
 | **ECharts via dynamic import** | 1,14 MB fora do boot; só o primeiro gráfico baixa a lib |
 | **API relativa (`/api`)** | mesma origem no desktop/PWA, sem CORS, service worker consegue cachear |
 | **NestJS serve a UI** | um único processo/porta no desktop; simplifica o shell e o PWA |
@@ -74,13 +73,16 @@ front/src/app/
 │   └── auth.interceptor.ts     # token + x-tenant-id
 ├── shared/
 │   ├── markdown.pipe.ts        # marked + marked-highlight + DOMPurify
-│   ├── charts/                 # tema e gráfico de preço (ECharts)
-│   └── chat-widget.component.ts
+│   ├── mermaid.directive.ts    # diagramas Mermaid (import sob demanda)
+│   ├── tutor-chat.component.ts # chat do tutor reutilizado na aula
+│   └── charts/                 # tema e gráfico de progresso (ECharts)
 ├── pages/
 │   ├── catalog/                # catalog, course, lesson, tree, progress, goals
+│   ├── study-notes/            # notas, Mermaid, IA e Obsidian
+│   ├── tutor/                  # chat, diagramas e provedor de IA
 │   ├── backup/                 # configuração e histórico do SQLite
 │   ├── shell/                  # layout, sidebar, topbar, tema
-│   └── ...                     # telas legadas de investimentos
+│   └── ...                     # telas legadas da base (fora do roteamento)
 ├── app.routes.ts
 ├── app.config.ts               # providers, PrimeNG, ECharts, service worker
 └── styles.scss                 # design system + estilos das telas
@@ -90,9 +92,9 @@ front/src/app/
 
 O shell (`pages/shell/shell.component.ts`) mantém:
 
-- **Sidebar** com grupos de navegação (`Aprendizado`, `Mercado & análise`, `Dia a dia`,
-  `Agente de IA`, `Sistema`), workspace selector, usuário e botão de tema.
-- **Topbar** (mobile) com drawer, notificações e alternância claro/escuro.
+- **Sidebar** com os grupos `Aprendizado` (catálogo, árvore, progresso, objetivos, notas,
+  tutor) e `Sistema` (backup), além do botão de tema.
+- **Topbar** (mobile) com drawer e alternância claro/escuro.
 - **Tema** por classe `.app-dark` no `html/body`; variáveis CSS em `styles.scss`
   (`--bg`, `--surface`, `--border`, `--primary`, `--success`, `--danger`).
 - **Componentes visuais**: `.card`, `.cards`, `.page-title`, `.page-sub`, `.progress`,
@@ -109,7 +111,13 @@ A navegação de aprendizado ficou assim:
     { path: '/app/tree', label: 'Árvore de conteúdos', icon: 'pi-sitemap' },
     { path: '/app/progress', label: 'Progresso', icon: 'pi-chart-line' },
     { path: '/app/goals', label: 'Objetivos', icon: 'pi-flag' },
+    { path: '/app/study-notes', label: 'Notas de estudo', icon: 'pi-pencil' },
+    { path: '/app/tutor', label: 'Tutor IA', icon: 'pi-sparkles' },
   ],
+},
+{
+  title: 'Sistema',
+  items: [{ path: '/app/backup', label: 'Backup', icon: 'pi-database' }],
 }
 ```
 
@@ -217,7 +225,7 @@ transform(value) {
 
 - `highlight.js/lib/common` mantém o bundle controlado.
 - Tema `github.css` + overrides no `.app-dark`.
-- O mesmo pipe é usado no chat e nas aulas.
+- O mesmo pipe é usado nas notas, no tutor e nas aulas.
 - O CSS de `.lesson-body` cobre títulos, listas, `pre/code`, blockquote e tabelas.
 
 ## 8. Dados e contratos
@@ -286,15 +294,16 @@ derivado duplicado.
 | Sidecar lite (`dist-lite`) | ~137 MB (140.636 KB, SDK/PDF sob demanda) |
 
 O WebKit do sistema domina o custo; o sidecar lite fica em ~137 MB. O backend completo (~493 MB)
-é usado só no app web, com todos os módulos de investimento.
+permanece como código legado da base e só sobe manualmente (`npm run start:prod:full`); o produto —
+web e desktop — roda o lite.
 
 ## 12. Build e execução
 
 ### Web/dev
 
 ```bash
-./scripts/install.sh
-./scripts/up.sh          # API 3000 + Angular 4200 (proxy /api)
+./scripts/install.sh    # dependências + acervo + banco + build lite
+./scripts/up.sh          # API lite 3000 + Angular 4200 (proxy /api)
 ```
 
 ### Desktop Tauri
@@ -308,8 +317,8 @@ cd desktop-tauri && npm run dev
 
 ```bash
 cd front && npm run build          # dist/front/browser
-cd back && npm run build           # dist/main (app web completo)
-cd back && npm run build:lite      # dist-lite (sidecar do desktop)
+cd back && npm run build:lite      # dist-lite (backend do produto: web + desktop)
+cd back && npm run build           # dist/main (legado da base, opcional)
 node scripts/build-content.mjs     # content/index.json
 node scripts/build-tree.mjs        # content/TREE.md
 ```
@@ -326,6 +335,8 @@ node scripts/build-tree.mjs        # content/TREE.md
 - **Navegador:** catálogo, curso, aula, quiz, árvore, progresso, objetivos, notas, tutor e backup
   validados; highlight (`hljs language-python`) e Mermaid (SVG) funcionando; zero erros de
   console.
+- **Navegação do produto:** shell apenas com Aprendizado + Backup; as rotas de investimento foram
+  removidas e `/api/prediction/*` responde 404 no lite (verificado em Chrome headless).
 - **Desktop:** `cargo check` + `tauri dev` (sidecar lite health 200, UI servida, 157 aulas).
 
 ## 14. Decisões e trade-offs

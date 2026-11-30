@@ -106,8 +106,9 @@ vale empacotar o Node (`pkg`/SEA) ou podar `node_modules` para reduzir disco.
 | Sidecar lite (`dist-lite`) | ~137 MB (140.636 KB, SDK/PDF sob demanda) |
 | **Total observado** | **~517 MB** |
 
-O shell não é o gargalo; o WebKit do sistema domina. O backend completo (~493 MB) é usado só
-no app web; o desktop usa o lite. O ganho grande do Tauri é o pacote sem Chromium.
+O shell não é o gargalo; o WebKit do sistema domina. Web e desktop rodam o **lite**; o backend
+completo (~493 MB) permanece como código legado e não é empacotado. O ganho grande do Tauri é o
+pacote sem Chromium.
 
 ## Próximos passos
 
@@ -116,10 +117,10 @@ no app web; o desktop usa o lite. O ganho grande do Tauri é o pacote sem Chromi
 3. Auto-update (`tauri-plugin-updater`) e assinatura dos artefatos.
 4. Testar o WebView do sistema (WebKitGTK) com PrimeNG/ECharts em telas e temas.
 5. Importar notas do Obsidian (hoje só exporta).
-5. Rodar `tauri build --no-bundle` em release e medir disco/binário.
+6. Rodar `tauri build --no-bundle` em release e medir disco/binário.
 
 ## Limitações atuais
 
 - Sem tray (dependência de sistema ausente).
 - Empacotamento `deb`/AppImage não validado nesta máquina (só `cargo check` + `tauri dev`).
-- Sidecar completo: recursos altos; ver "Próximos passos".
+- O sidecar completo continua no repositório apenas como legado; não entra no pacote.

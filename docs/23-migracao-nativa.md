@@ -11,8 +11,8 @@ recursos e o caminho de build/dev do app nativo.
    Tauri usa o **WebView do sistema** (WebKitGTK no Linux, WebView2 no Windows, WKWebView no
    macOS): o shell é um binário Rust pequeno, sem navegador embutido. Detalhes do shell:
    [21-tauri.md](21-tauri.md).
-2. **Sidecar lite para desktop.** O backend completo carrega market, insights, scheduler,
-   paper, banking etc. que o desktop não usa. O **lite** carrega saúde + modo local + acervo +
+2. **Sidecar lite para o produto.** O backend completo carrega market, insights, scheduler,
+   paper, banking etc. que o Compendium não usa. O **lite** carrega saúde + modo local + acervo +
    backup + notas (Documents) + provedores de IA + tutor + Obsidian, com o SDK da OpenAI e o
    `pdf-parse` **sob demanda**; o RSS fica em ~137 MB.
 3. **Um único caminho desktop.** Manter dois shells dobrava o custo de empacotamento e
@@ -48,7 +48,7 @@ tratados como "a medir no build final".
 
 | Sidecar | Módulos carregados | RSS |
 |---|---|---|
-| Completo (`back/dist`) | tudo: AI SDK, market, insights, scheduler, auth, catálogo, backup | **~493 MB** — medido em dev nesta máquina (doc 22 §11 / doc 21 § "Medição") |
+| Completo (`back/dist`) | tudo: AI SDK, market, insights, scheduler, auth, catálogo, backup — **legado da base, fora do produto** | **~493 MB** — medido em dev nesta máquina (doc 22 §11 / doc 21 § "Medição") |
 | **Lite (`back/dist-lite`)** | saúde + modo local + acervo + backup + notas + provedores IA + tutor + Obsidian (SDK/PDF lazy) | **~137 MB medidos** (140.636 KB, `node dist-lite/main-lite.js`) — ~72% abaixo do completo (~493 MB) |
 
 ## Caminho do build nativo
@@ -65,6 +65,9 @@ npx tauri build --no-bundle  # opcional: só o binário, mais rápido
 - O `scripts/build-tauri.sh` agora constrói o **back lite** (`npm run build:lite` →
   `back/dist-lite`) no lugar do build completo; os `bundle.resources` do `tauri.conf.json`
   embarcam o sidecar lite, o conteúdo, a UI e o `template.db`.
+- **Build lite mínimo.** O `tsconfig.build-lite.json` compila apenas o grafo alcançável a partir
+  de `main-lite.ts`: o `dist-lite` (~688 KB, 141 arquivos) não contém `market`, `portfolio`,
+  `prediction`, `auth` nem os demais módulos de investimento.
 - **Tray via feature flag.** O tray do shell é opcional e fica atrás de uma feature flag do
   Cargo (`--features tray` no `src-tauri`), porque a dependência de sistema
   (`libayatana-appindicator3`) não está disponível em todas as máquinas. O build padrão

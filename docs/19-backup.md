@@ -60,6 +60,6 @@ BACKUP_DIR=/mnt/disco/backup ./scripts/backup.sh
 ## Observações
 
 - O diretório precisa ser gravável pelo usuário que roda a API.
-- O backup é do banco inteiro (não só do tracking): inclui carteira, conversas, notas etc.
+- O backup é do banco inteiro: inclui progresso, objetivos, notas, configurações e credenciais de IA.
 - Como o app é local-first, o arquivo nunca sai da máquina — a menos que o diretório escolhido
   seja um mount de rede/serviço de sincronização.
