@@ -41,6 +41,20 @@ de IA**, **diagramas Mermaid** e **vínculo com o Obsidian**.
 - **PWA:** manifest e service worker para o app web; no desktop o service worker é desativado
   para nunca servir uma UI antiga.
 
+## Prints
+
+| Catálogo e busca | Aula |
+|---|---|
+| ![Catálogo com busca por Python](docs/prints/01-catalogo.jpeg) | ![Aula de Python com objetivos e exercício](docs/prints/02-aula.jpeg) |
+
+| Objetivos | Notas de estudo |
+|---|---|
+| ![Objetivos de estudo](docs/prints/03-objetivos.jpeg) | ![Notas com Markdown e diagrama Mermaid](docs/prints/04-notas.jpeg) |
+
+| Tutor IA | Árvore de conteúdos |
+|---|---|
+| ![Tutor IA com contexto da aula](docs/prints/05-tutor.jpeg) | ![Árvore de conteúdos filtrada por Python](docs/prints/06-arvore.jpeg) |
+
 ## Stack
 
 - **Back:** NestJS 11 · Prisma 6 · SQLite · Swagger.
