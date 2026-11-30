@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T17:57:59.857Z",
+  "generatedAt": "2026-11-30T18:41:43.765Z",
   "totals": {
     "categories": 23,
-    "courses": 59,
-    "lessons": 183,
-    "minutes": 1923
+    "courses": 63,
+    "lessons": 199,
+    "minutes": 2107
   },
   "categories": [
     {
@@ -364,8 +364,8 @@
       "emoji": "🌐",
       "description": "A base da web: estrutura, estilo e comportamento no navegador.",
       "order": 3,
-      "total": 14,
-      "minutesTotal": 154,
+      "total": 18,
+      "minutesTotal": 200,
       "courses": [
         {
           "id": "html",
@@ -464,6 +464,27 @@
             "react-estado",
             "react-efeitos",
             "react-formularios"
+          ]
+        },
+        {
+          "id": "nodejs",
+          "label": "Node.js",
+          "emoji": "🟢",
+          "tagline": "JavaScript no servidor",
+          "description": "Runtime, módulos, npm e APIs HTTP: JavaScript fora do navegador.",
+          "goals": [
+            "Executar scripts e entender o event loop",
+            "Organizar código em módulos",
+            "Criar uma API HTTP simples"
+          ],
+          "order": 6,
+          "total": 4,
+          "minutesTotal": 46,
+          "lessonIds": [
+            "node-intro",
+            "node-modulos",
+            "node-api",
+            "node-async"
           ]
         }
       ]
@@ -689,8 +710,8 @@
       "emoji": "🛠️",
       "description": "Versionamento, containers e operação.",
       "order": 7,
-      "total": 10,
-      "minutesTotal": 104,
+      "total": 18,
+      "minutesTotal": 194,
       "courses": [
         {
           "id": "git",
@@ -751,6 +772,48 @@
             "k8s-pods",
             "k8s-deploy",
             "k8s-servicos"
+          ]
+        },
+        {
+          "id": "jenkins",
+          "label": "Jenkins",
+          "emoji": "🤖",
+          "tagline": "CI que roda sozinho",
+          "description": "Pipelines, Jenkinsfile, agentes e boas práticas de integração contínua.",
+          "goals": [
+            "Entender o ciclo da integração contínua",
+            "Escrever um Jenkinsfile declarativo",
+            "Diagnosticar builds quebrados"
+          ],
+          "order": 4,
+          "total": 4,
+          "minutesTotal": 44,
+          "lessonIds": [
+            "jenkins-intro",
+            "jenkins-pipeline",
+            "jenkins-avancado",
+            "jenkins-diagnostico"
+          ]
+        },
+        {
+          "id": "linux",
+          "label": "Linux",
+          "emoji": "🐧",
+          "tagline": "Administrar servidores",
+          "description": "Permissões, processos, systemd, rede, SSH e logs: operação do dia a dia.",
+          "goals": [
+            "Controlar acesso com permissões",
+            "Gerenciar serviços com systemd",
+            "Diagnosticar com logs e rede"
+          ],
+          "order": 5,
+          "total": 4,
+          "minutesTotal": 46,
+          "lessonIds": [
+            "linux-intro",
+            "linux-permissoes",
+            "linux-processos",
+            "linux-rede"
           ]
         }
       ]
@@ -875,8 +938,8 @@
       "emoji": "📊",
       "description": "Processamento de dados em escala e análise.",
       "order": 11,
-      "total": 6,
-      "minutesTotal": 68,
+      "total": 10,
+      "minutesTotal": 116,
       "courses": [
         {
           "id": "hadoop",
@@ -933,6 +996,27 @@
           "lessonIds": [
             "powerbi-intro",
             "powerbi-dax"
+          ]
+        },
+        {
+          "id": "kafka",
+          "label": "Kafka",
+          "emoji": "🌊",
+          "tagline": "Streaming de eventos",
+          "description": "Tópicos, producers, consumers, grupos e durabilidade: eventos em escala.",
+          "goals": [
+            "Entender tópicos e partições",
+            "Publicar e consumir mensagens",
+            "Operar consumer groups"
+          ],
+          "order": 4,
+          "total": 4,
+          "minutesTotal": 48,
+          "lessonIds": [
+            "kafka-intro",
+            "kafka-prod-cons",
+            "kafka-grupos",
+            "kafka-durabilidade"
           ]
         }
       ]
@@ -5020,6 +5104,166 @@
       "text": "Um JOB completo Encadear steps, declarar data sets de entrada e saída, controlar a execução por retorno e ler os logs do spool. Um job de duas etapas Um job real raramente tem um step só. O exemplo abaixo executa um programa de relatório e, se ele terminar bem, imprime o resultado com um utilitário: STEP01 lê USER.VENDAS e grava USER.VENDAS.REL. STEP02 copia esse relatório para o spool. NOTIFY=&SYSUID faz o JES avisar o usuário quando o job terminar; &SYSUID é um símbolo resolvido para o identificador de quem submeteu. O exemplo usa COND=(0,NE) no segundo step: o step é ignorado se algum step anterior terminar com código diferente de zero. Se STEP01 retornar 0000, a impressão acontece; se retornar 0004 ou mais, o job pula a impressão e termina. A regra é conservadora e fácil de ler. Data sets de entrada e saída O DD é onde o job ganha forma concreta. Para leitura, DISP=SHR compartilha o data set com outros jobs sem permitir alteração. Para um arquivo que deve ser apagado depois, DISP=(OLD,DELETE). Para criar um novo e mantê-lo, DISP=(NEW,CATLG,DELETE). A tupla do DISP tem três posições: status inicial, status na conclusão normal e status na conclusão anormal. NEW cria, OLD usa um existente, MOD acrescenta ao fim e SHR compartilha. Na segunda posição, CATLG registra o data set no catálogo; KEEP mantém sem catalogar; PASS passa o data set para um step seguinte; DELETE remove. A terceira posição só importa quando o step falha. SPACE reserva espaço. (CYL,(1,1)) pede um cilindro inicial e um de extensão; (TRK,(10,5)) faz o mesmo em trilhas. Sem espaço suficiente, o step falha com abend de espaço, e o log mostra a alocação que não coube. DCB descreve o formato do registro: RECFM=FB indica registros de tamanho fixo e bloqueados, LRECL=132 define 132 bytes por registro. Um DCB incompatível com o programa produz registros truncados ou erros de comprimento, mesmo que o data set exista. Para referenciar um data set criado em um step anterior, use a forma DSN= .STEP01.SAIDA ou o nome catalogado, como no exemplo. A referência por step funciona bem quando o data set é passado com DISP=PASS, mas esse data set é temporário e desaparece no fim do job. Data sets podem ser concatenados: você acrescenta um DD com o nome em branco e outro DSN, e o programa lê os arquivos em sequência. Também é possível usar DUMMY para uma entrada vazia e SYSOUT= para a saída do job. Condicionais: COND e IF O COND é a forma clássica de controle. Ele é avaliado antes do step e testa o código de retorno dos steps anteriores: Isso pula o step quando o retorno de um step anterior é menor que 4. Com um único step anterior, ele roda apenas se o retorno for 4 ou mais, o que serve para um step de tratamento de erro logo depois do principal. Já COND=(0,NE) pula quando o retorno é diferente de 0, ou seja, roda só em caso de sucesso. COND=ONLY executa o step apenas se um step anterior tiver terminado anormalmente, o que serve para rotinas de limpeza; COND=EVEN executa mesmo após um abend. O IF/THEN/ELSE/ENDIF é mais legível quando a regra tem mais de uma condição: O IF é avaliado na hora de decidir o próximo step, quando o retorno anterior já está disponível. A condição STEP01.RC = 0 consulta o retorno do step anterior; ABEND testa terminação anormal. O IEFBR14 do ELSE não faz nada: é um programa vazio usado para criar ou apagar data sets por meio de seus DD. Logs: onde olhar primeiro Quando um job falha, o spool tem três data sets que contam a história: - JESMSGLG : mensagens do JES, início e fim do job, erros de JCL e conversão. - JESJCL : o JCL expandido, com símbolos substituídos e procedimentos abertos. - JESYSMSG : mensagens do sistema durante a execução, incluindo alocação, abends e códigos IEC. No SDSF, ST mostra o status do job, LOG abre o JESMSGLG e OUT lista as saídas. O JESYSMSG costuma apontar o data set e a operação que falharam; o JESJCL ajuda a confirmar se o DD foi montado como você imaginava. Códigos de retorno não são todos iguais: 0000 é sucesso, 0004 é aviso, 0008 é erro e 0012 é erro grave. Um ABEND como S0C7 indica dado numérico inválido, geralmente um campo PIC 9 que recebeu texto; S806 indica programa não encontrado na biblioteca. Erros de JCL aparecem antes da execução, muitas vezes no JESMSGLG. Checklist antes do submit Confira os nomes dos data sets e o DISP; um NEW com nome já catalogado falha na alocação. Verifique se o SPACE cabe no volume e se o DCB combina com o programa. Use TYPRUN=SCAN para validar a sintaxe sem executar. E lembre-se de que MSGCLASS determina onde a saída aparece: sem ele, o relatório pode ir para uma classe que ninguém está olhando.",
       "file": "content/mainframe/jcl/jcl-job.md"
     },
+    "jenkins-avancado": {
+      "id": "jenkins-avancado",
+      "category": "devops",
+      "course": "jenkins",
+      "emoji": "⚙️",
+      "title": "Ramos, paralelismo e segredos",
+      "summary": "Executar stages em paralelo, condicionar por branch e injetar credenciais sem vazar.",
+      "level": "intermediário",
+      "minutes": 12,
+      "order": 3,
+      "symbol": "",
+      "objectives": [
+        "Paralelizar stages independentes",
+        "Condicionar execução com when",
+        "Usar credenciais sem expor valores no log"
+      ],
+      "takeaways": [
+        "Paralelo acelera; o tempo do pipeline é o do ramo mais lento",
+        "when evita trabalho inútil (ex.: deploy só na main)",
+        "withCredentials mascara segredos no log"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Como impedir que o stage de deploy rode em branches de feature?",
+        "hint": "Existe uma diretiva de condição por branch.",
+        "choices": [
+          "Apagando o stage",
+          "when { branch 'main' }",
+          "Rodando manualmente sempre"
+        ],
+        "answer": "when { branch 'main' }",
+        "explanation": "O bloco when condiciona o stage: só executa quando a expressão é verdadeira — deploy restrito à main é o caso clássico."
+      },
+      "body": "## Paralelizar o independente\n\nLint, testes unitários e build não dependem entre si — rode juntos:\n\n```groovy\nstage('Verificar') {\n  parallel {\n    stage('Lint') { steps { sh 'npm run lint' } }\n    stage('Testes') { steps { sh 'npm test' } }\n    stage('Build') { steps { sh 'npm run build' } }\n  }\n}\n```\n\nO tempo do bloco é o do ramo mais lento, não a soma. Em pipelines longos, é a otimização mais barata que existe.\n\n## Condicionar com when\n\n```groovy\nstage('Deploy') {\n  when { branch 'main' }\n  steps { sh './deploy.sh' }\n}\n```\n\nDeploy em toda branch de feature seria caos (e custo). O `when` aceita branch, tags, mudanças em paths e expressões — use para pular o que não faz sentido naquele contexto.\n\n## Segredos sem vazamento\n\nTokens e senhas nunca vão hardcoded no Jenkinsfile. Cadastre em **Credentials** e injete com `withCredentials`:\n\n```groovy\nwithCredentials([string(credentialsId: 'api-token', variable: 'TOKEN')]) {\n  sh 'curl -H \"Authorization: Bearer $TOKEN\" ...'\n}\n```\n\nO Jenkins **mascara** o valor no log (mostra `****`). E ative o mascaramento global: log com segredo em texto claro é incidente de segurança esperando para acontecer.\n\n> Próximo passo: diagnosticar builds vermelhos como um detetive.",
+      "text": "Ramos, paralelismo e segredos Executar stages em paralelo, condicionar por branch e injetar credenciais sem vazar. Paralelizar o independente Lint, testes unitários e build não dependem entre si — rode juntos: O tempo do bloco é o do ramo mais lento, não a soma. Em pipelines longos, é a otimização mais barata que existe. Condicionar com when Deploy em toda branch de feature seria caos (e custo). O when aceita branch, tags, mudanças em paths e expressões — use para pular o que não faz sentido naquele contexto. Segredos sem vazamento Tokens e senhas nunca vão hardcoded no Jenkinsfile. Cadastre em Credentials e injete com withCredentials: O Jenkins mascara o valor no log (mostra ). E ative o mascaramento global: log com segredo em texto claro é incidente de segurança esperando para acontecer. Próximo passo: diagnosticar builds vermelhos como um detetive.",
+      "file": "content/devops/jenkins/jenkins-avancado.md"
+    },
+    "jenkins-diagnostico": {
+      "id": "jenkins-diagnostico",
+      "category": "devops",
+      "course": "jenkins",
+      "emoji": "🕵️",
+      "title": "Build vermelho: diagnosticar",
+      "summary": "Ler logs de trás para frente, classificar a falha e estabilizar builds instáveis.",
+      "level": "intermediário",
+      "minutes": 10,
+      "order": 4,
+      "symbol": "",
+      "objectives": [
+        "Localizar a causa raiz no log do stage",
+        "Classificar falhas: código, ambiente ou flaky",
+        "Aplicar retries e timeouts com critério"
+      ],
+      "takeaways": [
+        "Leia o log de baixo para cima: o erro está perto do fim",
+        "Falha que some sozinha é flaky — registre, não ignore",
+        "Retry mascara instabilidade; corrija a causa quando der"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Um teste falha 1 vez a cada 20 builds, sem mudança no código. Como classificar?",
+        "hint": "Falha intermitente sem causa no código tem nome.",
+        "choices": [
+          "Bug de lógica",
+          "Teste flaky",
+          "Erro de compilação"
+        ],
+        "answer": "Teste flaky",
+        "explanation": "Flaky = passa e falha sem alteração no código (timing, rede, ordem de execução). Precisa de quarentena e correção, não de retry infinito que esconde o problema."
+      },
+      "body": "## Leia de trás para frente\n\nO log de um build quebrou tem centenas de linhas; a causa está quase sempre **perto do fim** — no stage vermelho, nas últimas 30 linhas. Abra o stage, role até o final e suba até o primeiro erro real (não os desdobramentos dele).\n\n## Classifique antes de agir\n\n1. **Código** — teste quebrou por mudança real: devolve ao autor com o trecho do log.\n2. **Ambiente** — faltou dependência, disco cheio, rede instável: conserta a infra, não o app.\n3. **Flaky** — falha intermitente sem causa no código: marque, isole (quarentena) e corrija a condição de corrida; retry cego só adia.\n\n## Estabilizando com critério\n\n```groovy\noptions {\n  timeout(time: 20, unit: 'MINUTES')\n}\n```\n\nTimeout global evita build pendurado consumindo executor para sempre. Retry (`retry(2)`) faz sentido para **rede instável** documentada — nunca como tapete para teste flaky. E a métrica que importa: taxa de vermelho por semana, caindo.\n\n> Fim do curso. Para empacotar o artefato testado, veja Docker; para orquestrar, Kubernetes.",
+      "text": "Build vermelho: diagnosticar Ler logs de trás para frente, classificar a falha e estabilizar builds instáveis. Leia de trás para frente O log de um build quebrou tem centenas de linhas; a causa está quase sempre perto do fim — no stage vermelho, nas últimas 30 linhas. Abra o stage, role até o final e suba até o primeiro erro real (não os desdobramentos dele). Classifique antes de agir 1. Código — teste quebrou por mudança real: devolve ao autor com o trecho do log. 2. Ambiente — faltou dependência, disco cheio, rede instável: conserta a infra, não o app. 3. Flaky — falha intermitente sem causa no código: marque, isole (quarentena) e corrija a condição de corrida; retry cego só adia. Estabilizando com critério Timeout global evita build pendurado consumindo executor para sempre. Retry (retry(2)) faz sentido para rede instável documentada — nunca como tapete para teste flaky. E a métrica que importa: taxa de vermelho por semana, caindo. Fim do curso. Para empacotar o artefato testado, veja Docker; para orquestrar, Kubernetes.",
+      "file": "content/devops/jenkins/jenkins-diagnostico.md"
+    },
+    "jenkins-intro": {
+      "id": "jenkins-intro",
+      "category": "devops",
+      "course": "jenkins",
+      "emoji": "🤖",
+      "title": "CI: integrar todo dia",
+      "summary": "O ciclo da integração contínua, o que o Jenkins automatiza e o primeiro job rodando.",
+      "level": "iniciante",
+      "minutes": 10,
+      "order": 1,
+      "symbol": "",
+      "objectives": [
+        "Explicar o ciclo da integração contínua",
+        "Mapear as etapas de um pipeline (build, teste, entrega)",
+        "Rodar um primeiro job freestyle"
+      ],
+      "takeaways": [
+        "CI = integrar cedo e com frequência, com verificação automática",
+        "Pipeline típico: checkout → build → teste → artefato",
+        "Job verde não garante qualidade, mas job vermelho garante problema"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Qual o principal ganho de integrar o código várias vezes ao dia?",
+        "hint": "Pense no tamanho do conflito.",
+        "choices": [
+          "Menos testes necessários",
+          "Conflitos pequenos e recentes, fáceis de resolver",
+          "Deploys maiores e raros"
+        ],
+        "answer": "Conflitos pequenos e recentes, fáceis de resolver",
+        "explanation": "Integrações frequentes geram divergências pequenas e frescas na memória; branches de semanas acumulam conflitos grandes e esquecidos."
+      },
+      "body": "## Integrar dói — então integre sempre\n\nJuntar o trabalho de várias pessoas num branch principal dói proporcionalmente ao tempo separado. Integração contínua (CI) inverte a lógica: **integre várias vezes ao dia**, e cada integração dói quase nada. O Jenkins é o robô que executa a verificação a cada push, sem depender de ninguém lembrar.\n\n## O pipeline padrão\n\nToda esteira tem o mesmo esqueleto, qualquer que seja a linguagem:\n\n1. **Checkout** — baixa o código do commit.\n2. **Build** — compila/empacota (`npm run build`, `mvn package`).\n3. **Teste** — roda a suíte; falhou, para tudo.\n4. **Artefato** — guarda o pacote versionado para deploy.\n\nSe qualquer etapa falha, o pipeline fica **vermelho** e avisa o time. Verde significa \"pronto para seguir\", não \"livre de bugs\" — testes ruins passam verdes.\n\n## Primeiro contato: job freestyle\n\nO job mais simples no Jenkins executa comandos de shell ao ser disparado:\n\n```bash\nnode --version\nnpm ci\nnpm test\nnpm run build\n```\n\nConfigure o gatilho (a cada push, por polling ou webhook) e observe o histórico de bolinhas: azul/verde passou, vermelho quebrou. Esse feedback em minutos muda o comportamento do time — ninguém quer ser \"quem quebrou o build\".\n\n> Próximo passo: pipelines como código com Jenkinsfile.",
+      "text": "CI: integrar todo dia O ciclo da integração contínua, o que o Jenkins automatiza e o primeiro job rodando. Integrar dói — então integre sempre Juntar o trabalho de várias pessoas num branch principal dói proporcionalmente ao tempo separado. Integração contínua (CI) inverte a lógica: integre várias vezes ao dia , e cada integração dói quase nada. O Jenkins é o robô que executa a verificação a cada push, sem depender de ninguém lembrar. O pipeline padrão Toda esteira tem o mesmo esqueleto, qualquer que seja a linguagem: 1. Checkout — baixa o código do commit. 2. Build — compila/empacota (npm run build, mvn package). 3. Teste — roda a suíte; falhou, para tudo. 4. Artefato — guarda o pacote versionado para deploy. Se qualquer etapa falha, o pipeline fica vermelho e avisa o time. Verde significa \"pronto para seguir\", não \"livre de bugs\" — testes ruins passam verdes. Primeiro contato: job freestyle O job mais simples no Jenkins executa comandos de shell ao ser disparado: Configure o gatilho (a cada push, por polling ou webhook) e observe o histórico de bolinhas: azul/verde passou, vermelho quebrou. Esse feedback em minutos muda o comportamento do time — ninguém quer ser \"quem quebrou o build\". Próximo passo: pipelines como código com Jenkinsfile.",
+      "file": "content/devops/jenkins/jenkins-intro.md"
+    },
+    "jenkins-pipeline": {
+      "id": "jenkins-pipeline",
+      "category": "devops",
+      "course": "jenkins",
+      "emoji": "🧱",
+      "title": "Pipelines como código",
+      "summary": "Stages e steps no Jenkinsfile declarativo, agentes e o que versionar junto do app.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 2,
+      "symbol": "",
+      "objectives": [
+        "Estruturar um pipeline em stages e steps",
+        "Escolher onde cada stage roda (agent)",
+        "Versionar o Jenkinsfile junto do código"
+      ],
+      "takeaways": [
+        "Stage = fase; step = comando dentro da fase",
+        "Pipeline no repo = esteira versionada e auditável",
+        "agent define o ambiente de cada stage"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Por que guardar o Jenkinsfile no mesmo repositório do app?",
+        "hint": "Pense em mudar o build junto do código.",
+        "choices": [
+          "Porque o Jenkins exige",
+          "Para versionar a esteira junto: branch nova testa build novo",
+          "Para economizar disco"
+        ],
+        "answer": "Para versionar a esteira junto: branch nova testa build novo",
+        "explanation": "Pipeline como código viaja com o branch: mudar dependência e ajustar o build saem no mesmo commit, testados juntos antes do merge."
+      },
+      "body": "## Da caixa de cliques ao código\n\nJobs freestyle se configuram clicando na interface — rápido para começar, pesadelo para auditar, replicar ou revisar. O **pipeline como código** descreve a esteira num `Jenkinsfile` versionado junto do aplicativo.\n\n## Anatomia mínima\n\n```groovy\npipeline {\n  agent any\n  stages {\n    stage('Instalar') {\n      steps {\n        sh 'npm ci'\n      }\n    }\n    stage('Testar') {\n      steps {\n        sh 'npm test'\n      }\n    }\n    stage('Build') {\n      steps {\n        sh 'npm run build'\n      }\n    }\n  }\n}\n```\n\n- **pipeline** — o bloco raiz.\n- **agent any** — qualquer executor disponível serve (depois refinamos).\n- **stage** — uma fase nomeada, visível como coluna no gráfico do build.\n- **steps/step `sh`** — os comandos de fato.\n\n## Onde roda: agentes\n\n`agent any` usa qualquer executor livre. Para controle fino, restrinja por rótulo — `agent { label 'docker' }` — garantindo, por exemplo, que builds de container rodem em máquinas com Docker. Agentes podem ser estáticos ou efêmeros (criados por build e descartados), o que isola sujeira entre execuções.\n\n> Próximo passo: condições, paralelismo e segredos no Jenkinsfile.",
+      "text": "Pipelines como código Stages e steps no Jenkinsfile declarativo, agentes e o que versionar junto do app. Da caixa de cliques ao código Jobs freestyle se configuram clicando na interface — rápido para começar, pesadelo para auditar, replicar ou revisar. O pipeline como código descreve a esteira num Jenkinsfile versionado junto do aplicativo. Anatomia mínima - pipeline — o bloco raiz. - agent any — qualquer executor disponível serve (depois refinamos). - stage — uma fase nomeada, visível como coluna no gráfico do build. - steps/step sh — os comandos de fato. Onde roda: agentes agent any usa qualquer executor livre. Para controle fino, restrinja por rótulo — agent { label 'docker' } — garantindo, por exemplo, que builds de container rodem em máquinas com Docker. Agentes podem ser estáticos ou efêmeros (criados por build e descartados), o que isola sujeira entre execuções. Próximo passo: condições, paralelismo e segredos no Jenkinsfile.",
+      "file": "content/devops/jenkins/jenkins-pipeline.md"
+    },
     "js-dom": {
       "id": "js-dom",
       "category": "web",
@@ -5260,6 +5504,166 @@
       "text": "Services: endereço estável Expor Pods com Services, entender ClusterIP/NodePort/LoadBalancer e checar com port-forward. O problema do endereço Pods morrem e renascem com IPs diferentes. Nenhum cliente — nem outro serviço do cluster — deveria apontar para um IP de Pod. O Service resolve isso: um nome DNS e um IP virtual estáveis que distribuem o tráfego entre os Pods saudáveis do momento. O selector casa com os rótulos dos Pods (os mesmos do Deployment). O Service observa quem está pronto e balanceia entre eles — Pod novo entra na rota, Pod morto sai. Os três tipos - ClusterIP (padrão) — acessível só de dentro do cluster. É o tipo certo para comunicação entre serviços (API chamando banco, frontend chamando API interna). - NodePort — abre a mesma porta em todos os nodes . Útil para testes e clusters locais, raramente para produção. - LoadBalancer — pede ao provedor de nuvem um IP/balanceador externo . É a porta de entrada pública do serviço. Testando sem expor O port-forward tunela localhost:8080 até o Service, sem criar nada no cluster. Perfeito para conferir no navegador antes de decidir como expor de verdade. Fim do curso. Para tráfego HTTP com roteamento por domínio e TLS, o próximo passo natural é o Ingress.",
       "file": "content/devops/kubernetes/k8s-servicos.md"
     },
+    "kafka-durabilidade": {
+      "id": "kafka-durabilidade",
+      "category": "big-data",
+      "course": "kafka",
+      "emoji": "💾",
+      "title": "Durabilidade: não perder nada",
+      "summary": "Replicação entre brokers, acks do producer e retenção: o tripé contra perda de dados.",
+      "level": "intermediário",
+      "minutes": 12,
+      "order": 4,
+      "symbol": "",
+      "objectives": [
+        "Explicar réplicas, líder e ISR",
+        "Escolher o nível de ack por criticidade",
+        "Dimensionar retenção por tempo e tamanho"
+      ],
+      "takeaways": [
+        "Fator de replicação 3 tolera a perda de 2 brokers",
+        "acks=all + min.insync.replicas = escrita realmente durável",
+        "Retenção define por quanto tempo o passado é reprocessável"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Qual combinação garante que a mensagem sobrevive à queda de 1 broker (com RF=3)?",
+        "hint": "A escrita precisa alcançar réplicas sincronizadas suficientes.",
+        "choices": [
+          "acks=0",
+          "acks=1",
+          "acks=all com min.insync.replicas=2"
+        ],
+        "answer": "acks=all com min.insync.replicas=2",
+        "explanation": "acks=all exige confirmação de todas as réplicas sincronizadas (ISR); com mínimo 2, a mensagem está em 2 brokers antes de confirmar — a queda de 1 não a leva."
+      },
+      "body": "## Cópias em brokers diferentes\n\nCada partição tem um **líder** (atende leitura/escrita) e **réplicas** em outros brokers. O conjunto sincronizado é o **ISR**. Com fator de replicação 3, a partição existe em 3 máquinas: o cluster tolera 2 quedas sem perder dados nem disponibilidade de leitura (após eleição de novo líder).\n\n## O preço da certeza: acks\n\nO producer escolhe quanta confirmação exige:\n\n- **`acks=0`** — dispara e esquece. Mais rápido, pode perder tudo.\n- **`acks=1`** — o líder confirmou. Perde se o líder cair antes de replicar.\n- **`acks=all`** — todas as ISR confirmaram. Lento, durável.\n\nCombine `acks=all` com `min.insync.replicas=2` no tópico: a escrita só confirma com 2 cópias persistidas. É o padrão para dados que não podem sumir (pedidos, pagamentos).\n\n## Retenção: por quanto tempo o passado existe\n\n```bash\n# exemplo de configuração do tópico\nretention.ms=604800000        # 7 dias\nretention.bytes=10737418240   # ou 10 GB, o que vier primeiro\n```\n\nRetenção por **tempo** serve a reprocessamentos recentes; por **tamanho**, a disco limitado. Tópico de auditoria guarda meses; tópico de telemetria, horas. Dimensionar retenção é dimensionar custo de disco — e o poder de voltar no tempo.\n\n> Fim do curso. Para processamento em lote e SQL distribuído, veja Spark; para dashboards, Power BI.",
+      "text": "Durabilidade: não perder nada Replicação entre brokers, acks do producer e retenção: o tripé contra perda de dados. Cópias em brokers diferentes Cada partição tem um líder (atende leitura/escrita) e réplicas em outros brokers. O conjunto sincronizado é o ISR . Com fator de replicação 3, a partição existe em 3 máquinas: o cluster tolera 2 quedas sem perder dados nem disponibilidade de leitura (após eleição de novo líder). O preço da certeza: acks O producer escolhe quanta confirmação exige: - acks=0 — dispara e esquece. Mais rápido, pode perder tudo. - acks=1 — o líder confirmou. Perde se o líder cair antes de replicar. - acks=all — todas as ISR confirmaram. Lento, durável. Combine acks=all com min.insync.replicas=2 no tópico: a escrita só confirma com 2 cópias persistidas. É o padrão para dados que não podem sumir (pedidos, pagamentos). Retenção: por quanto tempo o passado existe Retenção por tempo serve a reprocessamentos recentes; por tamanho , a disco limitado. Tópico de auditoria guarda meses; tópico de telemetria, horas. Dimensionar retenção é dimensionar custo de disco — e o poder de voltar no tempo. Fim do curso. Para processamento em lote e SQL distribuído, veja Spark; para dashboards, Power BI.",
+      "file": "content/big-data/kafka/kafka-durabilidade.md"
+    },
+    "kafka-grupos": {
+      "id": "kafka-grupos",
+      "category": "big-data",
+      "course": "kafka",
+      "emoji": "👥",
+      "title": "Consumer groups: escalar a leitura",
+      "summary": "Dividir partições entre consumidores, rebalancear e dimensionar pelo número de partições.",
+      "level": "intermediário",
+      "minutes": 12,
+      "order": 3,
+      "symbol": "",
+      "objectives": [
+        "Explicar como o grupo divide partições",
+        "Prever o efeito de adicionar ou remover consumers",
+        "Evitar os erros clássicos de rebalanceamento"
+      ],
+      "takeaways": [
+        "Partição é consumida por no máximo 1 membro do grupo",
+        "Consumers ociosos = partições < membros; gargalo = partições poucas",
+        "Rebalance pausa tudo brevemente; processamento lento causa loop"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Um tópico tem 4 partições e o grupo tem 6 consumers. O que acontece?",
+        "hint": "Cada partição alimenta no máximo um membro.",
+        "choices": [
+          "Cada consumer lê 4 partições",
+          "4 consomem, 2 ficam ociosos",
+          "As partições se dividem em 6"
+        ],
+        "answer": "4 consomem, 2 ficam ociosos",
+        "explanation": "Uma partição só pode ser atribuída a um membro do grupo; com mais membros que partições, o excedente fica ocioso. Para escalar leitura, aumente partições."
+      },
+      "body": "## Um grupo, várias bocas\n\nConsumers com o mesmo `group_id` formam um **grupo**: o Kafka reparte as partições entre eles, cada partição para exatamente um membro. É assim que o consumo escala horizontalmente — adicione consumers até cobrir as partições.\n\n## A matemática do paralelismo\n\n- **Membros ≤ partições:** cada um pega sua fatia. Ideal.\n- **Membros > partições:** excedente **ocioso**. Mais consumers não ajudam.\n- **Quer mais vazão?** Aumente o número de **partições** do tópico (decisão de criação; aumentar depois redistribui chaves).\n\nGrupos diferentes são independentes: `faturamento` e `recomendacao` leem o mesmo tópico cada um no seu ritmo, sem se atrapalhar.\n\n## Rebalance: a dança das cadeiras\n\nQuando um membro entra, sai ou trava, o grupo **rebalanceia**: pausa tudo, redistribui partições, retoma. Durante a pausa, ninguém consome. O erro clássico é processamento mais lento que o timeout de sessão — o grupo acha que o membro morreu, rebalanceia, e o ciclo se repete eternamente. Sintomas: consumo travado com consumers vivos. Curas: processar mais rápido, aumentar `max.poll.interval.ms` ou reduzir `max.poll.records`.\n\n> Próximo passo: durabilidade — replicação, acks e retenção.",
+      "text": "Consumer groups: escalar a leitura Dividir partições entre consumidores, rebalancear e dimensionar pelo número de partições. Um grupo, várias bocas Consumers com o mesmo group id formam um grupo : o Kafka reparte as partições entre eles, cada partição para exatamente um membro. É assim que o consumo escala horizontalmente — adicione consumers até cobrir as partições. A matemática do paralelismo - Membros ≤ partições: cada um pega sua fatia. Ideal. - Membros partições: excedente ocioso . Mais consumers não ajudam. - Quer mais vazão? Aumente o número de partições do tópico (decisão de criação; aumentar depois redistribui chaves). Grupos diferentes são independentes: faturamento e recomendacao leem o mesmo tópico cada um no seu ritmo, sem se atrapalhar. Rebalance: a dança das cadeiras Quando um membro entra, sai ou trava, o grupo rebalanceia : pausa tudo, redistribui partições, retoma. Durante a pausa, ninguém consome. O erro clássico é processamento mais lento que o timeout de sessão — o grupo acha que o membro morreu, rebalanceia, e o ciclo se repete eternamente. Sintomas: consumo travado com consumers vivos. Curas: processar mais rápido, aumentar max.poll.interval.ms ou reduzir max.poll.records. Próximo passo: durabilidade — replicação, acks e retenção.",
+      "file": "content/big-data/kafka/kafka-grupos.md"
+    },
+    "kafka-intro": {
+      "id": "kafka-intro",
+      "category": "big-data",
+      "course": "kafka",
+      "emoji": "🌊",
+      "title": "Kafka: o log que virou plataforma",
+      "summary": "Eventos como log distribuído, tópicos e partições, e quando Kafka vence fila tradicional.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 1,
+      "symbol": "",
+      "objectives": [
+        "Explicar eventos como log imutável e ordenado",
+        "Diferenciar tópico, partição e offset",
+        "Decidir entre Kafka e fila tradicional"
+      ],
+      "takeaways": [
+        "Tópico = categoria de eventos; partição = fatia ordenada",
+        "Consumidores leem no próprio ritmo via offsets",
+        "Retenção por tempo/tamanho permite reprocessar o passado"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O que permite a um consumer novo ler eventos antigos no Kafka?",
+        "hint": "A mensagem não some após a leitura.",
+        "choices": [
+          "O offset inicial configurável, pois mensagens são retidas",
+          "Um backup manual prévio",
+          "Nada; eventos antigos se perdem"
+        ],
+        "answer": "O offset inicial configurável, pois mensagens são retidas",
+        "explanation": "O Kafka retém mensagens por tempo/tamanho configurados; um consumer pode começar do início (earliest) e reprocessar tudo — impossível em filas que apagam ao entregar."
+      },
+      "body": "## Tudo é evento\n\nPedidos criados, cliques, leituras de sensor — sistemas modernos conversam por **eventos**: fatos imutáveis do que aconteceu. O Kafka é o correio central desses fatos: quem gera publica, quem precisa consome, cada um no seu ritmo, sem acoplamento direto.\n\n## Tópicos e partições\n\nUm **tópico** é uma categoria nomeada de eventos (`pedidos`, `cliques`). Dentro dele, **partições** são fatias ordenadas que permitem paralelismo: cada partição é um log sequenciado onde a posição de cada mensagem se chama **offset**.\n\nA partição é também a unidade de escala e de ordem: mensagens com a mesma chave vão sempre para a mesma partição — garantia de ordem por chave (ex.: todos os eventos do pedido 42 na ordem certa).\n\n## Kafka vs. fila tradicional\n\n- **Fila (RabbitMQ & cia):** mensagem entregue é mensagem removida; foco em distribuir tarefas.\n- **Kafka:** mensagem **retida** por tempo/tamanho; múltiplos consumidores leem o mesmo evento, cada um no seu offset, inclusive reprocessando o passado.\n\nEscolha fila para trabalho a fazer; escolha Kafka para fatos a observar — especialmente quando vários sistemas precisam do mesmo evento.\n\n> Próximo passo: producers e consumers na prática.",
+      "text": "Kafka: o log que virou plataforma Eventos como log distribuído, tópicos e partições, e quando Kafka vence fila tradicional. Tudo é evento Pedidos criados, cliques, leituras de sensor — sistemas modernos conversam por eventos : fatos imutáveis do que aconteceu. O Kafka é o correio central desses fatos: quem gera publica, quem precisa consome, cada um no seu ritmo, sem acoplamento direto. Tópicos e partições Um tópico é uma categoria nomeada de eventos (pedidos, cliques). Dentro dele, partições são fatias ordenadas que permitem paralelismo: cada partição é um log sequenciado onde a posição de cada mensagem se chama offset . A partição é também a unidade de escala e de ordem: mensagens com a mesma chave vão sempre para a mesma partição — garantia de ordem por chave (ex.: todos os eventos do pedido 42 na ordem certa). Kafka vs. fila tradicional - Fila (RabbitMQ & cia): mensagem entregue é mensagem removida; foco em distribuir tarefas. - Kafka: mensagem retida por tempo/tamanho; múltiplos consumidores leem o mesmo evento, cada um no seu offset, inclusive reprocessando o passado. Escolha fila para trabalho a fazer; escolha Kafka para fatos a observar — especialmente quando vários sistemas precisam do mesmo evento. Próximo passo: producers e consumers na prática.",
+      "file": "content/big-data/kafka/kafka-intro.md"
+    },
+    "kafka-prod-cons": {
+      "id": "kafka-prod-cons",
+      "category": "big-data",
+      "course": "kafka",
+      "emoji": "📨",
+      "title": "Producers e consumers",
+      "summary": "Publicar com chave de particionamento, consumir com poll e confirmar com commit.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 2,
+      "symbol": "",
+      "objectives": [
+        "Publicar mensagens com chave",
+        "Consumir em loop com poll",
+        "Confirmar offsets com commit"
+      ],
+      "takeaways": [
+        "Chave decide a partição (e a ordem por entidade)",
+        "poll entrega lotes; seu código processa um a um",
+        "Commit marca até onde foi; sem ele, reprocessa"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Para que serve o commit de offsets do consumer?",
+        "hint": "Ele marca progresso de leitura.",
+        "choices": [
+          "Apagar as mensagens",
+          "Registrar até onde leu, para retomar sem repetir",
+          "Acelerar o broker"
+        ],
+        "answer": "Registrar até onde leu, para retomar sem repetir",
+        "explanation": "O offset commitado é o marcador de progresso; ao reiniciar, o consumer retoma dali. Sem commit, ele relê tudo desde o último ponto marcado."
+      },
+      "body": "## Publicando com chave\n\n```python\nfrom kafka import KafkaProducer\nimport json\n\nproducer = KafkaProducer(\n    bootstrap_servers=\"kafka:9092\",\n    value_serializer=lambda v: json.dumps(v).encode(),\n)\nproducer.send(\"pedidos\", key=b\"42\", value={\"total\": 189.9})\nproducer.flush()\n```\n\nA `key` decide a partição (mesma chave, mesma partição, ordem garantida). Sem chave, as mensagens se espalham round-robin — bom para distribuir carga, ruim quando a ordem por entidade importa.\n\n## Consumindo em loop\n\n```python\nfrom kafka import KafkaConsumer\n\nconsumer = KafkaConsumer(\n    \"pedidos\",\n    bootstrap_servers=\"kafka:9092\",\n    group_id=\"faturamento\",\n    auto_offset_reset=\"earliest\",\n)\nfor msg in consumer:\n    processar(msg.value)   # poll implícito no iterador\n```\n\nO loop bloqueia em `poll` esperando lotes; cada mensagem chega com tópico, partição e offset. O `group_id` identifica o grupo (detalhe na próxima aula); `earliest` diz para começar do início se nunca leu.\n\n## Confirmando: o commit\n\nPor padrão, offsets são commitados periodicamente em background — simples, mas pode **repetir** (falhou depois de processar, antes do commit) ou **pular** (commit antes de processar e caiu no meio). Para controle fino, desligue o autocommit e confirme manualmente após processar cada lote. Escolha consciente entre \"ao menos uma vez\" e \"no máximo uma vez\" — exatamente-uma-vez exige idempotência ou transações.\n\n> Próximo passo: consumer groups — escalar o consumo.",
+      "text": "Producers e consumers Publicar com chave de particionamento, consumir com poll e confirmar com commit. Publicando com chave A key decide a partição (mesma chave, mesma partição, ordem garantida). Sem chave, as mensagens se espalham round-robin — bom para distribuir carga, ruim quando a ordem por entidade importa. Consumindo em loop O loop bloqueia em poll esperando lotes; cada mensagem chega com tópico, partição e offset. O group id identifica o grupo (detalhe na próxima aula); earliest diz para começar do início se nunca leu. Confirmando: o commit Por padrão, offsets são commitados periodicamente em background — simples, mas pode repetir (falhou depois de processar, antes do commit) ou pular (commit antes de processar e caiu no meio). Para controle fino, desligue o autocommit e confirme manualmente após processar cada lote. Escolha consciente entre \"ao menos uma vez\" e \"no máximo uma vez\" — exatamente-uma-vez exige idempotência ou transações. Próximo passo: consumer groups — escalar o consumo.",
+      "file": "content/big-data/kafka/kafka-prod-cons.md"
+    },
     "kotlin-colecoes": {
       "id": "kotlin-colecoes",
       "category": "java-e-jvm",
@@ -5452,6 +5856,166 @@
       "body": "## Os dois eixos\n\nNo eixo horizontal está o TEMPO (dias, semanas) e no vertical o PREÇO. Cada ponto é o fechamento de um pregão. Antes de qualquer análise, escolha a janela: 30 dias mostra o curtíssimo prazo, 1 ano mostra o ciclo. A mesma ação parece \"em queda\" em 1 mês e \"em alta\" em 5 anos — a janela é parte da análise.\n\n## Linha vs candles\n\nA linha de fechamento é o suficiente para começar. Candlesticks mostram abertura, máxima, mínima e fechamento de cada dia: o corpo é a abertura→fechamento e as pavias são as extremidades. Corpo verde/azul = dia de alta; vermelho = dia de baixa. Candles servem para ver CONFLITO do dia; a linha serve para ver DIREÇÃO.\n\n## O que o gráfico não diz\n\nGráfico mostra o que JÁ aconteceu. Ele não sabe se a empresa vai bater lucro, se o governo vai mudar a regra ou se vem notícia. Por isso preço é uma das três pernas da análise (com fundamentos e cenário) — nunca a única.\n\n## Exemplo guiado no app (passo a passo)\n\nAbra o Tracking em PETR4: 1) anote tendência, RSI e MM20/MM50 do card; 2) localize S1 e R1 no gráfico e calcule ganho/risco na hora; 3) compare com a mesma leitura de 1 mês atrás (mude a janela) e escreva em 2 linhas o que mudou. Repita em 3 papéis diferentes na mesma semana — o padrão de leitura vira hábito quando o gesto é idêntico.\n\n## Erros comuns e checklist\n\nErro 1: concluir pela janela errada (zoom de 1 mês para tese de 1 ano). Erro 2: usar um indicador sozinho como gatilho. Erro 3: confundir explicação com previsão (\"entendi, então vai subir\"). Checklist antes de fechar a aula: consigo explicar em voz alta em 30 segundos? anotei 1 exemplo real? sei qual é o próximo passo no app (Tracking, Radar ou Diário)? Se algum for não, releia só aquela seção.",
       "text": "Como ler um gráfico de preço Eixos, janela de tempo e o que o preço está contando. Os dois eixos No eixo horizontal está o TEMPO (dias, semanas) e no vertical o PREÇO. Cada ponto é o fechamento de um pregão. Antes de qualquer análise, escolha a janela: 30 dias mostra o curtíssimo prazo, 1 ano mostra o ciclo. A mesma ação parece \"em queda\" em 1 mês e \"em alta\" em 5 anos — a janela é parte da análise. Linha vs candles A linha de fechamento é o suficiente para começar. Candlesticks mostram abertura, máxima, mínima e fechamento de cada dia: o corpo é a abertura→fechamento e as pavias são as extremidades. Corpo verde/azul = dia de alta; vermelho = dia de baixa. Candles servem para ver CONFLITO do dia; a linha serve para ver DIREÇÃO. O que o gráfico não diz Gráfico mostra o que JÁ aconteceu. Ele não sabe se a empresa vai bater lucro, se o governo vai mudar a regra ou se vem notícia. Por isso preço é uma das três pernas da análise (com fundamentos e cenário) — nunca a única. Exemplo guiado no app (passo a passo) Abra o Tracking em PETR4: 1) anote tendência, RSI e MM20/MM50 do card; 2) localize S1 e R1 no gráfico e calcule ganho/risco na hora; 3) compare com a mesma leitura de 1 mês atrás (mude a janela) e escreva em 2 linhas o que mudou. Repita em 3 papéis diferentes na mesma semana — o padrão de leitura vira hábito quando o gesto é idêntico. Erros comuns e checklist Erro 1: concluir pela janela errada (zoom de 1 mês para tese de 1 ano). Erro 2: usar um indicador sozinho como gatilho. Erro 3: confundir explicação com previsão (\"entendi, então vai subir\"). Checklist antes de fechar a aula: consigo explicar em voz alta em 30 segundos? anotei 1 exemplo real? sei qual é o próximo passo no app (Tracking, Radar ou Diário)? Se algum for não, releia só aquela seção.",
       "file": "content/investimentos/fundamentos/leitura-grafico.md"
+    },
+    "linux-intro": {
+      "id": "linux-intro",
+      "category": "devops",
+      "course": "linux",
+      "emoji": "🐧",
+      "title": "Linux: o sistema dos servidores",
+      "summary": "Distribuições, terminal, sistema de arquivos e o manual embutido que responde tudo.",
+      "level": "iniciante",
+      "minutes": 10,
+      "order": 1,
+      "symbol": "",
+      "objectives": [
+        "Diferenciar kernel, distribuição e shell",
+        "Navegar e manipular arquivos pelo terminal",
+        "Consultar ajuda com man e --help"
+      ],
+      "takeaways": [
+        "Kernel + ferramentas + empacotamento = distribuição",
+        "Tudo é arquivo: configuração, dispositivo, processo",
+        "man e --help respondem antes do Google"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O que `man ls` faz?",
+        "hint": "man = manual.",
+        "choices": [
+          "Lista arquivos",
+          "Abre o manual do comando ls",
+          "Instala o ls"
+        ],
+        "answer": "Abre o manual do comando ls",
+        "explanation": "O man exibe a documentação completa do comando: descrição, opções e exemplos. É a primeira fonte antes de buscar fora."
+      },
+      "body": "## Por que Linux domina servidores\n\nO kernel Linux é livre, estável e roda em qualquer hardware — de roteador a supercomputador. Em cima dele, cada **distribuição** empacota ferramentas e um gerenciador de pacotes: Debian/Ubuntu usam `apt`, Red Hat/Fedora usam `dnf`, Arch usa `pacman`. Para operar servidores, a família Debian/Ubuntu é o ponto de partida mais comum.\n\n## O terminal sem medo\n\n```bash\npwd            # onde estou\nls -la         # o que há aqui (incluindo ocultos)\ncd /var/log   # entrar numa pasta\n```\n\nO prompt termina em `$` (usuário comum) ou `#` (root). O hábito base: `pwd` antes de agir, `ls` antes de mexer — orientação antes de operação.\n\n## Tudo é arquivo\n\nNo Linux, configuração (`/etc`), logs (`/var/log`), dispositivos (`/dev`) e até informações de processo (`/proc`) aparecem como arquivos. Isso unifica tudo: ler, buscar e redirecionar usam as mesmas ferramentas.\n\n```bash\ncat /etc/os-release   # qual distribuição é esta\nls /var/log           # onde moram os logs\n```\n\n## Ajuda embutida\n\n```bash\nls --help     # resumo rápido\nman ls        # manual completo (q sai)\n```\n\nQuase todo comando responde `--help`; os principais têm página de manual. Criar o reflexo de consultar antes de decorar economiza horas ao longo da carreira.\n\n> Próximo passo: permissões — quem pode ler, escrever e executar.",
+      "text": "Linux: o sistema dos servidores Distribuições, terminal, sistema de arquivos e o manual embutido que responde tudo. Por que Linux domina servidores O kernel Linux é livre, estável e roda em qualquer hardware — de roteador a supercomputador. Em cima dele, cada distribuição empacota ferramentas e um gerenciador de pacotes: Debian/Ubuntu usam apt, Red Hat/Fedora usam dnf, Arch usa pacman. Para operar servidores, a família Debian/Ubuntu é o ponto de partida mais comum. O terminal sem medo O prompt termina em $ (usuário comum) ou (root). O hábito base: pwd antes de agir, ls antes de mexer — orientação antes de operação. Tudo é arquivo No Linux, configuração (/etc), logs (/var/log), dispositivos (/dev) e até informações de processo (/proc) aparecem como arquivos. Isso unifica tudo: ler, buscar e redirecionar usam as mesmas ferramentas. Ajuda embutida Quase todo comando responde --help; os principais têm página de manual. Criar o reflexo de consultar antes de decorar economiza horas ao longo da carreira. Próximo passo: permissões — quem pode ler, escrever e executar.",
+      "file": "content/devops/linux/linux-intro.md"
+    },
+    "linux-permissoes": {
+      "id": "linux-permissoes",
+      "category": "devops",
+      "course": "linux",
+      "emoji": "🔐",
+      "title": "Permissões: quem pode o quê",
+      "summary": "Ler rwxr-xr--, chmod numérico e simbólico, dono com chown e o perigo do 777.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 2,
+      "symbol": "",
+      "objectives": [
+        "Interpretar a string de permissões do ls -l",
+        "Ajustar acesso com chmod numérico e simbólico",
+        "Trocar dono com chown e evitar o 777"
+      ],
+      "takeaways": [
+        "rwx para dono, grupo e outros — nessa ordem",
+        "chmod 755 = rwxr-xr-x; u+x libera execução só para o dono",
+        "777 libera tudo para todos: quase nunca é a resposta"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O que significa a permissão rwxr-xr--?",
+        "hint": "Três blocos de três: dono, grupo, outros.",
+        "choices": [
+          "Todos podem tudo",
+          "Dono total; grupo e outros só leem e executam",
+          "Só o dono acessa"
+        ],
+        "answer": "Dono total; grupo e outros só leem e executam",
+        "explanation": "rwx (dono) r-x (grupo) r-- (outros): o dono faz tudo; os demais leem e — em pastas — atravessam, mas não escrevem."
+      },
+      "body": "## Lendo o painel\n\n```bash\n-rwxr-xr-- 1 ana ana 2048 nov 30 app.sh\n```\n\nDa esquerda para a direita: tipo (`-` arquivo, `d` pasta), dono (`rwx`), grupo (`r-x`), outros (`r--`). Em pastas, o `x` significa \"atravessar/entrar\" — pasta sem `x` é intransitável mesmo com `r`.\n\n## chmod numérico\n\nCada letra vale um número: `r=4`, `w=2`, `x=1`. Some por bloco:\n\n```bash\nchmod 755 app.sh    # rwxr-xr-x — script executável por todos\nchmod 640 dados.txt # rw-r----- — só dono lê/escreve, grupo lê\nchmod 600 chave.pem # rw------- — só o dono, nem grupo\n```\n\nChave privada (`600`) e scripts compartilhados (`755`) cobrem a maioria dos casos reais.\n\n## chmod simbólico\n\n```bash\nchmod u+x app.sh      # dá execução ao dono\nchmod g-w dados.txt   # tira escrita do grupo\nchmod o= dados.txt    # outros: nada\n```\n\nA forma `quem+permissão` (`u` dono, `g` grupo, `o` outros, `a` todos) é mais legível para ajustes pontuais.\n\n## chown e o pecado do 777\n\n```bash\nchown ana:www dados/ -R   # dono ana, grupo www, recursivo\n```\n\n`chown` troca dono (e grupo após `:`). E sobre o `777` (todos fazem tudo): ele \"resolve\" erro de permissão destruindo a proteção. O certo é descobrir **quem** precisa de **qual** acesso e conceder só isso — privilégio mínimo, de novo.\n\n> Próximo passo: processos e systemd — o que está rodando e quem manda.",
+      "text": "Permissões: quem pode o quê Ler rwxr-xr--, chmod numérico e simbólico, dono com chown e o perigo do 777. Lendo o painel Da esquerda para a direita: tipo (- arquivo, d pasta), dono (rwx), grupo (r-x), outros (r--). Em pastas, o x significa \"atravessar/entrar\" — pasta sem x é intransitável mesmo com r. chmod numérico Cada letra vale um número: r=4, w=2, x=1. Some por bloco: Chave privada (600) e scripts compartilhados (755) cobrem a maioria dos casos reais. chmod simbólico A forma quem+permissão (u dono, g grupo, o outros, a todos) é mais legível para ajustes pontuais. chown e o pecado do 777 chown troca dono (e grupo após :). E sobre o 777 (todos fazem tudo): ele \"resolve\" erro de permissão destruindo a proteção. O certo é descobrir quem precisa de qual acesso e conceder só isso — privilégio mínimo, de novo. Próximo passo: processos e systemd — o que está rodando e quem manda.",
+      "file": "content/devops/linux/linux-permissoes.md"
+    },
+    "linux-processos": {
+      "id": "linux-processos",
+      "category": "devops",
+      "course": "linux",
+      "emoji": "⚙️",
+      "title": "Processos e systemd",
+      "summary": "Ver o que roda com ps, sinalizar com kill e gerenciar serviços com systemctl e journalctl.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 3,
+      "symbol": "",
+      "objectives": [
+        "Listar e filtrar processos",
+        "Encerrar processos com sinais adequados",
+        "Controlar serviços e ler seus logs"
+      ],
+      "takeaways": [
+        "ps aux + grep localiza; kill -15 pede, kill -9 impõe",
+        "systemctl gerencia serviços; enable liga no boot",
+        "journalctl -u mostra o log do serviço"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Por que preferir kill -15 a kill -9?",
+        "hint": "Um pede, o outro impõe.",
+        "choices": [
+          "Porque é mais rápido",
+          "Porque o -15 deixa o programa limpar antes de sair",
+          "Porque -9 não funciona"
+        ],
+        "answer": "Porque o -15 deixa o programa limpar antes de sair",
+        "explanation": "SIGTERM (-15) pede encerramento educado: o programa salva estado e fecha conexões. SIGKILL (-9) mata na hora, arriscando dados pela metade."
+      },
+      "body": "## O que está rodando?\n\n```bash\nps aux | grep nginx\ntop   # visão viva: CPU, memória, ordenado\n```\n\nO `ps aux` lista todos os processos; o `grep` filtra. O `top` (ou `htop`) mostra ao vivo quem consome CPU e memória — primeira parada quando o servidor \"está lento\".\n\n## Encerrando com educação\n\n```bash\nkill 1234        # SIGTERM: \"por favor, encerre\"\nkill -9 1234     # SIGKILL: encerra na marra\n```\n\nSempre tente o padrão (TERM) antes do `-9` (KILL). Programas bem escritos capturam o TERM para salvar trabalho; o KILL não dá chance. `killall nginx` mira pelo nome quando há vários PIDs.\n\n## Serviços com systemd\n\nServidores modernos usam **systemd** para manter serviços vivos:\n\n```bash\nsystemctl status nginx\nsudo systemctl restart nginx\nsudo systemctl enable nginx   # liga junto no boot\n```\n\n`status` mostra se está ativo, há quanto tempo e as últimas linhas de log. `enable` garante que sobreviva a um reboot — serviço que não sobe sozinho após reiniciar é incidente anunciado.\n\n## Logs do serviço\n\n```bash\njournalctl -u nginx -f        # acompanha ao vivo\njournalctl -u nginx --since \"1 hour ago\"  # recorte por tempo\n```\n\nO `journalctl -u` filtra o diário do sistema pelo serviço. Combinado com os arquivos em `/var/log`, cobre praticamente todo diagnóstico.\n\n> Próximo passo: rede e SSH — alcançar e inspecionar máquinas remotas.",
+      "text": "Processos e systemd Ver o que roda com ps, sinalizar com kill e gerenciar serviços com systemctl e journalctl. O que está rodando? O ps aux lista todos os processos; o grep filtra. O top (ou htop) mostra ao vivo quem consome CPU e memória — primeira parada quando o servidor \"está lento\". Encerrando com educação Sempre tente o padrão (TERM) antes do -9 (KILL). Programas bem escritos capturam o TERM para salvar trabalho; o KILL não dá chance. killall nginx mira pelo nome quando há vários PIDs. Serviços com systemd Servidores modernos usam systemd para manter serviços vivos: status mostra se está ativo, há quanto tempo e as últimas linhas de log. enable garante que sobreviva a um reboot — serviço que não sobe sozinho após reiniciar é incidente anunciado. Logs do serviço O journalctl -u filtra o diário do sistema pelo serviço. Combinado com os arquivos em /var/log, cobre praticamente todo diagnóstico. Próximo passo: rede e SSH — alcançar e inspecionar máquinas remotas.",
+      "file": "content/devops/linux/linux-processos.md"
+    },
+    "linux-rede": {
+      "id": "linux-rede",
+      "category": "devops",
+      "course": "linux",
+      "emoji": "🌐",
+      "title": "Rede e SSH no dia a dia",
+      "summary": "Conectar com SSH e chaves, copiar com scp, testar portas e baixar com curl.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 4,
+      "symbol": "",
+      "objectives": [
+        "Conectar via SSH com chaves em vez de senha",
+        "Copiar arquivos com scp",
+        "Diagnosticar conectividade e testar APIs com curl"
+      ],
+      "takeaways": [
+        "Chave SSH > senha: mais forte e automatizável",
+        "scp usa a mesma sintaxe de origem e destino, local ou remoto",
+        "curl testa e depura APIs sem sair do terminal"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Qual a prática correta de autenticação SSH em servidores?",
+        "hint": "Senha pode ser adivinhada; chave não.",
+        "choices": [
+          "Senha curta igual em todos",
+          "Chave pública no servidor, privada com você",
+          "Login root liberado"
+        ],
+        "answer": "Chave pública no servidor, privada com você",
+        "explanation": "O par de chaves elimina senhas trafegadas e permite automação; a privada nunca sai da sua máquina e o root direto fica desabilitado."
+      },
+      "body": "## SSH com chaves\n\n```bash\nssh-keygen -t ed25519          # gera o par (aceite o padrão)\nssh-copy-id usuario@servidor   # instala sua pública lá\nssh usuario@servidor           # entra sem senha\n```\n\nGere o par uma vez, espalhe só a **pública**. A privada fica na sua máquina (idealmente com passphrase). Depois disso, desabilite login por senha e root direto no `sshd_config` do servidor.\n\n## Copiando com scp\n\n```bash\nscp relatorio.pdf usuario@servidor:/tmp/\nscp usuario@servidor:/var/log/app.log .\nscp -r projeto/ usuario@servidor:/opt/\n```\n\nA sintaxe é sempre `origem destino`, com `usuario@host:` marcando o lado remoto e `-r` para pastas. Para sincronizar árvores grandes, o `rsync` é o primo mais eficiente.\n\n## A porta está aberta?\n\n```bash\nss -tlnp              # o que este servidor escuta\nping -c 3 host        # há rota até lá?\ncurl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/saude\n```\n\n`ss -tlnp` revela portas em escuta e qual processo as detém — \"não conecta\" muitas vezes é \"nada escutando\". O `curl` com `-w` extrai só o status HTTP, perfeito para healthchecks em scripts.\n\n> Fim do curso. Para automatizar tarefas nesses servidores, veja o curso de Bash.",
+      "text": "Rede e SSH no dia a dia Conectar com SSH e chaves, copiar com scp, testar portas e baixar com curl. SSH com chaves Gere o par uma vez, espalhe só a pública . A privada fica na sua máquina (idealmente com passphrase). Depois disso, desabilite login por senha e root direto no sshd config do servidor. Copiando com scp A sintaxe é sempre origem destino, com usuario@host: marcando o lado remoto e -r para pastas. Para sincronizar árvores grandes, o rsync é o primo mais eficiente. A porta está aberta? ss -tlnp revela portas em escuta e qual processo as detém — \"não conecta\" muitas vezes é \"nada escutando\". O curl com -w extrai só o status HTTP, perfeito para healthchecks em scripts. Fim do curso. Para automatizar tarefas nesses servidores, veja o curso de Bash.",
+      "file": "content/devops/linux/linux-rede.md"
     },
     "listas-pilhas-filas": {
       "id": "listas-pilhas-filas",
@@ -6261,6 +6825,166 @@
       "body": "## O root não é para o aplicativo\n\nO usuário `root` pode tudo no servidor: criar e apagar bancos, gerenciar usuários, mudar configurações. É indispensável para administrar — e perigoso demais para o dia a dia do aplicativo. A regra é simples: **cada aplicação ganha um usuário próprio**, com acesso só ao próprio banco.\n\n```sql\nCREATE USER 'loja_app'@'localhost' IDENTIFIED BY 'troque-esta-senha';\n```\n\nA parte depois do `@` diz de onde a conexão pode vir; `'localhost'` limita ao próprio servidor. A senha deve ser longa e única — gerada, não inventada.\n\n## O acesso mínimo com GRANT\n\nEm vez de liberar tudo, conceda só o necessário:\n\n```sql\nGRANT SELECT, INSERT, UPDATE, DELETE\n  ON loja.*\n  TO 'loja_app'@'localhost';\n```\n\n`loja.*` significa \"todas as tabelas do banco loja\" — o usuário não enxerga nem toca nos outros bancos. Se o aplicativo só lê relatórios, `SELECT` sozinho basta. Esse princípio tem nome: **privilégio mínimo**. Quando uma credencial vaza (e um dia vaza), o estrago fica contido no que ela alcançava.\n\nPara conferir o que foi concedido: `SHOW GRANTS FOR 'loja_app'@'localhost';`.\n\n## Backup: o mysqldump\n\nBanco sem backup é aposta. O `mysqldump` gera um arquivo SQL capaz de reconstruir o banco do zero:\n\n```bash\nmysqldump -u root -p loja > loja-backup.sql\n```\n\nRestaurar é o caminho inverso:\n\n```bash\nmysql -u root -p loja < loja-backup.sql\n```\n\nTrês cuidados que separam backup de verdade de falsa segurança: rode **todo dia** de forma automática, guarde a cópia **fora do servidor** e, de tempos em tempos, **restaure numa base de teste** para provar que o arquivo funciona. Backup nunca testado é só esperança em forma de arquivo.\n\n> Fim do curso. Para consultas avançadas, volte ao curso de SQL (JOINs e agregações).",
       "text": "Usuários, permissões e backup Criar usuários com CREATE USER, dar acesso mínimo com GRANT e salvar o banco com mysqldump. O root não é para o aplicativo O usuário root pode tudo no servidor: criar e apagar bancos, gerenciar usuários, mudar configurações. É indispensável para administrar — e perigoso demais para o dia a dia do aplicativo. A regra é simples: cada aplicação ganha um usuário próprio , com acesso só ao próprio banco. A parte depois do @ diz de onde a conexão pode vir; 'localhost' limita ao próprio servidor. A senha deve ser longa e única — gerada, não inventada. O acesso mínimo com GRANT Em vez de liberar tudo, conceda só o necessário: loja. significa \"todas as tabelas do banco loja\" — o usuário não enxerga nem toca nos outros bancos. Se o aplicativo só lê relatórios, SELECT sozinho basta. Esse princípio tem nome: privilégio mínimo . Quando uma credencial vaza (e um dia vaza), o estrago fica contido no que ela alcançava. Para conferir o que foi concedido: SHOW GRANTS FOR 'loja app'@'localhost';. Backup: o mysqldump Banco sem backup é aposta. O mysqldump gera um arquivo SQL capaz de reconstruir o banco do zero: Restaurar é o caminho inverso: Três cuidados que separam backup de verdade de falsa segurança: rode todo dia de forma automática, guarde a cópia fora do servidor e, de tempos em tempos, restaure numa base de teste para provar que o arquivo funciona. Backup nunca testado é só esperança em forma de arquivo. Fim do curso. Para consultas avançadas, volte ao curso de SQL (JOINs e agregações).",
       "file": "content/banco-de-dados/mysql/mysql-usuarios.md"
+    },
+    "node-api": {
+      "id": "node-api",
+      "category": "web",
+      "course": "nodejs",
+      "emoji": "🌐",
+      "title": "A primeira API HTTP",
+      "summary": "Subir um servidor, responder rotas e ler JSON do corpo da requisição.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 3,
+      "symbol": "",
+      "objectives": [
+        "Criar um servidor HTTP com o módulo nativo",
+        "Separar rotas por método e caminho",
+        "Ler corpo JSON em requisições POST"
+      ],
+      "takeaways": [
+        "http.createServer recebe (req, res) por requisição",
+        "req.method + req.url definem a rota",
+        "POST com JSON exige acumular chunks e fazer parse"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Como o handler sabe que a requisição é um POST para /itens?",
+        "hint": "Dois campos do req decidem.",
+        "choices": [
+          "req.body e req.query",
+          "req.method e req.url",
+          "req.status e req.headers"
+        ],
+        "answer": "req.method e req.url",
+        "explanation": "O método (GET, POST…) e a URL definem a rota; o servidor ramifica a resposta a partir desses dois campos."
+      },
+      "body": "## Servidor em dez linhas\n\nO Node inclui o módulo `http` — sem dependência externa dá para subir um servidor real:\n\n```js\nimport http from \"node:http\";\n\nconst server = http.createServer((req, res) => {\n  res.writeHead(200, { \"Content-Type\": \"application/json\" });\n  res.end(JSON.stringify({ ok: true }));\n});\n\nserver.listen(3000, () => console.log(\"ouvindo em 3000\"));\n```\n\nCada requisição chama a função com `req` (o que chegou) e `res` (o que vai voltar). Teste com `curl http://localhost:3000`.\n\n## Ramificando rotas\n\n```js\nconst server = http.createServer((req, res) => {\n  if (req.method === \"GET\" && req.url === \"/itens\") {\n    res.writeHead(200, { \"Content-Type\": \"application/json\" });\n    res.end(JSON.stringify(itens));\n  } else {\n    res.writeHead(404, { \"Content-Type\": \"application/json\" });\n    res.end(JSON.stringify({ erro: \"não encontrado\" }));\n  }\n});\n```\n\nRota desconhecida devolve **404 com corpo JSON** — APIs bem-comportadas nunca respondem erro em HTML para cliente JSON.\n\n## Recebendo JSON no POST\n\nO corpo chega em pedaços (chunks) que precisam ser acumulados:\n\n```js\nif (req.method === \"POST\" && req.url === \"/itens\") {\n  let corpo = \"\";\n  req.on(\"data\", (parte) => (corpo += parte));\n  req.on(\"end\", () => {\n    const item = JSON.parse(corpo);\n    itens.push(item);\n    res.writeHead(201, { \"Content-Type\": \"application/json\" });\n    res.end(JSON.stringify(item));\n  });\n}\n```\n\n`201` sinaliza \"criado\". Quando as ramificações `if/else` começarem a incomodar, é o sinal de que um framework de roteamento (como Express) passou a valer a pena.\n\n> Próximo passo: async/await — escrever assincronia como código sequencial.",
+      "text": "A primeira API HTTP Subir um servidor, responder rotas e ler JSON do corpo da requisição. Servidor em dez linhas O Node inclui o módulo http — sem dependência externa dá para subir um servidor real: Cada requisição chama a função com req (o que chegou) e res (o que vai voltar). Teste com curl http://localhost:3000. Ramificando rotas Rota desconhecida devolve 404 com corpo JSON — APIs bem-comportadas nunca respondem erro em HTML para cliente JSON. Recebendo JSON no POST O corpo chega em pedaços (chunks) que precisam ser acumulados: 201 sinaliza \"criado\". Quando as ramificações if/else começarem a incomodar, é o sinal de que um framework de roteamento (como Express) passou a valer a pena. Próximo passo: async/await — escrever assincronia como código sequencial.",
+      "file": "content/web/nodejs/node-api.md"
+    },
+    "node-async": {
+      "id": "node-async",
+      "category": "web",
+      "course": "nodejs",
+      "emoji": "⏳",
+      "title": "Async/await sem callback hell",
+      "summary": "Promises encadeadas com then, o par try/catch com await e paralelismo com Promise.all.",
+      "level": "intermediário",
+      "minutes": 12,
+      "order": 4,
+      "symbol": "",
+      "objectives": [
+        "Encadear Promises sem aninhar callbacks",
+        "Tratar erros assíncronos com try/catch",
+        "Paralelizar independentes com Promise.all"
+      ],
+      "takeaways": [
+        "Promise representa valor futuro; await pausa sem travar",
+        "await só existe dentro de função async (ou módulo ESM)",
+        "Independentes rodam juntos com Promise.all; dependentes, em sequência"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Duas buscas independentes ao banco: qual forma é mais rápida?",
+        "hint": "Independentes não precisam esperar uma à outra.",
+        "choices": [
+          "await uma, depois await outra",
+          "Promise.all([buscaA(), buscaB()])",
+          "Executar dentro de for"
+        ],
+        "answer": "Promise.all([buscaA(), buscaB()])",
+        "explanation": "Awaits sequenciais somam os tempos; Promise.all dispara as duas juntas e espera ambas — o total é o da mais lenta, não a soma."
+      },
+      "body": "## Do callback à Promise\n\nCódigo assíncrono antigo aninhava callbacks — a \"pirâmide da desgraça\". A **Promise** embrulha o futuro num objeto com três estados: pendente, cumprida ou rejeitada:\n\n```js\nimport { readFile } from \"node:fs/promises\";\n\nreadFile(\"nota.txt\", \"utf-8\")\n  .then((texto) => console.log(texto))\n  .catch((erro) => console.error(\"falhou:\", erro.message));\n```\n\n## async/await: sequencial por fora, assíncrono por dentro\n\n```js\nasync function mostrarNota() {\n  try {\n    const texto = await readFile(\"nota.txt\", \"utf-8\");\n    console.log(texto);\n  } catch (erro) {\n    console.error(\"falhou:\", erro.message);\n  }\n}\n```\n\nO `await` pausa **aquela função** até a Promise cumprir — o event loop segue livre. Erros viram exceção normal, tratada com `try/catch`. Regra de bolso: função que usa `await` precisa de `async` (em módulos ESM, o topo do arquivo também aceita `await` direto).\n\n## Paralelismo real com Promise.all\n\n```js\n// lento: soma os tempos\nconst a = await buscaA();\nconst b = await buscaB();\n\n// rápido: roda junto\nconst [a, b] = await Promise.all([buscaA(), buscaB()]);\n```\n\nSe uma rejeitar, o `all` rejeita inteiro — para tolerar falhas individuais, use `Promise.allSettled` e inspecione cada resultado.\n\n> Fim do curso. Para servir essa API em produção, veja Docker e Kubernetes.",
+      "text": "Async/await sem callback hell Promises encadeadas com then, o par try/catch com await e paralelismo com Promise.all. Do callback à Promise Código assíncrono antigo aninhava callbacks — a \"pirâmide da desgraça\". A Promise embrulha o futuro num objeto com três estados: pendente, cumprida ou rejeitada: async/await: sequencial por fora, assíncrono por dentro O await pausa aquela função até a Promise cumprir — o event loop segue livre. Erros viram exceção normal, tratada com try/catch. Regra de bolso: função que usa await precisa de async (em módulos ESM, o topo do arquivo também aceita await direto). Paralelismo real com Promise.all Se uma rejeitar, o all rejeita inteiro — para tolerar falhas individuais, use Promise.allSettled e inspecione cada resultado. Fim do curso. Para servir essa API em produção, veja Docker e Kubernetes.",
+      "file": "content/web/nodejs/node-async.md"
+    },
+    "node-intro": {
+      "id": "node-intro",
+      "category": "web",
+      "course": "nodejs",
+      "emoji": "🟢",
+      "title": "Node.js: JavaScript fora do navegador",
+      "summary": "O runtime V8 no servidor, o event loop não-bloqueante e o primeiro script executado.",
+      "level": "iniciante",
+      "minutes": 10,
+      "order": 1,
+      "symbol": "",
+      "objectives": [
+        "Explicar o que o Node.js executa",
+        "Rodar scripts e ler argumentos de linha de comando",
+        "Entender o event loop não-bloqueante"
+      ],
+      "takeaways": [
+        "Node executa JS no servidor sobre o motor V8",
+        "I/O é assíncrono: o programa não trava esperando",
+        "process.argv entrega os argumentos do comando"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Por que o Node.js lida bem com muitas conexões simultâneas?",
+        "hint": "Pense em esperar sem travar.",
+        "choices": [
+          "Porque usa threads para tudo",
+          "Porque I/O é assíncrono: espera sem bloquear o loop",
+          "Porque compila para binário nativo"
+        ],
+        "answer": "Porque I/O é assíncrono: espera sem bloquear o loop",
+        "explanation": "Operações de rede/disco registram um callback e liberam o loop; quando terminam, o callback entra na fila. Um thread dá conta de milhares de conexões ociosas."
+      },
+      "body": "## O JavaScript saiu do navegador\n\nTodo navegador embute um motor JavaScript (o Chrome usa o V8). O Node.js pega esse motor, soma APIs de sistema — arquivos, rede, processos — e entrega um **runtime**: um programa que executa JavaScript fora de qualquer página.\n\n```bash\nnode -v\nnode ola.js\n```\n\nO arquivo é JavaScript comum; o que muda é o ambiente: em vez de `document` e `window`, você tem `process`, `fs` e `console`.\n\n## Lendo argumentos\n\n```js\n// soma.js\nconst [a, b] = process.argv.slice(2).map(Number);\nconsole.log(a + b);\n```\n\n```bash\nnode soma.js 40 2  # 42\n```\n\n`process.argv` traz o comando inteiro; as duas primeiras posições são o próprio `node` e o arquivo — por isso o `slice(2)`.\n\n## O event loop em uma ideia\n\nImagine um balcão com um atendente só. Pedidos que exigem espera (buscar no banco, ler arquivo) recebem uma senha: o atendente anota \"me avise quando pronto\" e atende o próximo. Quando a resposta chega, o aviso entra na fila e é processado na vez.\n\n```js\nconsole.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nconsole.log(\"C\");\n// A, C, B — o timer espera a vez, mesmo com 0ms\n```\n\nEsse modelo **single-thread com I/O assíncrono** é ótimo para APIs e tempo real, e ruim para cálculo pesado puro (que prende o atendente). Saber essa fronteira evita arquiteturas erradas.\n\n> Próximo passo: organizar código em módulos.",
+      "text": "Node.js: JavaScript fora do navegador O runtime V8 no servidor, o event loop não-bloqueante e o primeiro script executado. O JavaScript saiu do navegador Todo navegador embute um motor JavaScript (o Chrome usa o V8). O Node.js pega esse motor, soma APIs de sistema — arquivos, rede, processos — e entrega um runtime : um programa que executa JavaScript fora de qualquer página. O arquivo é JavaScript comum; o que muda é o ambiente: em vez de document e window, você tem process, fs e console. Lendo argumentos process.argv traz o comando inteiro; as duas primeiras posições são o próprio node e o arquivo — por isso o slice(2). O event loop em uma ideia Imagine um balcão com um atendente só. Pedidos que exigem espera (buscar no banco, ler arquivo) recebem uma senha: o atendente anota \"me avise quando pronto\" e atende o próximo. Quando a resposta chega, o aviso entra na fila e é processado na vez. Esse modelo single-thread com I/O assíncrono é ótimo para APIs e tempo real, e ruim para cálculo pesado puro (que prende o atendente). Saber essa fronteira evita arquiteturas erradas. Próximo passo: organizar código em módulos.",
+      "file": "content/web/nodejs/node-intro.md"
+    },
+    "node-modulos": {
+      "id": "node-modulos",
+      "category": "web",
+      "course": "nodejs",
+      "emoji": "📦",
+      "title": "Módulos e npm",
+      "summary": "Dividir código em módulos ESM, gerenciar dependências e scripts com package.json.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 2,
+      "symbol": "",
+      "objectives": [
+        "Importar e exportar com ESM",
+        "Instalar e versionar dependências",
+        "Definir scripts no package.json"
+      ],
+      "takeaways": [
+        "import/export ligam arquivos; o entry point amarra tudo",
+        "package.json registra dependências e scripts",
+        "node_modules é gerado: nunca versionado, sempre instalável"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Para que serve o package-lock.json?",
+        "hint": "Pense em builds reproduzíveis.",
+        "choices": [
+          "Acelerar a execução",
+          "Travar as versões exatas instaladas",
+          "Listar os scripts"
+        ],
+        "answer": "Travar as versões exatas instaladas",
+        "explanation": "O lock registra a árvore exata de versões; com ele, outra máquina instala bit a bit o mesmo conjunto — sem surpresas de versão nova quebrando o build."
+      },
+      "body": "## Um arquivo por responsabilidade\n\n```js\n// matematica.js\nexport function dobrar(n) {\n  return n * 2;\n}\n\n// app.js\nimport { dobrar } from \"./matematica.js\";\nconsole.log(dobrar(21)); // 42\n```\n\nO `export` expõe; o `import` traz. Para o Node tratar `.js` como ESM (o padrão moderno), o `package.json` declara `\"type\": \"module\"` — sem isso, ele espera o formato antigo (CommonJS, com `require`).\n\n## O package.json\n\n```json\n{\n  \"name\": \"minha-api\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"start\": \"node app.js\",\n    \"dev\": \"node --watch app.js\"\n  },\n  \"dependencies\": {\n    \"express\": \"^4.19.0\"\n  }\n}\n```\n\nTrês papéis num arquivo: identidade do projeto, **scripts** (atalhos como `npm start`) e **dependências** com faixas de versão (`^4.19.0` = 4.x mais novo compatível).\n\n## Instalando sem medo\n\n```bash\nnpm install        # lê o package.json e monta node_modules\nnpm install express\n```\n\nA pasta `node_modules` é **gerada**: entra no `.gitignore`, nunca no repositório. O que versiona é o `package.json` + `package-lock.json` — a dupla que permite recriar o ambiente idêntico em qualquer máquina com um `npm ci`.\n\n> Próximo passo: a primeira API HTTP.",
+      "text": "Módulos e npm Dividir código em módulos ESM, gerenciar dependências e scripts com package.json. Um arquivo por responsabilidade O export expõe; o import traz. Para o Node tratar .js como ESM (o padrão moderno), o package.json declara \"type\": \"module\" — sem isso, ele espera o formato antigo (CommonJS, com require). O package.json Três papéis num arquivo: identidade do projeto, scripts (atalhos como npm start) e dependências com faixas de versão (^4.19.0 = 4.x mais novo compatível). Instalando sem medo A pasta node modules é gerada : entra no .gitignore, nunca no repositório. O que versiona é o package.json + package-lock.json — a dupla que permite recriar o ambiente idêntico em qualquer máquina com um npm ci. Próximo passo: a primeira API HTTP.",
+      "file": "content/web/nodejs/node-modulos.md"
     },
     "numpy-analise": {
       "id": "numpy-analise",

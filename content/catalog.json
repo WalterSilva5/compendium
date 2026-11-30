@@ -287,6 +287,19 @@
             "Buscar dados com useEffect"
           ],
           "order": 5
+        },
+        {
+          "id": "nodejs",
+          "label": "Node.js",
+          "emoji": "🟢",
+          "tagline": "JavaScript no servidor",
+          "description": "Runtime, módulos, npm e APIs HTTP: JavaScript fora do navegador.",
+          "goals": [
+            "Executar scripts e entender o event loop",
+            "Organizar código em módulos",
+            "Criar uma API HTTP simples"
+          ],
+          "order": 6
         }
       ]
     },
@@ -479,6 +492,32 @@
             "Diagnosticar pods com kubectl"
           ],
           "order": 3
+        },
+        {
+          "id": "jenkins",
+          "label": "Jenkins",
+          "emoji": "🤖",
+          "tagline": "CI que roda sozinho",
+          "description": "Pipelines, Jenkinsfile, agentes e boas práticas de integração contínua.",
+          "goals": [
+            "Entender o ciclo da integração contínua",
+            "Escrever um Jenkinsfile declarativo",
+            "Diagnosticar builds quebrados"
+          ],
+          "order": 4
+        },
+        {
+          "id": "linux",
+          "label": "Linux",
+          "emoji": "🐧",
+          "tagline": "Administrar servidores",
+          "description": "Permissões, processos, systemd, rede, SSH e logs: operação do dia a dia.",
+          "goals": [
+            "Controlar acesso com permissões",
+            "Gerenciar serviços com systemd",
+            "Diagnosticar com logs e rede"
+          ],
+          "order": 5
         }
       ]
     },
@@ -606,6 +645,19 @@
             "Criar visualizações"
           ],
           "order": 3
+        },
+        {
+          "id": "kafka",
+          "label": "Kafka",
+          "emoji": "🌊",
+          "tagline": "Streaming de eventos",
+          "description": "Tópicos, producers, consumers, grupos e durabilidade: eventos em escala.",
+          "goals": [
+            "Entender tópicos e partições",
+            "Publicar e consumir mensagens",
+            "Operar consumer groups"
+          ],
+          "order": 4
         }
       ]
     },
