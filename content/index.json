@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T14:15:58.544Z",
+  "generatedAt": "2026-11-30T16:50:51.322Z",
   "totals": {
     "categories": 23,
-    "courses": 54,
-    "lessons": 160,
-    "minutes": 1655
+    "courses": 55,
+    "lessons": 164,
+    "minutes": 1701
   },
   "categories": [
     {
@@ -281,7 +281,9 @@
           "goals": [
             "Escrever e executar os primeiros programas",
             "Dominar variáveis e tipos",
-            "Controlar fluxo com condições e laços"
+            "Controlar fluxo com condições e laços",
+            "Organizar código em funções",
+            "Guardar coleções em listas e dicionários"
           ],
           "order": 1,
           "total": 6,
@@ -451,8 +453,8 @@
       "emoji": "🗄️",
       "description": "Consultar e combinar dados com SQL, a linguagem universal dos bancos relacionais.",
       "order": 4,
-      "total": 8,
-      "minutesTotal": 91,
+      "total": 12,
+      "minutesTotal": 137,
       "courses": [
         {
           "id": "sql",
@@ -511,6 +513,27 @@
           "lessonIds": [
             "modelagem-intro",
             "modelagem-normalizacao"
+          ]
+        },
+        {
+          "id": "mysql",
+          "label": "MySQL",
+          "emoji": "🐬",
+          "tagline": "O banco open source da web",
+          "description": "Instalação, tabelas, escritas com cuidado e administração básica: usuários e backup.",
+          "goals": [
+            "Criar banco, tabelas e chaves",
+            "Inserir, atualizar e apagar com segurança",
+            "Gerenciar usuários e fazer backup"
+          ],
+          "order": 4,
+          "total": 4,
+          "minutesTotal": 46,
+          "lessonIds": [
+            "mysql-intro",
+            "mysql-tabelas",
+            "mysql-escritas",
+            "mysql-usuarios"
           ]
         }
       ]
@@ -5511,6 +5534,166 @@
       "body": "## O que o RSI mede\n\nRSI (14) compara a força das altas contra as baixas dos últimos 14 pregões, numa escala 0–100. Acima de 70 = SOBRECOMPRA (subiu rápido demais, pode esfriar). Abaixo de 30 = SOBREVENDA (caiu rápido demais, pode repicar). 45–65 é zona neutra.\n\n## O erro que quebra iniciante\n\nSobrevenda NÃO é sinal de compra. Em papel com notícia ruim ou queda estrutural, o RSI pode ficar \"pregado\" abaixo de 30 por semanas — e continua caindo. Sobrevenda diz VELOCIDADE, não fundo. O app usa RSI como CONTEXTO (junto de suporte e tendência), nunca sozinho.\n\n## Como usar bem\n\nCombinação útil: RSI baixo + preço ENCOSTADO em suporte + papel que você já conhece = cenário a observar. RSI alto + preço esticado acima das médias = momento de NÃO aumentar posição. O Radar contrário do app cruza exatamente esses sinais (RSI, suporte, ganho/risco) — use-o como treino.\n\n## Exemplo guiado no app (passo a passo)\n\nAbra o Tracking em BTC: 1) anote tendência, RSI e MM20/MM50 do card; 2) localize S1 e R1 no gráfico e calcule ganho/risco na hora; 3) compare com a mesma leitura de 1 mês atrás (mude a janela) e escreva em 2 linhas o que mudou. Repita em 3 papéis diferentes na mesma semana — o padrão de leitura vira hábito quando o gesto é idêntico.\n\n## Erros comuns e checklist\n\nErro 1: concluir pela janela errada (zoom de 1 mês para tese de 1 ano). Erro 2: usar um indicador sozinho como gatilho. Erro 3: confundir explicação com previsão (\"entendi, então vai subir\"). Checklist antes de fechar a aula: consigo explicar em voz alta em 30 segundos? anotei 1 exemplo real? sei qual é o próximo passo no app (Tracking, Radar ou Diário)? Se algum for não, releia só aquela seção.",
       "text": "Momentum e RSI O termômetro 0–100 e por que sobrevenda não é \"sinal de compra\". O que o RSI mede RSI (14) compara a força das altas contra as baixas dos últimos 14 pregões, numa escala 0–100. Acima de 70 = SOBRECOMPRA (subiu rápido demais, pode esfriar). Abaixo de 30 = SOBREVENDA (caiu rápido demais, pode repicar). 45–65 é zona neutra. O erro que quebra iniciante Sobrevenda NÃO é sinal de compra. Em papel com notícia ruim ou queda estrutural, o RSI pode ficar \"pregado\" abaixo de 30 por semanas — e continua caindo. Sobrevenda diz VELOCIDADE, não fundo. O app usa RSI como CONTEXTO (junto de suporte e tendência), nunca sozinho. Como usar bem Combinação útil: RSI baixo + preço ENCOSTADO em suporte + papel que você já conhece = cenário a observar. RSI alto + preço esticado acima das médias = momento de NÃO aumentar posição. O Radar contrário do app cruza exatamente esses sinais (RSI, suporte, ganho/risco) — use-o como treino. Exemplo guiado no app (passo a passo) Abra o Tracking em BTC: 1) anote tendência, RSI e MM20/MM50 do card; 2) localize S1 e R1 no gráfico e calcule ganho/risco na hora; 3) compare com a mesma leitura de 1 mês atrás (mude a janela) e escreva em 2 linhas o que mudou. Repita em 3 papéis diferentes na mesma semana — o padrão de leitura vira hábito quando o gesto é idêntico. Erros comuns e checklist Erro 1: concluir pela janela errada (zoom de 1 mês para tese de 1 ano). Erro 2: usar um indicador sozinho como gatilho. Erro 3: confundir explicação com previsão (\"entendi, então vai subir\"). Checklist antes de fechar a aula: consigo explicar em voz alta em 30 segundos? anotei 1 exemplo real? sei qual é o próximo passo no app (Tracking, Radar ou Diário)? Se algum for não, releia só aquela seção.",
       "file": "content/investimentos/fundamentos/momentum-rsi.md"
+    },
+    "mysql-escritas": {
+      "id": "mysql-escritas",
+      "category": "banco-de-dados",
+      "course": "mysql",
+      "emoji": "✏️",
+      "title": "Escrevendo com cuidado: INSERT, UPDATE e DELETE",
+      "summary": "Inserir linhas, atualizar e apagar com WHERE, e o hábito que evita desastres.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 3,
+      "symbol": "",
+      "objectives": [
+        "Inserir linhas com INSERT INTO",
+        "Atualizar e apagar com WHERE preciso",
+        "Aplicar o hábito SELECT-antes-de-escrever"
+      ],
+      "takeaways": [
+        "INSERT sem a lista de colunas quebra quando a tabela muda",
+        "UPDATE e DELETE sem WHERE atingem a tabela inteira",
+        "Testar o WHERE num SELECT antes de escrever evita desastres"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "O que acontece com DELETE FROM clientes; sem WHERE?",
+        "hint": "Sem filtro, o comando vale para todas as linhas.",
+        "choices": [
+          "Apaga só a primeira linha",
+          "Apaga todas as linhas da tabela",
+          "Gera erro e não apaga nada"
+        ],
+        "answer": "Apaga todas as linhas da tabela",
+        "explanation": "Sem WHERE não há filtro: o DELETE remove cada linha da tabela. É o erro clássico — e irreversível sem backup."
+      },
+      "body": "## Inserindo linhas\n\n```sql\nINSERT INTO produtos (nome, preco, estoque)\nVALUES ('Caderno', 18.50, 40);\n```\n\nListar as colunas explicitamente é um hábito que paga juros: se alguém adicionar uma coluna depois, o `INSERT` continua funcionando. Omitir a lista só é seguro em comandos descartáveis.\n\nPara várias linhas de uma vez, separe os grupos por vírgula — uma ida ao servidor em vez de várias:\n\n```sql\nINSERT INTO produtos (nome, preco, estoque) VALUES\n  ('Caneta', 3.20, 200),\n  ('Lápis', 1.80, 350);\n```\n\n## Atualizando com precisão\n\n`UPDATE` muda valores; `WHERE` decide **quais linhas**:\n\n```sql\nUPDATE produtos\nSET preco = 19.90\nWHERE id = 1;\n```\n\nSem `WHERE`, o `UPDATE` reescreve a tabela inteira com o mesmo valor. Parece erro bobo até o dia em que acontece num banco real — por isso muitos times configuram o cliente em modo seguro, que recusa `UPDATE` e `DELETE` sem chave no `WHERE`.\n\n## Apagando sem arrependimento\n\n```sql\nDELETE FROM produtos\nWHERE id = 1;\n```\n\nAs mesmas regras do `UPDATE` valem aqui, com uma diferença crucial: `DELETE` não tem \"desfazer\". Antes de qualquer escrita destrutiva, confirme o alvo com um `SELECT` usando o **mesmo** `WHERE`:\n\n```sql\nSELECT * FROM produtos WHERE id = 1;  -- confere o alvo\nDELETE FROM produtos WHERE id = 1;    -- executa\n```\n\nEsse é o hábito **SELECT-antes-de-escrever**: primeiro olhe, depois mexa. Em produção, ele separa o profissional do causador de incidentes.\n\n> Próximo passo: usuários, permissões e backup — a administração básica do servidor.",
+      "text": "Escrevendo com cuidado: INSERT, UPDATE e DELETE Inserir linhas, atualizar e apagar com WHERE, e o hábito que evita desastres. Inserindo linhas Listar as colunas explicitamente é um hábito que paga juros: se alguém adicionar uma coluna depois, o INSERT continua funcionando. Omitir a lista só é seguro em comandos descartáveis. Para várias linhas de uma vez, separe os grupos por vírgula — uma ida ao servidor em vez de várias: Atualizando com precisão UPDATE muda valores; WHERE decide quais linhas : Sem WHERE, o UPDATE reescreve a tabela inteira com o mesmo valor. Parece erro bobo até o dia em que acontece num banco real — por isso muitos times configuram o cliente em modo seguro, que recusa UPDATE e DELETE sem chave no WHERE. Apagando sem arrependimento As mesmas regras do UPDATE valem aqui, com uma diferença crucial: DELETE não tem \"desfazer\". Antes de qualquer escrita destrutiva, confirme o alvo com um SELECT usando o mesmo WHERE: Esse é o hábito SELECT-antes-de-escrever : primeiro olhe, depois mexa. Em produção, ele separa o profissional do causador de incidentes. Próximo passo: usuários, permissões e backup — a administração básica do servidor.",
+      "file": "content/banco-de-dados/mysql/mysql-escritas.md"
+    },
+    "mysql-intro": {
+      "id": "mysql-intro",
+      "category": "banco-de-dados",
+      "course": "mysql",
+      "emoji": "🐬",
+      "title": "MySQL: o primeiro banco no ar",
+      "summary": "O que é o MySQL, como se diferencia do SQL e como criar o primeiro banco e a primeira tabela.",
+      "level": "iniciante",
+      "minutes": 10,
+      "order": 1,
+      "symbol": "",
+      "objectives": [
+        "Diferenciar a linguagem SQL do servidor MySQL",
+        "Criar e selecionar um banco com CREATE DATABASE e USE",
+        "Listar bancos e tabelas do servidor"
+      ],
+      "takeaways": [
+        "SQL é a linguagem; MySQL é o programa que a executa",
+        "USE escolhe o banco ativo da sessão",
+        "SHOW DATABASES e SHOW TABLES revelam o que existe"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Depois de CREATE DATABASE loja; o que falta para criar tabelas dentro dela?",
+        "hint": "As tabelas precisam de um banco ativo.",
+        "choices": [
+          "Rodar USE loja",
+          "Rodar SHOW TABLES",
+          "Nada, já está ativo"
+        ],
+        "answer": "Rodar USE loja",
+        "explanation": "CREATE DATABASE só cria o banco; USE loja o torna o banco ativo da sessão, onde as tabelas serão criadas."
+      },
+      "body": "## SQL não é MySQL\n\nSQL é uma **linguagem**: o vocabulário de `SELECT`, `INSERT` e `WHERE` que quase todo banco relacional entende. MySQL é um **programa servidor** que fala essa linguagem — ele guarda os arquivos, recebe conexões e executa os comandos. MariaDB é um parente próximo, nascido do mesmo código, e quase tudo desta trilha vale para os dois.\n\nEssa diferença importa na prática: o curso de SQL ensina a linguagem; aqui você aprende a operar o servidor — criar bancos, definir tabelas, escrever com segurança e administrar acessos.\n\n## Subindo e conectando\n\nCom o servidor instalado e rodando, a porta de entrada é o cliente de linha de comando:\n\n```bash\nmysql -u root -p\n```\n\nO `-u root` escolhe o usuário e o `-p` pede a senha de forma interativa. Dentro do cliente, cada comando termina com ponto e vírgula, e `exit` encerra a sessão.\n\n## Criando o primeiro banco\n\nUm servidor guarda vários bancos independentes. Para o nosso comércio de exemplo:\n\n```sql\nCREATE DATABASE loja;\nSHOW DATABASES;\nUSE loja;\n```\n\n`SHOW DATABASES` lista o que existe — útil para confirmar que a criação funcionou. `USE loja` marca a loja como o banco **ativo** da sessão: todo comando seguinte sem nome de banco explícito vale para ela.\n\n## A primeira tabela\n\nBanco escolhido, hora da primeira tabela. Os detalhes de tipos e chaves ficam para a próxima aula; por enquanto, só a forma geral:\n\n```sql\nCREATE TABLE clientes (\n  id INT PRIMARY KEY AUTO_INCREMENT,\n  nome VARCHAR(100) NOT NULL\n);\nSHOW TABLES;\n```\n\n`SHOW TABLES` lista as tabelas do banco ativo. Se aparecer `clientes`, o ciclo está completo: servidor no ar, banco criado, tabela definida.\n\n> Próximo passo: tipos de coluna, chaves e regras na aula de tabelas.",
+      "text": "MySQL: o primeiro banco no ar O que é o MySQL, como se diferencia do SQL e como criar o primeiro banco e a primeira tabela. SQL não é MySQL SQL é uma linguagem : o vocabulário de SELECT, INSERT e WHERE que quase todo banco relacional entende. MySQL é um programa servidor que fala essa linguagem — ele guarda os arquivos, recebe conexões e executa os comandos. MariaDB é um parente próximo, nascido do mesmo código, e quase tudo desta trilha vale para os dois. Essa diferença importa na prática: o curso de SQL ensina a linguagem; aqui você aprende a operar o servidor — criar bancos, definir tabelas, escrever com segurança e administrar acessos. Subindo e conectando Com o servidor instalado e rodando, a porta de entrada é o cliente de linha de comando: O -u root escolhe o usuário e o -p pede a senha de forma interativa. Dentro do cliente, cada comando termina com ponto e vírgula, e exit encerra a sessão. Criando o primeiro banco Um servidor guarda vários bancos independentes. Para o nosso comércio de exemplo: SHOW DATABASES lista o que existe — útil para confirmar que a criação funcionou. USE loja marca a loja como o banco ativo da sessão: todo comando seguinte sem nome de banco explícito vale para ela. A primeira tabela Banco escolhido, hora da primeira tabela. Os detalhes de tipos e chaves ficam para a próxima aula; por enquanto, só a forma geral: SHOW TABLES lista as tabelas do banco ativo. Se aparecer clientes, o ciclo está completo: servidor no ar, banco criado, tabela definida. Próximo passo: tipos de coluna, chaves e regras na aula de tabelas.",
+      "file": "content/banco-de-dados/mysql/mysql-intro.md"
+    },
+    "mysql-tabelas": {
+      "id": "mysql-tabelas",
+      "category": "banco-de-dados",
+      "course": "mysql",
+      "emoji": "🧱",
+      "title": "Tabelas: tipos, chaves e regras",
+      "summary": "Definir colunas com o tipo certo, chave primária com AUTO_INCREMENT e regras NOT NULL e DEFAULT.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 2,
+      "symbol": "",
+      "objectives": [
+        "Escolher tipos de coluna adequados a cada dado",
+        "Definir chave primária com AUTO_INCREMENT",
+        "Proteger a tabela com NOT NULL e DEFAULT"
+      ],
+      "takeaways": [
+        "VARCHAR guarda texto curto; TEXT, texto longo; DECIMAL, dinheiro",
+        "Toda tabela precisa de uma chave primária",
+        "NOT NULL e DEFAULT evitam dados quebrados na origem"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Por que usar DECIMAL(10,2) em vez de FLOAT para preços?",
+        "hint": "Pense em 0.1 + 0.2.",
+        "choices": [
+          "Porque é mais rápido",
+          "Porque evita erros de arredondamento",
+          "Porque ocupa menos espaço"
+        ],
+        "answer": "Porque evita erros de arredondamento",
+        "explanation": "Tipos de ponto flutuante como FLOAT acumulam erros binários de arredondamento; DECIMAL guarda o valor exato, essencial para dinheiro."
+      },
+      "body": "## O tipo certo para cada dado\n\nA tabela só aceita o que as colunas permitem, então escolher o tipo é a primeira decisão de modelagem. Os mais usados:\n\n```sql\nCREATE TABLE produtos (\n  id INT PRIMARY KEY AUTO_INCREMENT,\n  nome VARCHAR(120) NOT NULL,\n  descricao TEXT,\n  preco DECIMAL(10,2) NOT NULL DEFAULT 0.00,\n  estoque INT NOT NULL DEFAULT 0,\n  criado_em DATE\n);\n```\n\n- `INT` — números inteiros (quantidades, contadores).\n- `VARCHAR(120)` — texto curto com limite; o número é o tamanho máximo.\n- `TEXT` — texto longo sem limite prático (descrições, observações).\n- `DECIMAL(10,2)` — número exato com 2 casas: o tipo certo para dinheiro.\n- `DATE` — data sem hora (`DATETIME` inclui a hora).\n\n## A chave primária\n\n`PRIMARY KEY` marca a coluna que identifica cada linha de forma única — o \"RG\" da tabela. O banco impede dois produtos com o mesmo `id` e cria um índice para achar linhas rápido.\n\nCombinada com `AUTO_INCREMENT`, a chave se preenche sozinha em ordem crescente: você insere o produto sem informar o `id`, e o MySQL numera para você. Quase toda tabela operacional segue esse padrão.\n\n## Regras que protegem os dados\n\n- `NOT NULL` proíbe valor ausente na coluna. Nome de produto sem `NOT NULL` aceita linha \"sem nome\" — quase nunca é o que se quer.\n- `DEFAULT` define o valor automático quando o `INSERT` omite a coluna: estoque começa em `0`, preço em `0.00`.\n\nEssas regras moram **no banco**, não no aplicativo. Assim, qualquer programa que escreva na tabela — o site, um script, uma importação — obedece às mesmas proteções.\n\n## Verificando a estrutura\n\n```sql\nDESCRIBE produtos;\n```\n\nO `DESCRIBE` mostra coluna por coluna: tipo, se aceita nulo, chave e padrão. É o jeito mais rápido de conferir se a tabela saiu como planejado antes de começar a inserir dados.\n\n> Próximo passo: inserir, atualizar e apagar linhas — com o cuidado que escritas exigem.",
+      "text": "Tabelas: tipos, chaves e regras Definir colunas com o tipo certo, chave primária com AUTO INCREMENT e regras NOT NULL e DEFAULT. O tipo certo para cada dado A tabela só aceita o que as colunas permitem, então escolher o tipo é a primeira decisão de modelagem. Os mais usados: - INT — números inteiros (quantidades, contadores). - VARCHAR(120) — texto curto com limite; o número é o tamanho máximo. - TEXT — texto longo sem limite prático (descrições, observações). - DECIMAL(10,2) — número exato com 2 casas: o tipo certo para dinheiro. - DATE — data sem hora (DATETIME inclui a hora). A chave primária PRIMARY KEY marca a coluna que identifica cada linha de forma única — o \"RG\" da tabela. O banco impede dois produtos com o mesmo id e cria um índice para achar linhas rápido. Combinada com AUTO INCREMENT, a chave se preenche sozinha em ordem crescente: você insere o produto sem informar o id, e o MySQL numera para você. Quase toda tabela operacional segue esse padrão. Regras que protegem os dados - NOT NULL proíbe valor ausente na coluna. Nome de produto sem NOT NULL aceita linha \"sem nome\" — quase nunca é o que se quer. - DEFAULT define o valor automático quando o INSERT omite a coluna: estoque começa em 0, preço em 0.00. Essas regras moram no banco , não no aplicativo. Assim, qualquer programa que escreva na tabela — o site, um script, uma importação — obedece às mesmas proteções. Verificando a estrutura O DESCRIBE mostra coluna por coluna: tipo, se aceita nulo, chave e padrão. É o jeito mais rápido de conferir se a tabela saiu como planejado antes de começar a inserir dados. Próximo passo: inserir, atualizar e apagar linhas — com o cuidado que escritas exigem.",
+      "file": "content/banco-de-dados/mysql/mysql-tabelas.md"
+    },
+    "mysql-usuarios": {
+      "id": "mysql-usuarios",
+      "category": "banco-de-dados",
+      "course": "mysql",
+      "emoji": "🔐",
+      "title": "Usuários, permissões e backup",
+      "summary": "Criar usuários com CREATE USER, dar acesso mínimo com GRANT e salvar o banco com mysqldump.",
+      "level": "iniciante",
+      "minutes": 12,
+      "order": 4,
+      "symbol": "",
+      "objectives": [
+        "Criar usuários com senha forte",
+        "Conceder o acesso mínimo com GRANT",
+        "Gerar e restaurar um backup com mysqldump"
+      ],
+      "takeaways": [
+        "Aplicativos usam usuário próprio, nunca o root",
+        "GRANT mínimo: só o banco e as operações necessárias",
+        "Backup testado vale mais que backup agendado"
+      ],
+      "sources": [
+        "conteúdo autoral do Compendium"
+      ],
+      "exercise": {
+        "type": "quiz",
+        "question": "Por que o aplicativo não deve conectar como root?",
+        "hint": "Pense no estrago que uma falha pode causar.",
+        "choices": [
+          "Porque root é mais lento",
+          "Porque root pode fazer qualquer coisa no servidor",
+          "Porque root não funciona em aplicativos"
+        ],
+        "answer": "Porque root pode fazer qualquer coisa no servidor",
+        "explanation": "O root tem poder total: apagar bancos, criar usuários, mudar configurações. Um usuário limitado ao banco do app contém o estrago de bugs e invasões."
+      },
+      "body": "## O root não é para o aplicativo\n\nO usuário `root` pode tudo no servidor: criar e apagar bancos, gerenciar usuários, mudar configurações. É indispensável para administrar — e perigoso demais para o dia a dia do aplicativo. A regra é simples: **cada aplicação ganha um usuário próprio**, com acesso só ao próprio banco.\n\n```sql\nCREATE USER 'loja_app'@'localhost' IDENTIFIED BY 'troque-esta-senha';\n```\n\nA parte depois do `@` diz de onde a conexão pode vir; `'localhost'` limita ao próprio servidor. A senha deve ser longa e única — gerada, não inventada.\n\n## O acesso mínimo com GRANT\n\nEm vez de liberar tudo, conceda só o necessário:\n\n```sql\nGRANT SELECT, INSERT, UPDATE, DELETE\n  ON loja.*\n  TO 'loja_app'@'localhost';\n```\n\n`loja.*` significa \"todas as tabelas do banco loja\" — o usuário não enxerga nem toca nos outros bancos. Se o aplicativo só lê relatórios, `SELECT` sozinho basta. Esse princípio tem nome: **privilégio mínimo**. Quando uma credencial vaza (e um dia vaza), o estrago fica contido no que ela alcançava.\n\nPara conferir o que foi concedido: `SHOW GRANTS FOR 'loja_app'@'localhost';`.\n\n## Backup: o mysqldump\n\nBanco sem backup é aposta. O `mysqldump` gera um arquivo SQL capaz de reconstruir o banco do zero:\n\n```bash\nmysqldump -u root -p loja > loja-backup.sql\n```\n\nRestaurar é o caminho inverso:\n\n```bash\nmysql -u root -p loja < loja-backup.sql\n```\n\nTrês cuidados que separam backup de verdade de falsa segurança: rode **todo dia** de forma automática, guarde a cópia **fora do servidor** e, de tempos em tempos, **restaure numa base de teste** para provar que o arquivo funciona. Backup nunca testado é só esperança em forma de arquivo.\n\n> Fim do curso. Para consultas avançadas, volte ao curso de SQL (JOINs e agregações).",
+      "text": "Usuários, permissões e backup Criar usuários com CREATE USER, dar acesso mínimo com GRANT e salvar o banco com mysqldump. O root não é para o aplicativo O usuário root pode tudo no servidor: criar e apagar bancos, gerenciar usuários, mudar configurações. É indispensável para administrar — e perigoso demais para o dia a dia do aplicativo. A regra é simples: cada aplicação ganha um usuário próprio , com acesso só ao próprio banco. A parte depois do @ diz de onde a conexão pode vir; 'localhost' limita ao próprio servidor. A senha deve ser longa e única — gerada, não inventada. O acesso mínimo com GRANT Em vez de liberar tudo, conceda só o necessário: loja. significa \"todas as tabelas do banco loja\" — o usuário não enxerga nem toca nos outros bancos. Se o aplicativo só lê relatórios, SELECT sozinho basta. Esse princípio tem nome: privilégio mínimo . Quando uma credencial vaza (e um dia vaza), o estrago fica contido no que ela alcançava. Para conferir o que foi concedido: SHOW GRANTS FOR 'loja app'@'localhost';. Backup: o mysqldump Banco sem backup é aposta. O mysqldump gera um arquivo SQL capaz de reconstruir o banco do zero: Restaurar é o caminho inverso: Três cuidados que separam backup de verdade de falsa segurança: rode todo dia de forma automática, guarde a cópia fora do servidor e, de tempos em tempos, restaure numa base de teste para provar que o arquivo funciona. Backup nunca testado é só esperança em forma de arquivo. Fim do curso. Para consultas avançadas, volte ao curso de SQL (JOINs e agregações).",
+      "file": "content/banco-de-dados/mysql/mysql-usuarios.md"
     },
     "pandas-intro": {
       "id": "pandas-intro",
