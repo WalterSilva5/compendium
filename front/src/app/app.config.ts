@@ -4,7 +4,7 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZoneChangeDetection,
 } from '@angular/core';
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideHttpClient } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
@@ -13,7 +13,6 @@ import Aura from '@primeng/themes/aura';
 import { NGX_ECHARTS_CONFIG } from 'ngx-echarts';
 
 import { routes } from './app.routes';
-import { authInterceptor } from './core/auth.interceptor';
 
 // No desktop o sidecar serve a UI em 127.0.0.1:9778. O service worker do PWA
 // pode manter o app shell anterior em cache e esconder uma atualização; nesse
@@ -45,7 +44,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    provideHttpClient(withInterceptors([authInterceptor])),
+    provideHttpClient(),
     provideAnimationsAsync(),
     providePrimeNG({
       theme: {

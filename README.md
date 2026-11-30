@@ -13,6 +13,7 @@ de IA**, **diagramas Mermaid** e **vínculo com o Obsidian**.
 
 ### Acervo e estudo
 
+- **Sem usuário/senha:** o app abre direto no acervo e usa o banco local.
 - **Acervo versionado:** `content/**/*.md` — **23 categorias, 54 cursos e 157 aulas**.
 - **Catálogo** por categoria → curso → aula, com progresso e “continuar de onde parou”.
 - **Busca offline** em título, resumo, objetivos e corpo das aulas.
@@ -119,7 +120,7 @@ node scripts/build-tree.mjs             # gera content/TREE.md (árvore)
 
 - App: http://localhost:4200
 - API/Swagger: http://localhost:3000/api · http://localhost:3000/api/docs
-- `AUTH_ENABLED=false` (padrão): abre sem login, no modo local.
+- O produto abre direto no acervo, sem usuário/senha e sem tela de login (modo local).
 
 Para usar o tutor, configure o provedor em **Tutor IA** (API key, modelo, base URL) ou preencha
 `OPENCODE_API_KEY` em `back/.env`.

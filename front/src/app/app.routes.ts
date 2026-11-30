@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './core/auth.guard';
 import { ShellComponent } from './pages/shell/shell.component';
 
 /**
@@ -7,30 +6,14 @@ import { ShellComponent } from './pages/shell/shell.component';
  * progresso, objetivos, notas, tutor e backup) é a única superfície do app.
  * Cada tela é um chunk lazy; o shell carrega eager.
  *
- * Login/recuperação continuam registrados apenas para o modo com autenticação
- * (AUTH_ENABLED=true). No modo local — o padrão do produto — o guard entra
- * direto no acervo.
+ * O produto é local-first e não tem tela de login: a raiz e qualquer rota
+ * desconhecida caem direto no acervo.
  */
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'app/catalog' },
   {
-    path: 'login',
-    loadComponent: () => import('./pages/login/login.component').then((m) => m.LoginComponent),
-  },
-  {
-    path: 'forgot',
-    loadComponent: () =>
-      import('./pages/forgot-password/forgot-password.component').then((m) => m.ForgotPasswordComponent),
-  },
-  {
-    path: 'reset',
-    loadComponent: () =>
-      import('./pages/forgot-password/forgot-password.component').then((m) => m.ForgotPasswordComponent),
-  },
-  {
     path: 'app',
     component: ShellComponent,
-    canActivate: [authGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'catalog' },
       // ── Acervo ──────────────────────────────────────────────────────────

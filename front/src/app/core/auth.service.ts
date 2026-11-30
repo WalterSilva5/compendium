@@ -29,12 +29,12 @@ export class AuthService {
   readonly tenantId = signal<string | null>(localStorage.getItem('compendium.tenantId'));
   readonly memberships = signal<Membership[]>([]);
   /**
-   * Ambiente aberto (AUTH_ENABLED=false no back, padrão): entra direto,
-   * sem cadastro/login — assume app rodando localmente.
+   * O produto é local-first: a UI não tem tela de login. Este serviço fica
+   * apenas como legado de contas para as páginas antigas fora do roteamento.
    */
-  readonly openMode = signal(false);
-  /** 'full' = app web completo; 'lite' = desktop de aprendizado. */
-  readonly mode = signal<'full' | 'lite'>('full');
+  readonly openMode = signal(true);
+  /** 'full' = app web completo; 'lite' = produto de aprendizado. */
+  readonly mode = signal<'full' | 'lite'>('lite');
   readonly isAuthenticated = computed(
     () => this.openMode() || Boolean(this.user() && this.tenantId()),
   );
@@ -53,23 +53,36 @@ export class AuthService {
     }
   }
 
-  /** Consulta /health (público) para saber se o ambiente exige autenticação. */
+  /** Consulta /health (público) para saber o modo do ambiente. */
   checkOpenMode() {
     this.api.get<{ authEnabled?: boolean; localMode?: boolean; mode?: string }>('/health').subscribe({
       next: (res) => {
-        this.mode.set(res?.mode === 'lite' ? 'lite' : 'full');
-        const open = res?.authEnabled === false || (res?.authEnabled === undefined && res?.localMode === true);
-        if (open) {
-          this.openMode.set(true);
-          if (!this.user()) {
-            const localUser: AuthUser = { id: 'local', email: 'local@compendium.local', name: 'Local' };
-            this.user.set(localUser);
-          }
-          if (this.mode() === 'full') this.refreshMemberships();
+        const mode = res?.mode === 'lite' ? 'lite' : 'full';
+        this.mode.set(mode);
+        // O produto é local-first: abre direto, sem usuário/senha. O lite não
+        // tem AuthModule; mesmo um /health legado com authEnabled=true não
+        // pode trazer a tela de login de volta.
+        this.openMode.set(true);
+        if (mode === 'lite') {
+          // Descarta sessão/tenant do app antigo para usar o contexto `local`.
+          localStorage.removeItem('compendium.accessToken');
+          localStorage.removeItem('compendium.refreshToken');
+          localStorage.removeItem('compendium.tenantId');
+          localStorage.removeItem('compendium.user');
+          this.tenantId.set(null);
+          this.user.set({ id: 'local', email: 'local@compendium.local', name: 'Local' });
+        } else if (!this.user()) {
+          const localUser: AuthUser = { id: 'local', email: 'local@compendium.local', name: 'Local' };
+          this.user.set(localUser);
         }
+        if (mode === 'full') this.refreshMemberships();
         this.resolveReady();
       },
-      error: () => this.resolveReady(),
+      error: () => {
+        // API ainda subindo/offline: mantém o acesso local, sem login.
+        this.openMode.set(true);
+        this.resolveReady();
+      },
     });
   }
 

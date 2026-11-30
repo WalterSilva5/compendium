@@ -14,6 +14,7 @@ import { LocalModeService } from '../local-mode.service';
  * Modo local (LOCAL_MODE=true, padrão): sem login; respeita o header
  * `x-tenant-id` para suportar múltiplos workspaces via seletor do menu
  * (vincula o usuário local automaticamente). Sem header, usa o `local`.
+ * No lite o header é ignorado: o produto é single-tenant e sempre usa `local`.
  * Modo com contas: header `x-tenant-id` → primeiro vínculo do usuário.
  */
 @Injectable()
@@ -28,7 +29,12 @@ export class TenantGuard implements CanActivate {
 
     if (this.localMode.isEnabled()) {
       const ctx = await this.localMode.ensureLocalContext();
-      const headerTenant = String(request.headers['x-tenant-id'] || '').trim();
+      // O lite é single-tenant: ignora x-tenant-id de sessões antigas do app
+      // completo para não quebrar o acesso com um workspace inexistente.
+      const headerTenant =
+        process.env.COMPENDIUM_MODE === 'lite'
+          ? ''
+          : String(request.headers['x-tenant-id'] || '').trim();
       if (headerTenant) {
         const tenant = await this.prisma.tenant.findUnique({ where: { id: headerTenant } });
         if (!tenant) {

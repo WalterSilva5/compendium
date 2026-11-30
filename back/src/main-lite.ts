@@ -12,6 +12,8 @@ import { AppLiteModule } from './app-lite.module';
 // módulos de investimento). O shell desktop usa esse modo para exibir somente
 // Aprendizado + Backup.
 process.env.COMPENDIUM_MODE = 'lite';
+// O lite não carrega AuthModule: o acesso é sempre local, sem usuário/senha.
+process.env.AUTH_ENABLED = 'false';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppLiteModule);

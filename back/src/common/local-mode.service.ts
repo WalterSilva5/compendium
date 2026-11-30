@@ -20,6 +20,9 @@ export class LocalModeService {
 
   /** true = ambiente aberto, sem autenticação. */
   isEnabled(): boolean {
+    // O backend lite é o produto local-first e não carrega AuthModule:
+    // AUTH_ENABLED não pode fechar o acesso nem pedir login.
+    if (process.env.COMPENDIUM_MODE === 'lite') return true;
     const auth = this.config.get<string>('AUTH_ENABLED');
     if (auth !== undefined && auth !== null && String(auth).trim() !== '') {
       const v = String(auth).toLowerCase().trim();

@@ -68,9 +68,7 @@ front/src/app/
 │   ├── api.service.ts          # get/post/patch/put/delete/blob
 │   ├── api.config.ts           # API_BASE_URL = '/api'
 │   ├── catalog.types.ts        # contratos do acervo/progresso/objetivos/árvore
-│   ├── backup.types.ts         # contratos do backup
-│   ├── auth.service.ts         # modo local/login, tenant ativo
-│   └── auth.interceptor.ts     # token + x-tenant-id
+│   └── auth.service.ts         # legado de contas (o produto não usa login)
 ├── shared/
 │   ├── markdown.pipe.ts        # marked + marked-highlight + DOMPurify
 │   ├── mermaid.directive.ts    # diagramas Mermaid (import sob demanda)
@@ -280,7 +278,7 @@ derivado duplicado.
 - Shell Rust cria a janela **depois** de `GET /api/health` responder.
 - Carrega `http://127.0.0.1:9778` (UI + API na mesma origem).
 - Sidecar NestJS **lite** (`back/dist-lite`) com `DATABASE_URL`, `CONTENT_DIR`, `UI_DIR`,
-  `BACKUP_DIR`, `AUTH_ENABLED=false`; carrega acervo, notas, backup, tutor e Obsidian, com o SDK
+  `BACKUP_DIR` (o lite força o modo local, sem login); carrega acervo, notas, backup, tutor e Obsidian, com o SDK
   da OpenAI e `pdf-parse` **sob demanda**.
 - Dados em `~/.config/Compendium/`; `template.db` copiado no 1º boot.
 - Instância única via plugin; tray atrás da feature `tray` (requer `libayatana-appindicator3`).
@@ -337,6 +335,8 @@ node scripts/build-tree.mjs        # content/TREE.md
   console.
 - **Navegação do produto:** shell apenas com Aprendizado + Backup; as rotas de investimento foram
   removidas e `/api/prediction/*` responde 404 no lite (verificado em Chrome headless).
+- **Sem login:** mesmo com `AUTH_ENABLED=true` no ambiente, o lite sobe em modo local
+  (`/api/health` → `authEnabled:false`) e `/app/login` cai direto no catálogo.
 - **Desktop:** `cargo check` + `tauri dev` (sidecar lite health 200, UI servida, 157 aulas).
 
 ## 14. Decisões e trade-offs
