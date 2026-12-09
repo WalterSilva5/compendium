@@ -5,6 +5,7 @@ import { ButtonModule } from 'primeng/button';
 import { DrawerModule } from 'primeng/drawer';
 import { filter } from 'rxjs';
 import { CatalogContextService } from '../../core/catalog-context.service';
+import { ThemeService } from '../../core/theme.service';
 import { TreeResponse } from '../../core/catalog.types';
 
 interface NavItem {
@@ -41,7 +42,8 @@ interface Breadcrumb {
         [icon]="dark() ? 'pi pi-sun' : 'pi pi-moon'"
         [text]="true"
         (onClick)="toggleDark()"
-        ariaLabel="Alternar tema"
+        [ariaLabel]="'Tema: ' + themeLabel() + '. Clique para trocar.'"
+        [title]="'Tema: ' + themeLabel()"
       />
     </header>
 
@@ -109,10 +111,11 @@ interface Breadcrumb {
       }
       <p-button
         [icon]="dark() ? 'pi pi-sun' : 'pi pi-moon'"
-        [label]="dark() ? 'Claro' : 'Escuro'"
+        [label]="themeLabel()"
         [text]="true"
         size="small"
         (onClick)="toggleDark()"
+        [title]="'Tema atual: ' + themeLabel() + ' (clique para trocar)'"
       />
     </ng-template>
   `,
@@ -120,9 +123,12 @@ interface Breadcrumb {
 export class ShellComponent {
   private readonly router = inject(Router);
   private readonly catalog = inject(CatalogContextService);
+  private readonly theme = inject(ThemeService);
 
   readonly drawer = signal(false);
-  readonly dark = signal(localStorage.getItem('compendium.theme') !== 'light');
+  /** Escuro efetivo (manual ou automático por horário). */
+  readonly dark = this.theme.dark;
+  readonly themeLabel = this.theme.modeLabel;
   private readonly currentUrl = signal(this.router.url);
 
   readonly breadcrumbs = computed(() =>
@@ -153,7 +159,6 @@ export class ShellComponent {
   ];
 
   constructor() {
-    this.applyTheme();
     this.catalog.load();
     this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
@@ -161,13 +166,7 @@ export class ShellComponent {
   }
 
   toggleDark() {
-    this.dark.update((v) => !v);
-    localStorage.setItem('compendium.theme', this.dark() ? 'dark' : 'light');
-    this.applyTheme();
-  }
-
-  private applyTheme() {
-    document.documentElement.classList.toggle('app-dark', this.dark());
+    this.theme.cycleMode();
   }
 
   private buildBreadcrumbs(url: string, tree: TreeResponse | null): Breadcrumb[] {

@@ -1,6 +1,6 @@
 # Árvore de conteúdos
 
-> 23 categorias · 54 cursos · 157 aulas · ~1619 min
+> 23 categorias · 66 cursos · 209 aulas · ~2225 min
 
 Gerado por `node scripts/build-tree.mjs` a partir de `content/index.json`. Não editar à mão.
 
@@ -77,14 +77,17 @@ _Formação autoral do iniciante ao avançado: fundamentos, renda fixa, ações,
   - [56] [Viver de trading: a matemática que ninguém conta](investimentos/day-trade/dt-viver-de-isso.md) · avançado · 14 min
   - [57] [Promessas e red flags do day trade](investimentos/day-trade/dt-red-flags.md) · iniciante · 11 min
 
-## 💻 Programação (11 aulas · ~120 min)
+## 💻 Programação (14 aulas · ~156 min)
 
 _Linguagens e fundamentos de código, do primeiro programa à automação._
 
-- **🐍 Python** — 3 aulas · ~30 min
+- **🐍 Python** — 6 aulas · ~66 min
   - [01] [Seu primeiro programa em Python](programacao/python/py-intro.md) · iniciante · 8 min
   - [02] [Variáveis e tipos](programacao/python/py-variaveis.md) · iniciante · 10 min
   - [03] [Condições e laços](programacao/python/py-controle.md) · iniciante · 12 min
+  - [04] [Funções: organizar o código](programacao/python/py-funcoes.md) · iniciante · 12 min
+  - [05] [Listas: guardar vários valores](programacao/python/py-listas.md) · iniciante · 12 min
+  - [06] [Dicionários: buscar por chave](programacao/python/py-dicts.md) · iniciante · 12 min
 - **⚙️ C** — 3 aulas · ~33 min
   - [01] [Introdução ao C](programacao/c/c-intro.md) · iniciante · 10 min
   - [02] [Variáveis, tipos e printf](programacao/c/c-variaveis-tipos.md) · iniciante · 11 min
@@ -97,7 +100,7 @@ _Linguagens e fundamentos de código, do primeiro programa à automação._
   - [01] [Introdução ao Rust](programacao/rust/rust-intro.md) · iniciante · 10 min
   - [02] [Ownership e borrow](programacao/rust/rust-ownership.md) · intermediário · 13 min
 
-## 🌐 Desenvolvimento Web (10 aulas · ~106 min)
+## 🌐 Desenvolvimento Web (22 aulas · ~248 min)
 
 _A base da web: estrutura, estilo e comportamento no navegador._
 
@@ -115,8 +118,23 @@ _A base da web: estrutura, estilo e comportamento no navegador._
   - [01] [Introdução ao TypeScript](web/typescript/ts-intro.md) · iniciante · 10 min
   - [02] [Tipos, interfaces e generics](web/typescript/ts-tipos.md) · intermediário · 13 min
   - [03] [TypeScript no Angular](web/typescript/ts-angular.md) · intermediário · 12 min
+- **⚛️ React** — 4 aulas · ~48 min
+  - [01] [React: UI como componentes](web/react/react-intro.md) · iniciante · 12 min
+  - [02] [Estado: telas que reagem](web/react/react-estado.md) · iniciante · 12 min
+  - [03] [Efeitos: buscando dados](web/react/react-efeitos.md) · intermediário · 12 min
+  - [04] [Formulários controlados](web/react/react-formularios.md) · intermediário · 12 min
+- **🟢 Node.js** — 4 aulas · ~46 min
+  - [01] [Node.js: JavaScript fora do navegador](web/nodejs/node-intro.md) · iniciante · 10 min
+  - [02] [Módulos e npm](web/nodejs/node-modulos.md) · iniciante · 12 min
+  - [03] [A primeira API HTTP](web/nodejs/node-api.md) · iniciante · 12 min
+  - [04] [Async/await sem callback hell](web/nodejs/node-async.md) · intermediário · 12 min
+- **🅰️ Angular** — 4 aulas · ~48 min
+  - [01] [Angular: aplicação com opinião](web/angular/angular-intro.md) · iniciante · 12 min
+  - [02] [Templates: binding e diretivas](web/angular/angular-templates.md) · iniciante · 12 min
+  - [03] [Serviços e injeção de dependência](web/angular/angular-servicos.md) · intermediário · 12 min
+  - [04] [Rotas: navegar sem recarregar](web/angular/angular-rotas.md) · intermediário · 12 min
 
-## 🗄️ Banco de Dados (8 aulas · ~91 min)
+## 🗄️ Banco de Dados (19 aulas · ~217 min)
 
 _Consultar e combinar dados com SQL, a linguagem universal dos bancos relacionais._
 
@@ -131,6 +149,20 @@ _Consultar e combinar dados com SQL, a linguagem universal dos bancos relacionai
 - **🧩 Modelagem de dados** — 2 aulas · ~21 min
   - [01] [Modelagem relacional](banco-de-dados/modelagem/modelagem-intro.md) · iniciante · 10 min
   - [02] [Normalização](banco-de-dados/modelagem/modelagem-normalizacao.md) · intermediário · 11 min
+- **🐬 MySQL** — 4 aulas · ~46 min
+  - [01] [MySQL: o primeiro banco no ar](banco-de-dados/mysql/mysql-intro.md) · iniciante · 10 min
+  - [02] [Tabelas: tipos, chaves e regras](banco-de-dados/mysql/mysql-tabelas.md) · iniciante · 12 min
+  - [03] [Escrevendo com cuidado: INSERT, UPDATE e DELETE](banco-de-dados/mysql/mysql-escritas.md) · iniciante · 12 min
+  - [04] [Usuários, permissões e backup](banco-de-dados/mysql/mysql-usuarios.md) · iniciante · 12 min
+- **🍃 MongoDB** — 4 aulas · ~46 min
+  - [01] [MongoDB: bancos de documentos](banco-de-dados/mongodb/mongo-intro.md) · iniciante · 10 min
+  - [02] [CRUD: criar, ler, atualizar e apagar](banco-de-dados/mongodb/mongo-crud.md) · iniciante · 12 min
+  - [03] [Modelagem: embutir ou referenciar](banco-de-dados/mongodb/mongo-modelagem.md) · intermediário · 12 min
+  - [04] [Agregação: totais sem sair do banco](banco-de-dados/mongodb/mongo-agregacao.md) · intermediário · 12 min
+- **⚡ Redis** — 3 aulas · ~34 min
+  - [01] [Redis: o banco na memória](banco-de-dados/redis/redis-intro.md) · iniciante · 10 min
+  - [02] [Hashes, listas e sets](banco-de-dados/redis/redis-estruturas.md) · iniciante · 12 min
+  - [03] [Cache com TTL e armadilhas](banco-de-dados/redis/redis-cache.md) · intermediário · 12 min
 
 ## 🧠 Ciência da Computação (3 aulas · ~33 min)
 
@@ -141,7 +173,7 @@ _Fundamentos que atravessam linguagens: complexidade, estruturas de dados e rede
   - [02] [Listas, pilhas e filas](ciencia-da-computacao/estruturas-de-dados/listas-pilhas-filas.md) · iniciante · 10 min
   - [03] [Árvores e busca](ciencia-da-computacao/estruturas-de-dados/arvores-busca.md) · intermediário · 12 min
 
-## ☕ Java & JVM (6 aulas · ~66 min)
+## ☕ Java & JVM (10 aulas · ~110 min)
 
 _Java moderno e o ecossistema Spring para backend._
 
@@ -153,8 +185,13 @@ _Java moderno e o ecossistema Spring para backend._
   - [01] [Spring Boot: primeiros passos](java-e-jvm/spring-boot/spring-intro.md) · intermediário · 10 min
   - [02] [REST com Spring](java-e-jvm/spring-boot/spring-rest.md) · intermediário · 12 min
   - [03] [Persistência com JPA](java-e-jvm/spring-boot/spring-jpa.md) · intermediário · 13 min
+- **🟣 Kotlin** — 4 aulas · ~44 min
+  - [01] [Kotlin: Java sem a burocracia](java-e-jvm/kotlin/kotlin-intro.md) · iniciante · 10 min
+  - [02] [Null safety: nulos sob controle](java-e-jvm/kotlin/kotlin-null-safety.md) · iniciante · 12 min
+  - [03] [Data classes: valor sem boilerplate](java-e-jvm/kotlin/kotlin-data-classes.md) · iniciante · 10 min
+  - [04] [Coleções funcionais](java-e-jvm/kotlin/kotlin-colecoes.md) · intermediário · 12 min
 
-## 🛠️ DevOps (6 aulas · ~56 min)
+## 🛠️ DevOps (21 aulas · ~230 min)
 
 _Versionamento, containers e operação._
 
@@ -166,6 +203,25 @@ _Versionamento, containers e operação._
   - [01] [Docker: containers](devops/docker/docker-intro.md) · iniciante · 8 min
   - [02] [Docker Compose](devops/docker/docker-compose.md) · intermediário · 10 min
   - [03] [Imagens e boas práticas](devops/docker/docker-boas-praticas.md) · intermediário · 11 min
+- **☸️ Kubernetes** — 4 aulas · ~48 min
+  - [01] [Kubernetes: o maestro dos containers](devops/kubernetes/k8s-intro.md) · iniciante · 12 min
+  - [02] [Pods: onde o app mora](devops/kubernetes/k8s-pods.md) · iniciante · 12 min
+  - [03] [Deployments: réplicas e updates](devops/kubernetes/k8s-deploy.md) · intermediário · 12 min
+  - [04] [Services: endereço estável](devops/kubernetes/k8s-servicos.md) · intermediário · 12 min
+- **🤖 Jenkins** — 4 aulas · ~44 min
+  - [01] [CI: integrar todo dia](devops/jenkins/jenkins-intro.md) · iniciante · 10 min
+  - [02] [Pipelines como código](devops/jenkins/jenkins-pipeline.md) · iniciante · 12 min
+  - [03] [Ramos, paralelismo e segredos](devops/jenkins/jenkins-avancado.md) · intermediário · 12 min
+  - [04] [Build vermelho: diagnosticar](devops/jenkins/jenkins-diagnostico.md) · intermediário · 10 min
+- **🐧 Linux** — 4 aulas · ~46 min
+  - [01] [Linux: o sistema dos servidores](devops/linux/linux-intro.md) · iniciante · 10 min
+  - [02] [Permissões: quem pode o quê](devops/linux/linux-permissoes.md) · iniciante · 12 min
+  - [03] [Processos e systemd](devops/linux/linux-processos.md) · iniciante · 12 min
+  - [04] [Rede e SSH no dia a dia](devops/linux/linux-rede.md) · iniciante · 12 min
+- **🔧 Ansible** — 3 aulas · ~36 min
+  - [01] [Ansible: SSH com propósito](devops/ansible/ansible-intro.md) · iniciante · 12 min
+  - [02] [Módulos do dia a dia](devops/ansible/ansible-modulos.md) · iniciante · 12 min
+  - [03] [Variáveis, inventário e segredos](devops/ansible/ansible-vars.md) · intermediário · 12 min
 
 ## ✅ Qualidade de Software (2 aulas · ~22 min)
 
@@ -183,7 +239,7 @@ _Aplicativos móveis multiplataforma._
   - [01] [Flutter: primeiros passos](mobile/flutter/flutter-intro.md) · iniciante · 8 min
   - [02] [Widgets e layout](mobile/flutter/flutter-widgets.md) · iniciante · 9 min
 
-## 🤖 Machine Learning (6 aulas · ~65 min)
+## 🤖 Machine Learning (9 aulas · ~101 min)
 
 _Fundamentos de ML e o caminho com Python._
 
@@ -191,12 +247,15 @@ _Fundamentos de ML e o caminho com Python._
   - [01] [O que é machine learning](machine-learning/fundamentos/ml-intro.md) · iniciante · 9 min
   - [02] [Supervisionado, não supervisionado e reforço](machine-learning/fundamentos/ml-tipos.md) · iniciante · 10 min
   - [03] [Treino, validação e métricas](machine-learning/fundamentos/ml-avaliacao.md) · intermediário · 12 min
-- **📊 Python para dados** — 3 aulas · ~34 min
+- **📊 Python para dados** — 6 aulas · ~70 min
   - [01] [Pandas: primeiros passos](machine-learning/python-para-dados/pandas-intro.md) · iniciante · 10 min
   - [02] [Limpeza e transformação](machine-learning/python-para-dados/pandas-limpeza.md) · intermediário · 12 min
   - [03] [Scikit-learn na prática](machine-learning/python-para-dados/sklearn-intro.md) · intermediário · 12 min
+  - [04] [NumPy: arrays de verdade](machine-learning/python-para-dados/numpy-intro.md) · intermediário · 12 min
+  - [05] [Vetorização e broadcasting](machine-learning/python-para-dados/numpy-operacoes.md) · intermediário · 12 min
+  - [06] [Estatística descritiva com NumPy](machine-learning/python-para-dados/numpy-analise.md) · intermediário · 12 min
 
-## 📊 Big Data & Analytics (6 aulas · ~68 min)
+## 📊 Big Data & Analytics (10 aulas · ~116 min)
 
 _Processamento de dados em escala e análise._
 
@@ -209,6 +268,11 @@ _Processamento de dados em escala e análise._
 - **📈 Power BI** — 2 aulas · ~23 min
   - [01] [Power BI: primeiros passos](big-data/power-bi/powerbi-intro.md) · iniciante · 10 min
   - [02] [DAX para análises](big-data/power-bi/powerbi-dax.md) · intermediário · 13 min
+- **🌊 Kafka** — 4 aulas · ~48 min
+  - [01] [Kafka: o log que virou plataforma](big-data/kafka/kafka-intro.md) · iniciante · 12 min
+  - [02] [Producers e consumers](big-data/kafka/kafka-prod-cons.md) · iniciante · 12 min
+  - [03] [Consumer groups: escalar a leitura](big-data/kafka/kafka-grupos.md) · intermediário · 12 min
+  - [04] [Durabilidade: não perder nada](big-data/kafka/kafka-durabilidade.md) · intermediário · 12 min
 
 ## 🪟 Microsoft Technologies (4 aulas · ~48 min)
 
